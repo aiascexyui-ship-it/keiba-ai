@@ -481,6 +481,9 @@
     // 定数・動的カレンダー（毎週自動で日付が切り替わる）・騎手傾向データベース
     // =========================================================================
     const GEMINI_MODEL = 'gemini-3-flash-preview';
+    const GEMINI_APIKEY_MODELS = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-3-flash-preview'];
+    const GEMINI_PREVIEW_MODELS = ['gemini-3-flash-preview', 'gemini-2.5-flash'];
+    let lastUsedGeminiModel = GEMINI_MODEL;
     const USER_MARK_OPTIONS = ['', '◎', '○', '▲', '△', '☆', '消'];
     const WEEKDAYS_JP = ['日', '月', '火', '水', '木', '金', '土'];
 
@@ -1574,69 +1577,103 @@
 
         state.activeDay = sharedRace.dayGroup || 'today';
         state.selectedRaceId = sharedRace.id;
-        state.activeTab = 'predict';
-        state.sharedBannerText = `家族から共有された「${sharedRace.name}」を読み込みました（${data.sharedAt || '最新'}・APIキー不要）`;
+        state.sharedBannerText = `🎁 家族から共有された「${sharedRace.name}」（${data.sharedAt || '最新'}）を読み込みました（APIキー不要）`;
+
+        try {
+          window.history.replaceState(null, '', window.location.pathname + window.location.search);
+        } catch (e) {}
+
+        saveAppState();
         return true;
       } catch (e) {
-        showToast('⚠️ 共有URLの読み込みに失敗しました（URLが途中で切れていないかご確認ください）');
         return false;
       }
     }
 
-    // =========================================================================
-    // Gemini API（Google Search Grounding）連携：JRA×netkeiba 2サイト照合取得
-    // =========================================================================
-    function buildGeminiRequestConfig(endpointModel) {
-      const apiKey = String(state.apiKey || '').trim();
+    // Gemini API リクエスト設定（AQ.形式・AIza形式キーは公式ヘッダー送信、プレビュー時は空キー接続）
+    function buildGeminiRequestConfig(modelName = GEMINI_MODEL) {
+      const customKey = String(state.apiKey || '').trim();
       const headers = { 'Content-Type': 'application/json' };
-      // 新形式の「AQ.」キーを含む手動設定APIキーは公式推奨の x-goog-api-key ヘッダーで送信
-      // Canvasプレビュー（空文字）のときは従来通り ?key= でランタイム自動注入を利用
-      if (apiKey) {
-        headers['x-goog-api-key'] = apiKey;
+      if (customKey) {
+        headers['x-goog-api-key'] = customKey;
         return {
-          url: `https://generativelanguage.googleapis.com/v1beta/models/${endpointModel}:generateContent`,
+          url: `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent`,
           headers
         };
       }
       return {
-        url: `https://generativelanguage.googleapis.com/v1beta/models/${endpointModel}:generateContent?key=`,
+        url: `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=`,
         headers
       };
     }
 
-    async function executeGeminiFetch(payload, delays = [1000, 2000, 4000]) {
-      const { url, headers } = buildGeminiRequestConfig(GEMINI_MODEL);
-      for (let attempt = 0; attempt <= delays.length; attempt++) {
-        try {
-          const res = await fetch(url, {
-            method: 'POST',
-            headers,
-            body: JSON.stringify(payload)
-          });
-          if (!res.ok) {
-            let detail = '';
-            try {
-              const errJson = await res.json();
-              detail = errJson?.error?.message || '';
-            } catch (e) {}
-            const err = new Error(`HTTP ${res.status}${detail ? ': ' + detail : ''}`);
-            err.status = res.status;
-            // 400/401/403などの認証・リクエストエラーはリトライせず即原因を返す
-            if (res.status >= 400 && res.status < 500 && res.status !== 429) {
+    async function executeGeminiFetch(payload, delays = [1500, 3000]) {
+      const hasCustomKey = !!String(state.apiKey || '').trim();
+      const models = hasCustomKey ? GEMINI_APIKEY_MODELS : GEMINI_PREVIEW_MODELS;
+      let lastErr = null;
+
+      for (let mIdx = 0; mIdx < models.length; mIdx++) {
+        const modelName = models[mIdx];
+        const { url, headers } = buildGeminiRequestConfig(modelName);
+        const maxAttempts = hasCustomKey ? 2 : delays.length + 1;
+
+        for (let attempt = 0; attempt < maxAttempts; attempt++) {
+          try {
+            const res = await fetch(url, {
+              method: 'POST',
+              headers,
+              body: JSON.stringify(payload)
+            });
+            if (!res.ok) {
+              let detail = '';
+              try {
+                const errJson = await res.json();
+                detail = errJson?.error?.message || '';
+              } catch (e) {}
+              const err = new Error(`HTTP ${res.status}${detail ? ': ' + detail : ''}`);
+              err.status = res.status;
+              // 429(上限)・404(モデル未対応)・503(混雑)は別モデルへ自動切替する
+              if (res.status === 429 || res.status === 404 || res.status === 503) {
+                lastErr = err;
+                if (mIdx < models.length - 1) {
+                  break; // 次のフォールバックモデルへ即切替
+                }
+                throw err;
+              }
+              // 400/401/403などの認証エラーは即座に終了
+              if (res.status >= 400 && res.status < 500) {
+                throw err;
+              }
               throw err;
             }
-            throw err;
+            const data = await res.json();
+            const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+            if (!text) throw new Error('AIからの応答が空でした');
+            lastUsedGeminiModel = modelName;
+            return text;
+          } catch (err) {
+            lastErr = err;
+            const status = err?.status || 0;
+            const isAuthErr = status >= 400 && status < 500 && status !== 429 && status !== 404;
+            if (isAuthErr) throw err;
+            // 次のモデルがある場合は429/404/503で即切替
+            if ((status === 429 || status === 404 || status === 503) && mIdx < models.length - 1) {
+              break;
+            }
+            if (attempt < maxAttempts - 1) {
+              const waitMs = delays[Math.min(attempt, delays.length - 1)] || 1500;
+              await new Promise(r => setTimeout(r, waitMs));
+            }
           }
-          const data = await res.json();
-          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-          if (!text) throw new Error('AIからの応答が空でした');
-          return text;
-        } catch (err) {
-          const nonRetryable = err?.status && err.status >= 400 && err.status < 500 && err.status !== 429;
-          if (nonRetryable || attempt === delays.length) throw err;
-          await new Promise(r => setTimeout(r, delays[attempt]));
         }
       }
+
+      if (lastErr?.status === 429) {
+        const rateErr = new Error('無料枠の一時制限(429)です。1分ほど待ってから再度お試しください');
+        rateErr.status = 429;
+        throw rateErr;
+      }
+      throw lastErr || new Error('Gemini APIとの通信に失敗しました');
     }
 
     async function callGeminiWithSearch(systemPrompt, userQuery) {
@@ -1681,10 +1718,10 @@
           contents: [{ parts: [{ text: 'OKとだけ返してください' }] }]
         }, [1000]);
         if (msgEl) {
-          msgEl.textContent = '✅ 接続成功！照合取得が使えます';
+          msgEl.textContent = `✅ 接続成功（${lastUsedGeminiModel}）`;
           msgEl.className = 'text-[11px] font-extrabold text-emerald-700';
         }
-        showToast('✅ Gemini APIへの接続に成功しました！');
+        showToast(`✅ Gemini API接続成功（${lastUsedGeminiModel}）！照合取得が使えます`);
       } catch (err) {
         const shortErr = String(err?.message || '通信エラー').slice(0, 70);
         if (msgEl) {
