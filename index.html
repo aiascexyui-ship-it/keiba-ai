@@ -437,10 +437,14 @@
           <label for="geminiApiKeyInput" class="text-xs font-extrabold text-blue-900">🔑 Gemini APIキー（外部サイト公開時用）</label>
           <span id="apiKeyStatusBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-slate-500 border border-blue-100">未設定</span>
         </div>
-        <p class="text-[11px] text-slate-600 leading-relaxed">Netlify DropやGitHub Pages等でスマホ公開した際に「ワンボタン自動取得」「YouTube URL解析」「過去一括」を動かす場合のみ、Google AI StudioのAPIキーを入力してください（この端末のみに保存されます）。</p>
+        <p class="text-[11px] text-slate-600 leading-relaxed">GitHub Pages等で公開した際に「照合取得」「YouTube直接解析」「過去一括」を動かす場合のみ、Google AI StudioのAPIキー（AQ.〜 または AIza〜）を入力してください（この端末のみに保存されます）。</p>
         <div class="flex gap-1.5">
-          <input id="geminiApiKeyInput" type="password" autocomplete="off" placeholder="AIza...（プレビュー利用時は空欄でOK）" class="flex-1 px-3 py-2 rounded-xl border border-blue-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-blue-400">
+          <input id="geminiApiKeyInput" type="password" autocomplete="off" placeholder="AQ.... または AIza...（プレビュー利用時は空欄でOK）" class="flex-1 px-3 py-2 rounded-xl border border-blue-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-blue-400">
           <button id="saveApiKeyBtn" type="button" class="px-3.5 py-2 rounded-xl btn-primary text-xs font-extrabold shrink-0">保存</button>
+        </div>
+        <div class="flex items-center justify-between gap-2 pt-0.5">
+          <button id="testApiKeyBtn" type="button" class="text-[11px] font-extrabold px-3 py-1.5 rounded-xl bg-white hover:bg-blue-50 text-blue-700 border border-blue-200 transition">🧪 接続テストを実行</button>
+          <span id="apiTestResultMsg" class="text-[11px] font-bold text-slate-500 truncate"></span>
         </div>
       </div>
 
@@ -1582,39 +1586,70 @@
     // =========================================================================
     // Gemini API（Google Search Grounding）連携：JRA×netkeiba 2サイト照合取得
     // =========================================================================
-    async function callGeminiWithSearch(systemPrompt, userQuery) {
-      const apiKey = state.apiKey || '';
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`;
-      const payload = {
-        contents: [{ parts: [{ text: userQuery }] }],
-        tools: [{ google_search: {} }],
-        systemInstruction: { parts: [{ text: systemPrompt }] }
+    function buildGeminiRequestConfig(endpointModel) {
+      const apiKey = String(state.apiKey || '').trim();
+      const headers = { 'Content-Type': 'application/json' };
+      // 新形式の「AQ.」キーを含む手動設定APIキーは公式推奨の x-goog-api-key ヘッダーで送信
+      // Canvasプレビュー（空文字）のときは従来通り ?key= でランタイム自動注入を利用
+      if (apiKey) {
+        headers['x-goog-api-key'] = apiKey;
+        return {
+          url: `https://generativelanguage.googleapis.com/v1beta/models/${endpointModel}:generateContent`,
+          headers
+        };
+      }
+      return {
+        url: `https://generativelanguage.googleapis.com/v1beta/models/${endpointModel}:generateContent?key=`,
+        headers
       };
+    }
 
-      const delays = [1000, 2000, 4000];
+    async function executeGeminiFetch(payload, delays = [1000, 2000, 4000]) {
+      const { url, headers } = buildGeminiRequestConfig(GEMINI_MODEL);
       for (let attempt = 0; attempt <= delays.length; attempt++) {
         try {
           const res = await fetch(url, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers,
             body: JSON.stringify(payload)
           });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          if (!res.ok) {
+            let detail = '';
+            try {
+              const errJson = await res.json();
+              detail = errJson?.error?.message || '';
+            } catch (e) {}
+            const err = new Error(`HTTP ${res.status}${detail ? ': ' + detail : ''}`);
+            err.status = res.status;
+            // 400/401/403などの認証・リクエストエラーはリトライせず即原因を返す
+            if (res.status >= 400 && res.status < 500 && res.status !== 429) {
+              throw err;
+            }
+            throw err;
+          }
           const data = await res.json();
           const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-          if (!text) throw new Error('Empty response');
+          if (!text) throw new Error('AIからの応答が空でした');
           return text;
         } catch (err) {
-          if (attempt === delays.length) throw err;
+          const nonRetryable = err?.status && err.status >= 400 && err.status < 500 && err.status !== 429;
+          if (nonRetryable || attempt === delays.length) throw err;
           await new Promise(r => setTimeout(r, delays[attempt]));
         }
       }
     }
 
+    async function callGeminiWithSearch(systemPrompt, userQuery) {
+      const payload = {
+        contents: [{ parts: [{ text: userQuery }] }],
+        tools: [{ google_search: {} }],
+        systemInstruction: { parts: [{ text: systemPrompt }] }
+      };
+      return executeGeminiFetch(payload, [1000, 2000, 4000]);
+    }
+
     // YouTube動画の音声・映像・テロップをGeminiへ直接読み込ませて解析する（検索テキスト頼みを解消）
     async function callGeminiWithYoutubeVideo(videoUrl, systemPrompt, userQuery) {
-      const apiKey = state.apiKey || '';
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`;
       const payload = {
         contents: [{
           parts: [
@@ -1624,24 +1659,41 @@
         }],
         systemInstruction: { parts: [{ text: systemPrompt }] }
       };
+      return executeGeminiFetch(payload, [1500, 3000]);
+    }
 
-      const delays = [1500, 3000];
-      for (let attempt = 0; attempt <= delays.length; attempt++) {
-        try {
-          const res = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const data = await res.json();
-          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-          if (!text) throw new Error('Empty response');
-          return text;
-        } catch (err) {
-          if (attempt === delays.length) throw err;
-          await new Promise(r => setTimeout(r, delays[attempt]));
+    async function testGeminiApiConnection() {
+      const btn = document.getElementById('testApiKeyBtn');
+      const msgEl = document.getElementById('apiTestResultMsg');
+      const inputVal = (document.getElementById('geminiApiKeyInput')?.value || '').trim();
+      if (inputVal !== state.apiKey) {
+        state.apiKey = inputVal;
+        saveAppState();
+        refreshSettingsModalUi();
+      }
+      if (btn) btn.disabled = true;
+      if (msgEl) {
+        msgEl.textContent = '接続確認中...';
+        msgEl.className = 'text-[11px] font-bold text-blue-600 truncate';
+      }
+      try {
+        await executeGeminiFetch({
+          contents: [{ parts: [{ text: 'OKとだけ返してください' }] }]
+        }, [1000]);
+        if (msgEl) {
+          msgEl.textContent = '✅ 接続成功！照合取得が使えます';
+          msgEl.className = 'text-[11px] font-extrabold text-emerald-700';
         }
+        showToast('✅ Gemini APIへの接続に成功しました！');
+      } catch (err) {
+        const shortErr = String(err?.message || '通信エラー').slice(0, 70);
+        if (msgEl) {
+          msgEl.textContent = `❌ 失敗（${shortErr}）`;
+          msgEl.className = 'text-[11px] font-extrabold text-red-600';
+        }
+        showToast(`⚠️ 接続テスト失敗：${shortErr}`);
+      } finally {
+        if (btn) btn.disabled = false;
       }
     }
 
@@ -1826,8 +1878,9 @@ ${isPast ? '結果が確定しているため、正確な確定着順（1着〜�
           showToast('⚠️ 一致確認できる出馬表データが見つかりませんでした。「📋 コピペ」登録もお試しください。');
         }
       } catch (err) {
+        const errDetail = err?.message ? ` [${String(err.message).slice(0, 65)}]` : '';
         const hint = !state.apiKey ? '（外部サイト公開時は右上の⚙️からGemini APIキーを設定してください）' : '';
-        showToast(`⚠️ 照合取得に失敗しました${hint}。「📋 コピペ」ならAPI不要で確実に登録できます。`);
+        showToast(`⚠️ 照合取得に失敗しました${errDetail}${hint}`);
       } finally {
         state.isFetchingDay = false;
         renderAll();
@@ -1928,9 +1981,10 @@ ${isPast ? '結果が確定しているため、正確な確定着順（1着〜�
         race.lastUpdated = `JRA×netkeiba照合済 (${new Date().toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' })})`;
         showToast('✨ JRA公式×netkeiba照合とAI予想の再計算が完了しました！');
       } catch (err) {
+        const errDetail = err?.message ? ` [${String(err.message).slice(0, 65)}]` : '';
         const hint = !state.apiKey ? '右上の⚙️からGemini APIキーを設定するか、' : '';
-        race.lastUpdated = '更新未完了（通信またはAPIキーを確認）';
-        showToast(`📡 照合取得できませんでした。${hint}「📋 コピペ」で出馬表を直接取り込めます。`);
+        race.lastUpdated = `更新失敗${errDetail}`;
+        showToast(`📡 照合取得できませんでした${errDetail}。${hint}「📋 コピペ」で出馬表を直接取り込めます。`);
       } finally {
         state.isResearching = false;
         state.researchStep = 0;
@@ -5030,6 +5084,8 @@ ${cleanText.slice(0, 12000)}`;
         refreshSettingsModalUi();
         showToast(val ? '🔑 Gemini APIキーをこの端末に保存しました' : '🔑 APIキーをクリアしました');
       });
+
+      document.getElementById('testApiKeyBtn')?.addEventListener('click', testGeminiApiConnection);
 
       document.getElementById('exportBackupBtn')?.addEventListener('click', () => {
         try {
