@@ -209,7 +209,10 @@
         <span>🎁</span>
         <span id="sharedBannerMsg">家族から共有された予想データを表示中（APIキー不要）</span>
       </div>
-      <button id="closeSharedBannerBtn" type="button" class="text-[11px] font-bold text-slate-400 hover:text-slate-600 px-2 py-0.5">✕</button>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="reloadSharedJsonBtn" type="button" class="text-[10px] font-extrabold px-2.5 py-1 rounded-lg bg-white hover:bg-pink-50 text-pink-700 border border-pink-200 transition">🔄 最新確認</button>
+        <button id="closeSharedBannerBtn" type="button" class="text-[11px] font-bold text-slate-400 hover:text-slate-600 px-2 py-0.5">✕</button>
+      </div>
     </div>
 
     <!-- 日程切り替えタブ -->
@@ -372,42 +375,68 @@
     <div class="bg-white w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl p-5 shadow-2xl border border-pink-200 space-y-3.5">
       <div class="flex items-center justify-between">
         <div>
-          <h3 class="text-base font-extrabold text-slate-800">📤 家族へ予想を共有（LINE送信用）</h3>
-          <p id="shareModalRaceLabel" class="text-[11px] text-slate-500">対象レースのデータを圧縮してURLに埋め込みます</p>
+          <h3 class="text-base font-extrabold text-slate-800">📤 家族へ予想を共有（短いURL対応）</h3>
+          <p id="shareModalRaceLabel" class="text-[11px] text-slate-500">APIキーと個人収支は自動で除外されます</p>
         </div>
         <button id="closeShareModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 font-bold shrink-0">✕</button>
       </div>
 
       <div class="p-3 rounded-2xl bg-emerald-50/80 border border-emerald-200 text-[11px] text-emerald-800 space-y-0.5">
-        <div class="font-extrabold">🔒 プライバシー安心設計（APIキー不要）</div>
-        <p>出馬表・馬場・展開・予想師の本命＆まとめ・AI評価だけをURLに圧縮します。<strong>あなたのAPIキーや個人収支は一切含まれません。</strong></p>
+        <div class="font-extrabold">🔒 プライバシー安心設計（家族はAPIキー不要）</div>
+        <p>出馬表・馬場・展開・予想師の本命＆まとめ・AI評価だけを書き出します。<strong>あなたのAPIキーや個人収支は一切含まれません。</strong></p>
       </div>
 
       <div class="space-y-2 text-xs">
         <div>
-          <label for="shareBaseUrlInput" class="font-bold text-slate-600 block mb-1">家族が開くアプリURL（GitHub Pages等）</label>
+          <label for="shareBaseUrlInput" class="font-bold text-slate-600 block mb-1">家族が開くアプリURL（いつもの短いURL）</label>
           <input id="shareBaseUrlInput" type="url" placeholder="https://aiascexyui-ship-it.github.io/keiba-ai/" class="w-full px-3 py-2 rounded-xl border border-blue-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-blue-400">
-          <p class="text-[10px] text-slate-400 mt-0.5">※ Geminiプレビュー上でデータ作成しても、この公開URLで家族が開けるリンクが作れます</p>
         </div>
 
         <label class="flex items-center gap-2 p-2.5 rounded-xl bg-pink-50/60 border border-pink-100 font-bold text-slate-700 cursor-pointer">
           <input id="shareIncludeMarksChk" type="checkbox" checked class="accent-pink-500 w-4 h-4">
           <span>自分のマイ印（◎○▲など）も一緒に共有する</span>
         </label>
+      </div>
 
-        <div>
-          <div class="flex items-center justify-between mb-1">
-            <label for="shareUrlOutput" class="font-bold text-slate-600">生成された共有URL</label>
-            <span id="shareUrlLengthBadge" class="text-[10px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full">生成中...</span>
-          </div>
-          <textarea id="shareUrlOutput" rows="3" readonly class="w-full px-3 py-2 rounded-xl border border-blue-200 bg-slate-50 text-[11px] text-slate-600 break-all"></textarea>
+      <!-- おすすめ：いつもの短いURLのまま見られる shared.json 方式 -->
+      <div class="p-3.5 rounded-2xl bg-gradient-to-br from-blue-50/90 via-white to-pink-50/80 border border-blue-200 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-extrabold text-blue-900">🌟 おすすめ：いつもの短いURLで共有（shared.json）</span>
+          <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-pink-600 text-white">スッキリ</span>
+        </div>
+        <p class="text-[11px] text-slate-600 leading-relaxed">
+          ① 下のボタンで <strong>shared.json</strong> を保存 → ② GitHubの <code class="px-1 py-0.5 rounded bg-slate-100 text-slate-700">keiba-ai</code> へアップロード（上書き）するだけで、家族は<strong>いつもの短いURL</strong>を開くだけで自動反映されます！
+        </p>
+
+        <div class="flex items-center gap-2 text-xs">
+          <label for="shareJsonScopeSelect" class="font-bold text-slate-600 shrink-0">書き出す対象：</label>
+          <select id="shareJsonScopeSelect" class="flex-1 px-2.5 py-1.5 rounded-xl border border-blue-200 bg-white text-xs font-bold">
+            <option value="all">登録中の全レースまとめて共有</option>
+            <option value="current">表示中の1レースのみ共有</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2">
+          <button id="downloadSharedJsonBtn" type="button" class="flex-1 py-2.5 px-3 rounded-xl btn-primary text-xs font-extrabold">⬇️ shared.json を保存</button>
+          <button id="copyShortShareMsgBtn" type="button" class="py-2.5 px-3 rounded-xl bg-white hover:bg-blue-50 text-blue-700 border border-blue-300 text-xs font-extrabold shrink-0">📋 短いURLをLINE用にコピー</button>
         </div>
       </div>
 
-      <div class="flex flex-col sm:flex-row gap-2">
-        <button id="copyShareMsgBtn" type="button" class="flex-1 py-2.5 px-3 rounded-xl btn-primary text-xs font-extrabold">📋 LINE用メッセージ＋URLをコピー</button>
-        <button id="copyShareUrlOnlyBtn" type="button" class="py-2.5 px-3 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-extrabold shrink-0">🔗 URLのみコピー</button>
-      </div>
+      <!-- 従来の長いURL方式（GitHub更新なしで1レースだけ即送りたい時用） -->
+      <details class="p-3 rounded-2xl bg-slate-50 border border-slate-200 text-xs space-y-2">
+        <summary class="font-bold text-slate-600 cursor-pointer select-none">🔗 GitHubを更新せず長いURLで直接送る（1レース用）</summary>
+        <div class="mt-2 space-y-2">
+          <div class="flex items-center justify-between">
+            <label for="shareUrlOutput" class="font-bold text-slate-500 text-[11px]">データ埋め込みURL</label>
+            <span id="shareUrlLengthBadge" class="text-[10px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full">生成中...</span>
+          </div>
+          <textarea id="shareUrlOutput" rows="2" readonly class="w-full px-3 py-2 rounded-xl border border-blue-200 bg-white text-[11px] text-slate-600 break-all"></textarea>
+          <div class="flex gap-2">
+            <button id="copyShareMsgBtn" type="button" class="flex-1 py-2 px-3 rounded-xl bg-blue-600 text-white text-[11px] font-extrabold">📋 LINE文＋長URLコピー</button>
+            <button id="copyShareUrlOnlyBtn" type="button" class="py-2 px-3 rounded-xl bg-white text-blue-700 border border-blue-200 text-[11px] font-extrabold shrink-0">🔗 長URLのみ</button>
+          </div>
+        </div>
+      </details>
     </div>
   </div>
 
@@ -756,6 +785,7 @@
       },
       apiKey: '',
       shareBaseUrl: 'https://aiascexyui-ship-it.github.io/keiba-ai/',
+      lastSharedJsonId: '',
       sharedBannerText: '',
       predictors: buildInitialPredictors(),
       races: buildInitialRaces(),
@@ -787,6 +817,7 @@
         betConfig: state.betConfig,
         apiKey: state.apiKey,
         shareBaseUrl: state.shareBaseUrl,
+        lastSharedJsonId: state.lastSharedJsonId,
         predictors: state.predictors,
         races: state.races,
         betsHistory: state.betsHistory,
@@ -808,6 +839,9 @@
       if (typeof saved.apiKey === 'string') state.apiKey = saved.apiKey;
       if (typeof saved.shareBaseUrl === 'string' && saved.shareBaseUrl.trim()) {
         state.shareBaseUrl = saved.shareBaseUrl.trim();
+      }
+      if (typeof saved.lastSharedJsonId === 'string') {
+        state.lastSharedJsonId = saved.lastSharedJsonId;
       }
       if (saved.betConfig && typeof saved.betConfig === 'object') {
         state.betConfig = { ...state.betConfig, ...saved.betConfig };
@@ -1489,6 +1523,139 @@
           horseMemory: relevantMem
         }
       };
+    }
+
+    // GitHub Pages に置くだけで短いURLのまま自動読み込みされる shared.json を生成
+    function buildSharedJsonPayload(scope = 'all', includeUserMarks = true) {
+      const currentRace = getSelectedRace();
+      const targetRaces = scope === 'current' && currentRace ? [currentRace] : state.races;
+      const clonedRaces = targetRaces.map(r => {
+        const c = JSON.parse(JSON.stringify(r));
+        if (!includeUserMarks) c.userMarks = {};
+        return c;
+      });
+
+      const horseNames = new Set();
+      const relevantConds = {};
+      const relevantJc = {};
+      clonedRaces.forEach(r => {
+        const ck = getConditionKey(r);
+        if (state.aiLearning.conditionProfiles?.[ck]) {
+          relevantConds[ck] = state.aiLearning.conditionProfiles[ck];
+        }
+        (r.horses || []).forEach(h => {
+          horseNames.add(String(h.name || '').replace(/（想定）$/, ''));
+          const jcKey = `${h.jockey}_${r.course}_${r.surface}`;
+          if (state.aiLearning.jockeyCourseStats?.[jcKey]) {
+            relevantJc[jcKey] = state.aiLearning.jockeyCourseStats[jcKey];
+          }
+        });
+      });
+
+      const relevantMem = {};
+      Object.entries(state.aiLearning.horseMemory || {}).forEach(([k, v]) => {
+        if (horseNames.has(k)) relevantMem[k] = v;
+      });
+
+      return {
+        v: 2,
+        sharedId: String(Date.now()),
+        sharedAt: new Date().toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
+        focusRaceId: currentRace?.id || clonedRaces[0]?.id || '',
+        races: clonedRaces,
+        predictors: state.predictors,
+        aiLite: {
+          weights: state.aiLearning.weights,
+          conditionProfiles: relevantConds,
+          jockeyCourseStats: relevantJc,
+          horseMemory: relevantMem
+        }
+      };
+    }
+
+    function downloadSharedJson() {
+      const scope = document.getElementById('shareJsonScopeSelect')?.value || 'all';
+      const includeMarks = !!document.getElementById('shareIncludeMarksChk')?.checked;
+      const payload = buildSharedJsonPayload(scope, includeMarks);
+      if (!payload.races.length) {
+        showToast('⚠️ 書き出すレースデータがまだありません');
+        return;
+      }
+      try {
+        const jsonStr = JSON.stringify(payload, null, 2);
+        const blob = new Blob([jsonStr], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'shared.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(`⬇️ shared.json（${payload.races.length}レース）を保存しました！GitHubへアップロードしてください`);
+      } catch (e) {
+        showToast('⚠️ ファイル保存に失敗しました');
+      }
+    }
+
+    // 同じ公開フォルダにある shared.json を起動時に自動チェックして反映する
+    async function tryLoadFromSharedJson(force = false) {
+      if (!/^https?:$/.test(window.location.protocol)) return false;
+      try {
+        const res = await fetch(`./shared.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return false;
+        const data = await res.json();
+        if (!data || !Array.isArray(data.races) || !data.races.length) return false;
+
+        const incomingId = String(data.sharedId || data.sharedAt || '');
+        const alreadyLoaded = !force && incomingId && state.lastSharedJsonId === incomingId && state.races.length > 0;
+        if (alreadyLoaded) return false;
+
+        if (Array.isArray(data.predictors)) {
+          data.predictors.forEach(sp => {
+            if (sp?.id && !state.predictors.some(p => p.id === sp.id)) {
+              state.predictors.push(sp);
+            }
+          });
+        }
+
+        if (data.aiLite) {
+          if (data.aiLite.weights) {
+            state.aiLearning.weights = { ...state.aiLearning.weights, ...data.aiLite.weights };
+          }
+          if (data.aiLite.conditionProfiles) {
+            state.aiLearning.conditionProfiles = { ...state.aiLearning.conditionProfiles, ...data.aiLite.conditionProfiles };
+          }
+          if (data.aiLite.jockeyCourseStats) {
+            state.aiLearning.jockeyCourseStats = { ...state.aiLearning.jockeyCourseStats, ...data.aiLite.jockeyCourseStats };
+          }
+          if (data.aiLite.horseMemory) {
+            state.aiLearning.horseMemory = { ...state.aiLearning.horseMemory, ...data.aiLite.horseMemory };
+          }
+        }
+
+        data.races.forEach(sharedRace => {
+          if (!sharedRace || !Array.isArray(sharedRace.horses)) return;
+          const existIdx = state.races.findIndex(r => r.id === sharedRace.id || (r.name === sharedRace.name && r.date === sharedRace.date));
+          if (existIdx >= 0) {
+            state.races[existIdx] = sharedRace;
+          } else {
+            state.races.unshift(sharedRace);
+          }
+        });
+
+        const focusRace = state.races.find(r => r.id === data.focusRaceId) || data.races[0];
+        if (focusRace) {
+          state.activeDay = focusRace.dayGroup || 'today';
+          state.selectedRaceId = focusRace.id;
+        }
+        state.lastSharedJsonId = incomingId;
+        state.sharedBannerText = `🎁 最新の共有予想データ（${data.races.length}レース｜${data.sharedAt || '最新'}更新）を読み込みました（APIキー不要）`;
+        saveAppState();
+        return true;
+      } catch (e) {
+        return false;
+      }
     }
 
     async function updateShareModalUrl() {
@@ -5084,6 +5251,16 @@ ${cleanText.slice(0, 12000)}`;
       document.getElementById('submitFinishRaceBtn')?.addEventListener('click', submitFinishRace);
 
       // 家族共有バナー＆共有URL発行モーダル
+      document.getElementById('reloadSharedJsonBtn')?.addEventListener('click', async () => {
+        const ok = await tryLoadFromSharedJson(true);
+        if (ok) {
+          ensureAllFinishedLearned();
+          renderAll();
+          showToast('✅ GitHub上の最新 shared.json を読み込みました！');
+        } else {
+          showToast('ℹ️ 更新された shared.json は見つかりませんでした');
+        }
+      });
       document.getElementById('closeSharedBannerBtn')?.addEventListener('click', () => {
         state.sharedBannerText = '';
         renderAll();
@@ -5091,6 +5268,17 @@ ${cleanText.slice(0, 12000)}`;
       document.getElementById('closeShareModalBtn')?.addEventListener('click', () => closeModal('shareRaceModal'));
       document.getElementById('shareBaseUrlInput')?.addEventListener('change', updateShareModalUrl);
       document.getElementById('shareIncludeMarksChk')?.addEventListener('change', updateShareModalUrl);
+      document.getElementById('downloadSharedJsonBtn')?.addEventListener('click', downloadSharedJson);
+      document.getElementById('copyShortShareMsgBtn')?.addEventListener('click', () => {
+        const race = getSelectedRace();
+        const baseRaw = (document.getElementById('shareBaseUrlInput')?.value || '').trim() || getDefaultShareBaseUrl();
+        const shortUrl = baseRaw.split('#')[0];
+        state.shareBaseUrl = shortUrl;
+        saveAppState();
+        const msg = `🏇【${race?.date || ''} ${race?.name || '今週の競馬予想'}】の予想データを更新しました！\nいつものURLを開くだけで最新データが見られます👇\n${shortUrl}`;
+        copyTextFallback(msg);
+        showToast('📋 短いURL＋LINE用メッセージをコピーしました！');
+      });
       document.getElementById('copyShareMsgBtn')?.addEventListener('click', () => {
         const race = getSelectedRace();
         const url = document.getElementById('shareUrlOutput')?.value || '';
@@ -5238,7 +5426,10 @@ ${cleanText.slice(0, 12000)}`;
       try {
         safeStorage.init();
         loadAppState();
-        await tryLoadFromShareHash();
+        const loadedFromHash = await tryLoadFromShareHash();
+        if (!loadedFromHash) {
+          await tryLoadFromSharedJson(false);
+        }
         ensureAllFinishedLearned();
         initGlobalEvents();
         isAppBooted = true;
