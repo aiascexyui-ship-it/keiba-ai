@@ -197,7 +197,7 @@
       </div>
       <div class="grid grid-cols-[1fr_1fr_1.15fr_auto] sm:flex sm:items-center gap-1.5 w-full sm:w-auto shrink-0">
         <button id="openPasteImportBtn" type="button" class="text-[11px] sm:text-xs font-bold px-2 sm:px-2.5 py-2 rounded-xl whitespace-nowrap text-center bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition">📋 コピペ</button>
-        <button id="openBulkImportBtn" type="button" class="text-[11px] sm:text-xs font-bold px-2 sm:px-2.5 py-2 rounded-xl whitespace-nowrap text-center bg-pink-50 hover:bg-pink-100 text-pink-700 border border-pink-200 transition">🌐 過去一括</button>
+        <button id="openBulkImportBtn" type="button" class="text-[11px] sm:text-xs font-bold px-2 sm:px-2.5 py-2 rounded-xl whitespace-nowrap text-center bg-pink-50 hover:bg-pink-100 text-pink-700 border border-pink-200 transition">🐴 過去5走</button>
         <button id="openAddRaceBtn" type="button" class="text-[11px] sm:text-xs font-bold px-2 sm:px-2.5 py-2 rounded-xl whitespace-nowrap text-center bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 transition">＋ レース追加</button>
         <button id="openSettingsBtn" type="button" aria-label="設定とデータ保存" title="スマホ設定・バックアップ" class="text-xs font-bold px-2.5 py-2 rounded-xl whitespace-nowrap text-center bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 transition">⚙️</button>
       </div>
@@ -388,53 +388,53 @@
 
       <div class="space-y-2 text-xs">
         <div>
-          <label for="shareBaseUrlInput" class="font-bold text-slate-600 block mb-1">家族が開くアプリURL（いつもの短いURL）</label>
-          <input id="shareBaseUrlInput" type="url" placeholder="https://aiascexyui-ship-it.github.io/keiba-ai/" class="w-full px-3 py-2 rounded-xl border border-blue-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-blue-400">
+  <!-- 出走馬の過去5走＆回顧 一括調査モーダル（AIスコア直結） -->
+  <div id="bulkImportModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
+    <div class="bg-white w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl p-5 shadow-2xl border border-pink-100 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-800">🐴 出走馬の過去5走＆回顧を一括調査</h3>
+          <p class="text-[11px] text-slate-500">予想中レースの出走馬ごとに過去5走の内容・結果・不利や回顧を4頭ずつ自動調査し、AIスコアへ直接反映します</p>
         </div>
-
-        <label class="flex items-center gap-2 p-2.5 rounded-xl bg-pink-50/60 border border-pink-100 font-bold text-slate-700 cursor-pointer">
-          <input id="shareIncludeMarksChk" type="checkbox" checked class="accent-pink-500 w-4 h-4">
-          <span>自分のマイ印（◎○▲など）も一緒に共有する</span>
-        </label>
+        <button id="closeBulkImportBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 font-bold shrink-0">✕</button>
       </div>
 
-      <!-- おすすめ：いつもの短いURLのまま見られる shared.json 方式 -->
-      <div class="p-3.5 rounded-2xl bg-gradient-to-br from-blue-50/90 via-white to-pink-50/80 border border-blue-200 space-y-2.5">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-extrabold text-blue-900">🌟 おすすめ：いつもの短いURLで共有（shared.json）</span>
-          <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-pink-600 text-white">スッキリ</span>
-        </div>
-        <p class="text-[11px] text-slate-600 leading-relaxed">
-          ① 下のボタンで <strong>shared.json</strong> を保存 → ② GitHubの <code class="px-1 py-0.5 rounded bg-slate-100 text-slate-700">keiba-ai</code> へアップロード（上書き）するだけで、家族は<strong>いつもの短いURL</strong>を開くだけで自動反映されます！
-        </p>
+      <div id="past5TargetRaceInfo" class="p-3 rounded-2xl bg-gradient-to-r from-blue-50 via-white to-pink-50 border border-blue-200 text-xs space-y-1">
+        <div class="font-extrabold text-blue-900">対象レースを確認中...</div>
+      </div>
 
-        <div class="flex items-center gap-2 text-xs">
-          <label for="shareJsonScopeSelect" class="font-bold text-slate-600 shrink-0">書き出す対象：</label>
-          <select id="shareJsonScopeSelect" class="flex-1 px-2.5 py-1.5 rounded-xl border border-blue-200 bg-white text-xs font-bold">
-            <option value="all">登録中の全レースまとめて共有</option>
-            <option value="current">表示中の1レースのみ共有</option>
-          </select>
-        </div>
+      <div class="space-y-2 text-xs">
+        <label class="font-bold text-slate-600 block">調査モード</label>
+        <select id="past5ModeSelect" class="w-full px-3 py-2.5 rounded-xl border border-blue-200 bg-white font-bold">
+          <option value="missing">未調査の馬だけ過去5走を取得（おすすめ・回数節約）</option>
+          <option value="top8">上位人気・AI注目8頭だけ素早く調査</option>
+          <option value="all">出走全頭（1番〜最終馬番）をまとめて再調査</option>
+        </select>
+        <p class="text-[11px] text-slate-500">※省略を防ぐため4頭ずつ自動で分割してJRA×netkeibaから取得します。取得した過去5走と回顧は `shared.json` で家族にもそのまま共有されます。</p>
+      </div>
 
-        <div class="flex flex-col sm:flex-row gap-2">
-          <button id="downloadSharedJsonBtn" type="button" class="flex-1 py-2.5 px-3 rounded-xl btn-primary text-xs font-extrabold">⬇️ shared.json を保存</button>
-          <button id="copyShortShareMsgBtn" type="button" class="py-2.5 px-3 rounded-xl bg-white hover:bg-blue-50 text-blue-700 border border-blue-300 text-xs font-extrabold shrink-0">📋 短いURLをLINE用にコピー</button>
+      <div id="bulkProgressBox" class="hidden rounded-2xl bg-blue-50 border border-blue-200 p-3 space-y-1.5">
+        <div class="flex items-center justify-between text-xs font-bold text-blue-800">
+          <span id="bulkProgressLabel">出走馬の過去5走を調査中...</span>
+          <span id="bulkProgressPct">0%</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-white overflow-hidden">
+          <div id="bulkProgressBar" class="h-full bg-gradient-to-r from-blue-500 to-pink-500 transition-all duration-300" style="width: 0%"></div>
         </div>
       </div>
 
-      <!-- 従来の長いURL方式（GitHub更新なしで1レースだけ即送りたい時用） -->
-      <details class="p-3 rounded-2xl bg-slate-50 border border-slate-200 text-xs space-y-2">
-        <summary class="font-bold text-slate-600 cursor-pointer select-none">🔗 GitHubを更新せず長いURLで直接送る（1レース用）</summary>
-        <div class="mt-2 space-y-2">
-          <div class="flex items-center justify-between">
-            <label for="shareUrlOutput" class="font-bold text-slate-500 text-[11px]">データ埋め込みURL</label>
-            <span id="shareUrlLengthBadge" class="text-[10px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full">生成中...</span>
-          </div>
-          <textarea id="shareUrlOutput" rows="2" readonly class="w-full px-3 py-2 rounded-xl border border-blue-200 bg-white text-[11px] text-slate-600 break-all"></textarea>
-          <div class="flex gap-2">
-            <button id="copyShareMsgBtn" type="button" class="flex-1 py-2 px-3 rounded-xl bg-blue-600 text-white text-[11px] font-extrabold">📋 LINE文＋長URLコピー</button>
-            <button id="copyShareUrlOnlyBtn" type="button" class="py-2 px-3 rounded-xl bg-white text-blue-700 border border-blue-200 text-[11px] font-extrabold shrink-0">🔗 長URLのみ</button>
-          </div>
+      <div class="flex gap-2">
+        <button id="cancelBulkImportBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-600 text-sm font-bold">閉じる</button>
+        <button id="runPast5BatchBtn" type="button" class="flex-1 py-2.5 rounded-xl btn-primary text-sm font-bold">🚀 過去5走＆回顧を調査</button>
+      </div>
+
+      <!-- 従来の過去重賞レースDB追加（必要な時だけ開く折りたたみ） -->
+      <details class="pt-2 border-t border-slate-100 text-xs space-y-2.5">
+        <summary class="font-bold text-slate-500 cursor-pointer select-none">📚 上級者向け：過去の確定重賞レース自体を過去DBへ追加する</summary>
+        <div class="mt-2.5 space-y-2.5 p-3 rounded-2xl bg-slate-50 border border-slate-200">
+          <div id="bulkPresetContainer" class="flex flex-wrap gap-1.5"></div>
+          <input id="bulkQueryInput" type="text" value="" class="w-full px-3 py-2 rounded-xl border border-blue-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-pink-400">
+          <button id="runBulkImportBtn" type="button" class="w-full py-2 rounded-xl bg-white hover:bg-pink-50 text-pink-700 border border-pink-200 text-xs font-extrabold">🌐 指定した過去レースを過去DBへ追加</button>
         </div>
       </details>
     </div>
@@ -1054,7 +1054,29 @@
         const mem = (!useBaseline && !options.ignoreHorseMemory) ? (state.aiLearning.horseMemory[cleanName] || null) : null;
         const memScore = mem ? mem.delta : 0;
 
-        const rawScore = Math.max(5, trainScore + popScore + trackScore + jockeyScore + slowStartPenalty + styleCondBonus + predictorScore + videoTalkScore + memScore);
+        // 9. 出走馬の過去5走＆回顧スコア（内容・不利・同条件適性をAIスコアへ直接反映）
+        const pastRuns = Array.isArray(h.pastRuns) ? h.pastRuns : [];
+        const pastSummary = h.pastSummary || null;
+        let pastScore = 0;
+        if (!useBaseline && (pastRuns.length || pastSummary)) {
+          if (typeof pastSummary?.delta === 'number') {
+            pastScore += clamp(pastSummary.delta, -8, 10);
+          }
+          // 直近5走の同芝ダート・近距離好走による客観的安定感ボーナス
+          let goodRuns = 0;
+          let sameCondGood = 0;
+          pastRuns.slice(0, 5).forEach(pr => {
+            const fin = Number(pr.finish) || 99;
+            if (fin <= 3) goodRuns++;
+            const distDiff = Math.abs((Number(pr.distance) || 0) - (Number(race.distance) || 0));
+            if (fin <= 3 && (!pr.surface || pr.surface === race.surface) && distDiff <= 200) {
+              sameCondGood++;
+            }
+          });
+          pastScore += clamp(goodRuns * 0.8 + sameCondGood * 1.1, 0, 6);
+        }
+
+        const rawScore = Math.max(5, trainScore + popScore + trackScore + jockeyScore + slowStartPenalty + styleCondBonus + predictorScore + videoTalkScore + memScore + pastScore);
 
         return {
           horse: h,
@@ -1064,6 +1086,8 @@
           jcStat,
           predBadges,
           mem,
+          pastRuns,
+          pastSummary,
           features: {
             train: (trainRaw - 11) / 11,     // 約 -0.8 〜 +1.0 に標準化
             pop: (popRaw - 12) / 14,
@@ -1080,7 +1104,8 @@
             slow: Math.round(slowStartPenalty * 10) / 10,
             cond: Math.round(styleCondBonus * 10) / 10,
             pred: Math.round(predictorScore + videoTalkScore),
-            mem: Math.round(memScore)
+            mem: Math.round(memScore),
+            past: Math.round(pastScore * 10) / 10
           }
         };
       });
@@ -1942,7 +1967,9 @@
             trainNote: String(h.trainNote || '照合取得データ').trim(),
             slowStart: clamp(Number(h.slowStart) || 11, 3, 40),
             scratched: !!h.scratched,
-            videoComments: Array.isArray(h.videoComments) ? h.videoComments : []
+            videoComments: Array.isArray(h.videoComments) ? h.videoComments : [],
+            pastRuns: Array.isArray(h.pastRuns) ? h.pastRuns : [],
+            pastSummary: h.pastSummary || null
           };
         })
         .sort((a, b) => a.num - b.num);
@@ -2218,7 +2245,9 @@ ${isPast ? '結果が確定しているため、上位5頭だけに省略せず�
               const prev = oldByName[nh.name] || oldByNum[nh.num];
               return {
                 ...nh,
-                videoComments: prev?.videoComments || nh.videoComments || []
+                videoComments: prev?.videoComments || nh.videoComments || [],
+                pastRuns: (prev?.pastRuns && prev.pastRuns.length) ? prev.pastRuns : (nh.pastRuns || []),
+                pastSummary: prev?.pastSummary || nh.pastSummary || null
               };
             });
             // 新取得の方が少ない場合（万が一上位5頭のみ返ってきた場合）は既存馬を消さずにマージ
@@ -2301,757 +2330,215 @@ ${isPast ? '結果が確定しているため、上位5頭だけに省略せず�
     }
 
     // =========================================================================
-    // 予想師ごとの仕様（しろクロ＝本命1頭のみ／ナーツ＝本命1頭＋高評価上位4頭）に沿ってメンバー結果を正規化反映
-    function applyParsedPredictorMembers(pred, pd, parsed) {
-      const rawMembers = Array.isArray(parsed.members) ? parsed.members : [];
-      let normalized = rawMembers.map(m => {
-        const hm = Number(m.honmei) || Number(Object.entries(m.picks || {}).find(([, v]) => v === '◎')?.[0]) || 0;
-        const topRated = Array.isArray(m.topRated)
-          ? m.topRated.map(t => ({ num: Number(t.num) || 0, score: String(t.score || '').trim(), note: String(t.note || '').trim() })).filter(t => t.num > 0 && t.num !== hm).slice(0, 4)
-          : [];
-        let mPicks = {};
-        if (isHonmeiOnlyPredictor(pred)) {
-          if (hm > 0) mPicks[String(hm)] = '◎';
-        } else if (isTopRatedModePredictor(pred)) {
-          if (hm > 0) mPicks[String(hm)] = '◎';
-          topRated.forEach((t, idx) => { mPicks[String(t.num)] = t.score || `高${idx + 1}`; });
-        } else {
-          mPicks = (m.picks && typeof m.picks === 'object') ? { ...m.picks } : {};
-          if (hm > 0 && !mPicks[String(hm)]) mPicks[String(hm)] = '◎';
-        }
-        return {
-          name: String(m.name || pred.name),
-          honmei: hm,
-          comment: String(m.comment || ''),
-          topRated,
-          picks: mPicks
-        };
-      }).filter(m => m.honmei > 0 || (m.topRated && m.topRated.length) || Object.keys(m.picks).length > 0);
-
-      if (pred.id === 'umaking') {
-        const narts = normalized.filter(m => m.name.includes('ナーツ') || m.name.includes('中井'));
-        if (narts.length) normalized = [narts[0]];
-        else if (normalized.length) normalized = [{ ...normalized[0], name: 'ナーツ' }];
-      }
-
-      if (Array.isArray(parsed.topRated) && parsed.topRated.length && isTopRatedModePredictor(pred)) {
-        pd.topRated = parsed.topRated.map(t => ({ num: Number(t.num) || 0, score: String(t.score || '').trim(), note: String(t.note || '').trim() })).filter(t => t.num > 0).slice(0, 4);
-        if (normalized[0] && (!normalized[0].topRated || !normalized[0].topRated.length)) {
-          normalized[0].topRated = pd.topRated.filter(t => t.num !== normalized[0].honmei).slice(0, 4);
-        }
-      } else if (normalized[0]?.topRated?.length) {
-        pd.topRated = normalized[0].topRated;
-      }
-
-      if (normalized.length) {
-        pd.members = normalized;
-        const merged = {};
-        normalized.forEach(m => {
-          Object.entries(m.picks || {}).forEach(([k, v]) => {
-            if (!merged[k] || v === '◎') merged[k] = v;
-          });
-        });
-        pd.picks = merged;
-        pd.finalStatus = 'ready';
-      } else if (!isHonmeiOnlyPredictor(pred) && parsed.picks && Object.keys(parsed.picks).length > 0) {
-        pd.picks = parsed.picks;
-        pd.finalStatus = 'ready';
-      }
+    // 出走馬ごとの過去5走（内容・着順・上がり・回顧）自動調査エンジン（AIスコア直結）
+    // =========================================================================
+    function normalizePastRuns(rawRuns) {
+      if (!Array.isArray(rawRuns)) return [];
+      return rawRuns
+        .filter(r => r && (r.raceName || r.date))
+        .slice(0, 5)
+        .map(r => ({
+          date: String(r.date || '').trim(),
+          raceName: String(r.raceName || 'レース').trim(),
+          course: String(r.course || '').trim(),
+          surface: String(r.surface || '').trim(),
+          distance: Number(r.distance) || 0,
+          going: String(r.going || '').trim(),
+          finish: Number(r.finish) || 0,
+          pop: Number(r.pop) || 0,
+          margin: String(r.margin || '').trim(),
+          agari: String(r.agari || '').trim(),
+          passing: String(r.passing || '').trim(),
+          review: String(r.review || '').trim()
+        }));
     }
 
-    // URL不要で対象予想師のYouTube最新動画（週中調教＋最終本命）を即時自動検索＆AI反映
-    async function fetchPredictorVideoAuto(raceId, predId, isAutoRetry = false) {
-      const race = state.races.find(r => r.id === raceId);
-      const pred = state.predictors.find(p => p.id === predId);
-      if (!race || !pred) return;
+    async function fetchPast5RunsChunk(race, horsesChunk) {
+      const targetList = horsesChunk.map(h => `${h.num}番 ${h.name}（想定騎手:${h.jockey}）`).join('\n');
+      const systemPrompt = [
+        'あなたはJRA中央競馬の競走馬戦績・レース回顧アナリストです。',
+        'Google検索でnetkeiba(db.netkeiba.com)とJRA公式サイト(jra.go.jp)を参照し、指定された各出走馬の「直近5レース（過去5走）」の正確な戦績（年月日・レース名・競馬場・芝ダート・距離・馬場・着順・人気・着差・上がり3F・通過順）と、各レースの内容・不利・展開を踏まえた簡潔な回顧（review）をJSONのみで返してください。',
+        'さらに、今回のレース条件（競馬場・芝ダート・距離）に対する適性と過去5走の内容を踏まえた総合評価スコア補正（delta: -6〜+8の整数）、評価タグ（tag）、総評（note）、条件適性メモ（courseFit）を各馬に出力してください。',
+        '【絶対厳守】実在する戦績のみを返し、架空のレース結果や別馬の戦績を絶対に混ぜないでください。不明な項目は空文字や0にしてください。'
+      ].join('\n');
 
-      const key = `${raceId}_${predId}`;
-      if (state.fetchingPredictorKey === key) return;
-      state.fetchingPredictorKey = key;
-      renderAll();
+      const userQuery = `【今回の予想対象レース】
+開催日: ${race.date} / ${race.course}${race.raceNum} ${race.name}（${race.surface}${race.distance}m・${race.direction}回り・馬場:${race.trackBias?.going || '良'} ${race.trackBias?.label || ''}）
 
-      if (!race.predictorData) race.predictorData = {};
-      if (!race.predictorData[predId]) {
-        race.predictorData[predId] = { midweekStatus: 'none', midweekTop: [], finalStatus: 'waiting', members: [], picks: {}, topRated: [], talkInsights: [], videoSummary: '', videoUrl: '' };
-      }
-      const pd = race.predictorData[predId];
+【過去5走を調査する出走馬（計${horsesChunk.length}頭）】
+${targetList}
 
-      showToast(`🔍 ${pred.name}の「${race.name}」最新動画をURL不要で自動検索中...`);
-
-      try {
-        const horseRef = race.horses.map(h => `${h.num}:${h.name}`).join(', ');
-        const predHint = getPredictorPromptHint(pred);
-        const isShirokuro = pred.id === 'shirokuro';
-        const isUmaking = pred.id === 'umaking';
-
-        const systemPrompt = [
-          'あなたはYouTube競馬予想動画の自動検索・解析エンジンです。',
-          'Google検索を用いて、指定されたYouTubeチャンネルの該当レース予想動画を探し、公開済み動画から明確に確認できた事実のみをJSONで返してください。',
-          predHint,
-          '【厳守1：推測・捏造の完全禁止】検索スニペットやページ本文に「〇〇の本命は△△」と明確に書かれていない場合、絶対に雰囲気や人気・週中調教1位から推測して当てはめないこと。確認できない場合は必ず honmei: 0 / finalFound: false とすること。',
-          '【厳守2：2人組の取り違え禁止】「しろ（白）」と「クロ（黒）」の発言者を厳密に区別すること。',
-          '【厳守3：チャンネル実態の遵守】しろクロ競馬は各本命1頭のみ（対抗○・▲・△は絶対に出力しない）。ウマキんグはナーツの本命1頭＋評価点数の高い上位4頭のみ。別年の動画は絶対に混ぜないこと。'
-        ].filter(Boolean).join('\n');
-
-        const memberTemplate = isShirokuro
-          ? `  "members": [\n    {"name": "しろ", "honmei": 0, "comment": "しろの本命理由（確認できた場合のみ）"},\n    {"name": "クロ(クロサキ)", "honmei": 0, "comment": "クロサキの本命理由（確認できた場合のみ）"}\n  ],`
-          : isUmaking
-            ? `  "members": [\n    {"name": "ナーツ", "honmei": 0, "comment": "本命理由", "topRated": [{"num": 2, "score": "90点", "note": "評価理由"}]}\n  ],`
-            : `  "members": [{"name": "${pred.name}", "honmei": 0, "comment": "本命理由", "picks": {}}],`;
-
-        const userQuery = `対象レース: ${race.date} ${race.course}${race.raceNum} ${race.name}（出走馬: ${horseRef}）
-YouTubeチャンネル名: ${pred.name}
-${predHint ? `特別ルール: ${predHint}` : ''}
-
-Google検索で「${pred.name} ${race.name} 本命」等を確認し、確実に裏付けが取れた情報と対象YouTube動画URLをJSONで返してください。
 出力JSON形式:
 {
-  "videoUrl": "見つかったYouTube動画URL（なければ空文字）",
-  "videoSummary": "動画全体の予想の方向性・見解まとめ（3〜4行）",
-  "midweekFound": false,
-  "midweekTitle": "",
-  "midweekTop": [{"num": 1, "rank": 1, "reason": "調教評価理由"}],
-  "finalFound": false,
-${memberTemplate}
-  "talkInsights": ["動画内の重要見解1", "見解2"],
-  "horseComments": {"1": "高評価：〜"}
+  "horses": [
+    {
+      "num": 1,
+      "name": "馬名",
+      "pastSummary": {
+        "delta": 4,
+        "tag": "🔥 不利あり見直し・適性◎",
+        "courseFit": "左回り芝2400mはベスト条件",
+        "note": "前走は直線詰まりながら上がり最速で0.2秒差。着順以上に強い内容で今回巻き返し濃厚。"
+      },
+      "pastRuns": [
+        {
+          "date": "2026/10/25",
+          "raceName": "天皇賞(秋)",
+          "course": "東京",
+          "surface": "芝",
+          "distance": 2000,
+          "going": "良",
+          "finish": 3,
+          "pop": 4,
+          "margin": "+0.2",
+          "agari": "33.1",
+          "passing": "6-6-5",
+          "review": "道中折り合い良好。直線で進路を切り替えるロスがありながら鋭く伸びた。"
+        }
+      ]
+    }
+  ]
 }`;
 
-        const text = await callGeminiWithSearch(systemPrompt, userQuery);
-        let parsed = extractJsonFromText(text);
-        let usedDirectVideo = false;
+      const text = await callGeminiWithSearch(systemPrompt, userQuery);
+      const parsed = extractJsonFromText(text);
+      if (!parsed || !Array.isArray(parsed.horses)) return 0;
 
-        // 検索で動画URLが見つかったのに本命が未確認（またはしろクロ競馬で正確性確保したい）場合、動画の音声・テロップを直接AIに聴かせて補完
-        const foundVid = parsed?.videoUrl ? extractYoutubeVideoId(parsed.videoUrl) : null;
-        const foundAnyHonmei = Array.isArray(parsed?.members) && parsed.members.some(m => Number(m.honmei) > 0);
-        if (foundVid && (!foundAnyHonmei || isShirokuro)) {
+      const stamp = new Date().toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' });
+      let updated = 0;
+      parsed.horses.forEach(item => {
+        const target = horsesChunk.find(h => h.num === Number(item.num) || h.name === String(item.name || '').trim());
+        if (!target) return;
+        const runs = normalizePastRuns(item.pastRuns);
+        if (runs.length) {
+          target.pastRuns = runs;
+        }
+        if (item.pastSummary && typeof item.pastSummary === 'object') {
+          target.pastSummary = {
+            delta: clamp(Number(item.pastSummary.delta) || 0, -6, 8),
+            tag: String(item.pastSummary.tag || '過去5走分析済').trim(),
+            courseFit: String(item.pastSummary.courseFit || '').trim(),
+            note: String(item.pastSummary.note || '').trim(),
+            updatedAt: stamp
+          };
+        }
+        if (runs.length || item.pastSummary) updated++;
+      });
+      return updated;
+    }
+
+    async function runPast5RunsBatchResearch() {
+      const race = getSelectedRace();
+      if (!race || !Array.isArray(race.horses) || !race.horses.length) {
+        showToast('⚠️ 先に予想したいレースの出馬表を取得してください');
+        return;
+      }
+
+      const mode = document.getElementById('past5ModeSelect')?.value || 'missing';
+      const active = race.horses.filter(h => !h.scratched);
+      let targets = [];
+      if (mode === 'missing') {
+        targets = active.filter(h => !Array.isArray(h.pastRuns) || h.pastRuns.length === 0);
+        if (!targets.length) {
+          showToast('✅ 全頭の過去5走はすでに調査済みです（再調査したい場合は「全頭を再調査」を選んでください）');
+          return;
+        }
+      } else if (mode === 'top8') {
+        const an = computeRaceAnalysis(race);
+        targets = an.ranked.slice(0, 8).map(x => x.horse);
+      } else {
+        targets = [...active];
+      }
+
+      const btn = document.getElementById('runPast5BatchBtn');
+      const box = document.getElementById('bulkProgressBox');
+      const lbl = document.getElementById('bulkProgressLabel');
+      const pctEl = document.getElementById('bulkProgressPct');
+      const bar = document.getElementById('bulkProgressBar');
+
+      const setProg = (pct, msg) => {
+        if (lbl) lbl.textContent = msg;
+        if (pctEl) pctEl.textContent = `${pct}%`;
+        if (bar) bar.style.width = `${pct}%`;
+      };
+
+      if (btn) btn.disabled = true;
+      if (box) box.classList.remove('hidden');
+
+      const chunkSize = 4;
+      let doneHorses = 0;
+      let totalUpdated = 0;
+      let hadError = false;
+
+      try {
+        for (let i = 0; i < targets.length; i += chunkSize) {
+          const chunk = targets.slice(i, i + chunkSize);
+          const namesLabel = chunk.map(h => `${h.num}${h.name.slice(0, 4)}`).join('・');
+          const pct = Math.max(5, Math.round((doneHorses / targets.length) * 100));
+          setProg(pct, `調査中 (${doneHorses + 1}〜${Math.min(targets.length, doneHorses + chunk.length)}/${targets.length}頭): ${namesLabel}`);
+
           try {
-            showToast(`🎧 ${pred.name}の動画を発見！音声・テロップをAIが直接聴き取って確認中...`);
-            const directUrl = `https://www.youtube.com/watch?v=${foundVid}`;
-            const directPrompt = [
-              'あなたはYouTube競馬予想動画の音声・映像・テロップ直接解析エンジンです。',
-              'この動画の音声と画面テロップを最初から最後まで確認し、話者の名乗り（「私、クロサキの本命は〜」「しろの本命は〜」「ナーツの本命は〜」等）と本命馬を正確にJSONで抽出してください。',
-              predHint,
-              '【厳守】動画内で明確に発言・表示された内容のみを出力すること。週中調教評価（クロサキ担当）と最終本命を混同しないこと。'
-            ].filter(Boolean).join('\n');
-            const directText = await callGeminiWithYoutubeVideo(directUrl, directPrompt, `対象レース: ${race.date} ${race.name}（出走馬: ${horseRef}）\nこの動画の音声・テロップから正確な本命馬・理由・動画まとめをJSONで返してください。\n形式:\n{\n  "found": true,\n  "videoSummary": "動画全体のまとめ（3〜4行）",\n  "midweekFound": false,\n  "midweekTitle": "",\n  "midweekTop": [{"num": 1, "rank": 1, "reason": "調教評価理由"}],\n  "finalFound": true,\n${memberTemplate}\n  "talkInsights": ["重要見解1", "見解2"],\n  "horseComments": {"1": "高評価：〜"}\n}`);
-            const directParsed = extractJsonFromText(directText);
-            if (directParsed && (directParsed.finalFound || (Array.isArray(directParsed.members) && directParsed.members.some(m => Number(m.honmei) > 0)))) {
-              parsed = { ...parsed, ...directParsed, videoUrl: directUrl };
-              usedDirectVideo = true;
+            const cnt = await fetchPast5RunsChunk(race, chunk);
+            totalUpdated += cnt;
+            saveAppState();
+          } catch (chunkErr) {
+            hadError = true;
+            if (chunkErr?.status === 429) {
+              setProg(pct, '無料枠制限(429)のため一時停止しました。取得済み分を保存します...');
+              break;
             }
-          } catch (directErr) {
-            // 直接視聴不可時は検索結果のまま続行
+          }
+
+          doneHorses += chunk.length;
+          if (i + chunkSize < targets.length) {
+            await new Promise(r => setTimeout(r, 1200));
           }
         }
-
-        const hasValidMember = Array.isArray(parsed?.members) && parsed.members.some(m => Number(m.honmei) > 0 || (Array.isArray(m.topRated) && m.topRated.length > 0));
-        if (!parsed || (!parsed.finalFound && !parsed.midweekFound && !hasValidMember)) {
-          pd.updatedAt = `検索済・本命未確認 (${new Date().toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' })})`;
-          if (!isAutoRetry) {
-            showToast(`⏳ ${pred.name}の本命情報は確認できませんでした（動画URLを下の欄に貼ると音声から直接聴き取れます）`);
-          }
-          return;
-        }
-
-        const timeLabel = new Date().toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' });
-        if (parsed.videoUrl && extractYoutubeVideoId(parsed.videoUrl)) {
-          pd.videoUrl = parsed.videoUrl;
-        }
-        if (parsed.videoSummary) {
-          pd.videoSummary = String(parsed.videoSummary).trim();
-        }
-
-        if (parsed.midweekFound && Array.isArray(parsed.midweekTop) && parsed.midweekTop.length) {
-          pd.midweekStatus = 'ready';
-          pd.midweekTitle = parsed.midweekTitle || `${race.name} 調教評価動画`;
-          pd.midweekTop = parsed.midweekTop.map((m, i) => ({
-            num: Number(m.num),
-            rank: Number(m.rank) || (i + 1),
-            reason: String(m.reason || '').trim()
-          })).filter(m => m.num > 0);
-        }
-
-        if (parsed.finalFound || hasValidMember) {
-          applyParsedPredictorMembers(pred, pd, parsed);
-        }
-
-        if (Array.isArray(parsed.talkInsights) && parsed.talkInsights.length) {
-          pd.talkInsights = parsed.talkInsights.map(String);
-        }
-
-        if (parsed.horseComments && typeof parsed.horseComments === 'object') {
-          Object.entries(parsed.horseComments).forEach(([numStr, comment]) => {
-            const h = race.horses.find(x => x.num === Number(numStr));
-            if (h && comment) {
-              if (!Array.isArray(h.videoComments)) h.videoComments = [];
-              const tag = `${pred.emoji}${pred.name}：${String(comment)}`;
-              if (!h.videoComments.includes(tag)) h.videoComments.push(tag);
-            }
-          });
-        }
-        pd.updatedAt = usedDirectVideo ? `動画直接視聴取得済 (${timeLabel})` : `自動検索取得済 (${timeLabel})`;
-        if (pd.finalStatus === 'ready') clearRetryTimer(raceId, predId);
-        showToast(usedDirectVideo
-          ? `🎧 ${pred.name}の動画をAIが直接聴き取り、本命と解説まとめを反映しました！`
-          : `✅ ${pred.name}の最新動画を取得しました（本命が違う場合は下のURL直接解析またはクイック修正をご利用ください）`);
-      } catch (err) {
-        const hint = !state.apiKey ? '（外部サイト公開時は右上の⚙️からGemini APIキーを設定してください）' : '';
-        if (!isAutoRetry) showToast(`⚠️ ${pred.name}の動画自動検索に失敗しました${hint}`);
       } finally {
-        state.fetchingPredictorKey = null;
-        renderAll();
+        setProg(100, `完了！${totalUpdated}頭の過去5走＆回顧をAIスコアへ反映しました`);
+        await new Promise(r => setTimeout(r, 450));
+        if (btn) btn.disabled = false;
+        if (box) box.classList.add('hidden');
+        closeModal('bulkImportModal');
       }
-    }
 
-    function scheduleRetryTimer(raceId, predId, intervalMin = 15, urlVal = '') {
-      const key = `${raceId}_${predId}`;
-      const mins = clamp(Number(intervalMin) || 15, 1, 120);
-      state.retryTimers[key] = {
-        raceId,
-        predId,
-        intervalMin: mins,
-        url: String(urlVal || '').trim(),
-        nextRunAt: Date.now() + mins * 60000
-      };
-      startRetryTicker();
+      if (totalUpdated > 0) {
+        race.lastUpdated = `過去5走調査済 (${new Date().toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' })})`;
+        showToast(hadError
+          ? `🐴 ${totalUpdated}頭の過去5走＆回顧を反映しました（残りは1分ほど置いて「未調査のみ」で続きから取得できます）`
+          : `🐴 ${totalUpdated}頭の過去5走・内容・回顧を取得し、AI総合スコアへ直結反映しました！`);
+      } else {
+        const hint = !state.apiKey ? '（外部サイト公開時は右上の⚙️からGemini APIキーを設定してください）' : '';
+        showToast(`⚠️ 過去5走を取得できませんでした${hint}`);
+      }
       renderAll();
     }
 
-    function clearRetryTimer(raceId, predId) {
-      const key = `${raceId}_${predId}`;
-      delete state.retryTimers[key];
-      if (!Object.keys(state.retryTimers).length && retryTickerInterval) {
-        clearInterval(retryTickerInterval);
-        retryTickerInterval = null;
+    async function fetchSingleHorsePast5Runs(horseNum) {
+      const race = getSelectedRace();
+      const horse = race?.horses.find(h => h.num === horseNum);
+      if (!race || !horse) return;
+      const btn = document.getElementById('singleHorsePast5Btn');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = '🔍 JRA×netkeibaから過去5走を調査中...';
       }
-    }
-
-    async function analyzeYoutubeUrlForPredictor(raceId, predId, urlVal, isAutoRetry = false) {
-      const race = state.races.find(r => r.id === raceId);
-      const pred = state.predictors.find(p => p.id === predId);
-      if (!race || !pred) return;
-
-      const cleanUrl = String(urlVal || '').trim();
-      if (!cleanUrl) {
-        if (!isAutoRetry) showToast('⚠️ 解析したいYouTube動画のURLを入力してください');
-        return;
-      }
-
-      const videoId = extractYoutubeVideoId(cleanUrl);
-      if (!videoId) {
-        if (!isAutoRetry) showToast('⚠️ 有効なYouTube動画URLを入力してください（youtube.com / youtu.be）');
-        return;
-      }
-
-      if (!race.predictorData) race.predictorData = {};
-      if (!race.predictorData[predId]) {
-        race.predictorData[predId] = { midweekStatus: 'none', midweekTop: [], finalStatus: 'waiting', members: [], picks: {}, talkInsights: [], videoUrl: cleanUrl };
-      }
-      const pd = race.predictorData[predId];
-      pd.videoUrl = cleanUrl;
-      const canonicalUrl = `https://www.youtube.com/watch?v=${videoId}`;
-
-      showToast(`🎧 ${pred.name}のYouTube動画（ID:${videoId}）の音声・テロップをAIが直接聴き取り解析中...`);
-
       try {
-        const horseRef = race.horses.map(h => `${h.num}:${h.name}`).join(', ');
-        const predHint = getPredictorPromptHint(pred);
-        const memberJsonSample = pred.id === 'shirokuro'
-          ? '{"name": "しろ", "honmei": 0, "comment": "しろの本命理由"}, {"name": "クロ(クロサキ)", "honmei": 0, "comment": "クロサキの本命理由"}'
-          : pred.id === 'umaking'
-            ? '{"name": "ナーツ", "honmei": 0, "comment": "本命理由", "topRated": [{"num": 2, "score": "90点", "note": "評価理由"}]}'
-            : `{"name": "${pred.name}", "honmei": 0, "comment": "本命理由", "picks": {}}`;
-
-        const userQuery = `対象レース: ${race.date} ${race.name}（出走馬: ${horseRef}）
-チャンネル名: ${pred.name}
-動画URL: ${canonicalUrl}
-${predHint ? `特別ルール: ${predHint}` : ''}
-
-この動画の音声・テロップ内容を最初から最後まで確認し、話者の名乗り（「私、クロサキの本命は〜」「しろの本命は〜」等）と本命馬・動画まとめをJSONで返してください。
-形式:
-{
-  "found": true,
-  "videoSummary": "動画全体の予想まとめ（3〜4行）",
-  "isMidweekTraining": false,
-  "midweekTitle": "",
-  "midweekTop": [{"num": 1, "rank": 1, "reason": "調教評価理由"}],
-  "members": [
-    ${memberJsonSample}
-  ],
-  "talkInsights": ["動画内の重要見解1", "見解2"],
-  "horseComments": {"1": "高評価：〜"}
-}`;
-
-        let parsed = null;
-        let usedDirectVideo = false;
-
-        // ① まず動画の音声・映像・テロップをGeminiへ直接読み込ませて解析
-        try {
-          const directSystemPrompt = [
-            'あなたはYouTube競馬予想動画の音声・映像・テロップ直接解析エンジンです。',
-            '動画内の発言（「私、クロサキの本命は〜」「しろの本命は〜」等）と画面のテロップを直接確認し、明確に発表された本命馬と理由のみをJSONで返してください。',
-            predHint,
-            '【厳守】しろクロ競馬は「しろ」「クロ(クロサキ)」各本命1頭のみ（○▲△は絶対に出力しない）。ウマキんグはナーツの本命1頭＋高評価上位4頭のみ。動画内で発表されていない場合は推測せず honmei: 0 とすること。'
-          ].filter(Boolean).join('\n');
-          const directText = await callGeminiWithYoutubeVideo(canonicalUrl, directSystemPrompt, userQuery);
-          parsed = extractJsonFromText(directText);
-          if (parsed && parsed.found !== false) {
-            usedDirectVideo = true;
-          }
-        } catch (directErr) {
-          // 直接視聴が制限されている動画や通信環境の場合は②の検索解析へ自動フォールバック
-        }
-
-        // ② 直接視聴で取得できなかった場合のみ、Google検索ベースの解析へフォールバック
-        if (!parsed || parsed.found === false) {
-          const searchSystemPrompt = [
-            'あなたはYouTube競馬予想動画のテキスト解析エンジンです。',
-            'Google検索を用いて指定されたYouTube動画のタイトル・概要欄・発言内容を調査し、明確に確認できた事実のみJSONで返してください。',
-            predHint,
-            '【厳守】しろクロ競馬は「しろ」「クロ(クロサキ)」各本命1頭のみ（○▲△は絶対に出力しない）。ウマキんグはナーツの本命1頭＋高評価上位4頭のみ。確証がない場合は推測せず honmei: 0 / found: false とすること。'
-          ].filter(Boolean).join('\n');
-          const searchText = await callGeminiWithSearch(searchSystemPrompt, userQuery);
-          parsed = extractJsonFromText(searchText);
-        }
-
-        if (!parsed || parsed.found === false) {
-          pd.updatedAt = '動画未取得（時間をおいて再取得可）';
-          showToast('⏳ 動画の読み取りができませんでした。公開設定やURLをご確認のうえ、下のクイック修正または字幕コピペをご利用ください。');
+        const cnt = await fetchPast5RunsChunk(race, [horse]);
+        if (cnt > 0) {
+          saveAppState();
+          showToast(`🐴 ${horse.num}番${horse.name}の過去5走＆回顧をAIスコアに反映しました！`);
           renderAll();
-          return;
+          openHorseModal(horseNum);
+        } else {
+          showToast(`⚠️ ${horse.name}の過去5走を取得できませんでした`);
+          if (btn) { btn.disabled = false; btn.textContent = '🔍 この馬の過去5走＆回顧を調査'; }
         }
-
-        const timeLabel = new Date().toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' });
-        if (parsed.videoSummary) {
-          pd.videoSummary = String(parsed.videoSummary).trim();
-        }
-        if (parsed.isMidweekTraining && Array.isArray(parsed.midweekTop) && parsed.midweekTop.length) {
-          pd.midweekStatus = 'ready';
-          pd.midweekTitle = parsed.midweekTitle || `${race.name} 調教評価動画`;
-          pd.midweekTop = parsed.midweekTop.map((m, i) => ({
-            num: Number(m.num),
-            rank: Number(m.rank) || (i + 1),
-            reason: String(m.reason || '').trim()
-          })).filter(m => m.num > 0);
-        }
-
-        applyParsedPredictorMembers(pred, pd, parsed);
-
-        if (Array.isArray(parsed.talkInsights) && parsed.talkInsights.length) {
-          pd.talkInsights = parsed.talkInsights.map(String);
-        }
-        if (parsed.horseComments && typeof parsed.horseComments === 'object') {
-          Object.entries(parsed.horseComments).forEach(([numStr, comment]) => {
-            const h = race.horses.find(x => x.num === Number(numStr));
-            if (h && comment) {
-              if (!Array.isArray(h.videoComments)) h.videoComments = [];
-              const tag = `${pred.emoji}${pred.name}：${String(comment)}`;
-              if (!h.videoComments.includes(tag)) h.videoComments.push(tag);
-            }
-          });
-        }
-        pd.updatedAt = usedDirectVideo ? `動画直接視聴解析済 (${timeLabel})` : `URL検索解析済 (${timeLabel})`;
-        if (pd.finalStatus === 'ready') clearRetryTimer(raceId, predId);
-        showToast(usedDirectVideo
-          ? `🎧 ${pred.name}の動画音声・テロップから直接本命とまとめを抽出しました！`
-          : `✅ ${pred.name}の動画内容を解析してAI予想に反映しました！`);
       } catch (err) {
-        const hint = !state.apiKey ? '（外部サイト公開時は右上の⚙️からGemini APIキーを設定してください）' : '';
-        showToast(`⚠️ 動画URLの解析に失敗しました${hint}`);
-      } finally {
-        renderAll();
+        const shortErr = err?.message ? ` [${String(err.message).slice(0, 50)}]` : '';
+        showToast(`⚠️ 取得エラー${shortErr}`);
+        if (btn) { btn.disabled = false; btn.textContent = '🔍 この馬の過去5走＆回顧を調査'; }
       }
-    }
-
-    // 動画の字幕（文字起こし）・概要欄・コメント欄コピペからメンバー別の印とまとめを正確に抽出
-    async function analyzePredictorPastedText(raceId, predId, rawText) {
-      const race = state.races.find(r => r.id === raceId);
-      const pred = state.predictors.find(p => p.id === predId);
-      if (!race || !pred) return;
-
-      const cleanText = String(rawText || '').trim();
-      if (!cleanText) {
-        showToast('⚠️ YouTubeの字幕（文字起こし）や概要欄テキストを貼り付けてください');
-        return;
-      }
-
-      const key = `${raceId}_${predId}`;
-      state.fetchingPredictorKey = key;
-      renderAll();
-
-      if (!race.predictorData) race.predictorData = {};
-      if (!race.predictorData[predId]) {
-        race.predictorData[predId] = { midweekStatus: 'none', midweekTop: [], finalStatus: 'waiting', members: [], picks: {}, talkInsights: [], videoSummary: '', videoUrl: '' };
-      }
-      const pd = race.predictorData[predId];
-
-      showToast(`📝 ${pred.name}の貼り付けテキストから本命・印・まとめを正確解析中...`);
-
-      try {
-        const horseRef = race.horses.map(h => `${h.num}:${h.name}`).join(', ');
-        const predHint = getPredictorPromptHint(pred);
-        const systemPrompt = [
-          'あなたはYouTube競馬予想動画の文字起こし・概要欄の精密パーサーです。',
-          'ユーザーが貼り付けたテキストに書かれている内容のみを根拠に、メンバー別の本命・印・コメント・動画まとめをJSONで抽出してください。',
-          predHint,
-          '【絶対厳守】テキストに書かれていない馬番や印を絶対に推測・補完しないこと。「しろ（白）」と「クロ（黒）」の発言者を厳密に区別すること。JSONのみ返してください。'
-        ].filter(Boolean).join('\n');
-
-        const userQuery = `対象レース: ${race.date} ${race.name}（出走馬: ${horseRef}）
-チャンネル名: ${pred.name}
-${predHint ? `特別ルール: ${predHint}` : ''}
-
-以下の貼り付けテキストのみから、動画まとめ・メンバー別の本命・重要見解を抽出してください。
-出力JSON形式:
-{
-  "videoSummary": "動画全体の予想まとめ（3〜4行）",
-  "members": [
-    ${pred.id === 'shirokuro' ? '{"name": "しろ", "honmei": 14, "comment": "本命理由"}, {"name": "クロ", "honmei": 1, "comment": "本命理由"}' : pred.id === 'umaking' ? '{"name": "ナーツ", "honmei": 1, "comment": "本命理由", "topRated": [{"num": 2, "score": "90点", "note": "評価理由"}]}' : `{"name": "${pred.name}", "honmei": 1, "comment": "本命理由", "picks": {"1": "◎"}}`}
-  ],
-  "talkInsights": ["重要見解1", "重要見解2"]
-}
-
-【貼り付けテキスト】
-${cleanText.slice(0, 12000)}`;
-
-        const text = await callGeminiWithSearch(systemPrompt, userQuery);
-        const parsed = extractJsonFromText(text);
-        if (!parsed) throw new Error('JSON解析失敗');
-
-        const timeLabel = new Date().toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' });
-        if (parsed.videoSummary) pd.videoSummary = String(parsed.videoSummary).trim();
-        if (Array.isArray(parsed.talkInsights) && parsed.talkInsights.length) {
-          pd.talkInsights = parsed.talkInsights.map(String);
-        }
-
-        applyParsedPredictorMembers(pred, pd, parsed);
-
-        pd.updatedAt = `テキスト正確解析済 (${timeLabel})`;
-        showToast(`✅ ${pred.name}のテキストから正確に本命とまとめを反映しました！`);
-      } catch (err) {
-        showToast('⚠️ テキスト解析に失敗しました。下のクイック修正から直接入力できます。');
-      } finally {
-        state.fetchingPredictorKey = null;
-        renderAll();
-      }
-    }
-
-    // 予想師のメンバー別本命・高評価上位4頭・動画まとめを手動で直接修正・上書き保存
-    function saveManualPredictorEdit(raceId, predId) {
-      const race = state.races.find(r => r.id === raceId);
-      const pred = state.predictors.find(p => p.id === predId);
-      if (!race || !pred) return;
-
-      if (!race.predictorData) race.predictorData = {};
-      if (!race.predictorData[predId]) {
-        race.predictorData[predId] = { midweekStatus: 'none', midweekTop: [], finalStatus: 'waiting', members: [], picks: {}, topRated: [], talkInsights: [], videoSummary: '', videoUrl: '' };
-      }
-      const pd = race.predictorData[predId];
-      const cols = getPredictorCompareColumns(pred);
-      const honmeiOnly = isHonmeiOnlyPredictor(pred);
-      const topRatedMode = isTopRatedModePredictor(pred);
-      const newMembers = [];
-      const mergedPicks = {};
-
-      cols.forEach(col => {
-        const prefix = `manualPred_${predId}_${col.key}`;
-        const hm = Number(document.getElementById(`${prefix}_honmei`)?.value) || 0;
-        const comment = (document.getElementById(`${prefix}_comment`)?.value || '').trim();
-        const mPicks = {};
-        const topRated = [];
-
-        if (hm) mPicks[String(hm)] = '◎';
-
-        if (topRatedMode) {
-          for (let i = 1; i <= 4; i++) {
-            const tNum = Number(document.getElementById(`${prefix}_top${i}_num`)?.value) || 0;
-            const tScore = (document.getElementById(`${prefix}_top${i}_score`)?.value || '').trim();
-            if (tNum > 0 && tNum !== hm && !topRated.some(x => x.num === tNum)) {
-              topRated.push({ num: tNum, score: tScore, note: '' });
-              mPicks[String(tNum)] = tScore || `高${topRated.length}`;
-            }
-          }
-          pd.topRated = topRated;
-        } else if (!honmeiOnly) {
-          const taiko = Number(document.getElementById(`${prefix}_taiko`)?.value) || 0;
-          const tanana = Number(document.getElementById(`${prefix}_tanana`)?.value) || 0;
-          const renka1 = Number(document.getElementById(`${prefix}_renka1`)?.value) || 0;
-          const renka2 = Number(document.getElementById(`${prefix}_renka2`)?.value) || 0;
-          if (taiko && !mPicks[String(taiko)]) mPicks[String(taiko)] = '○';
-          if (tanana && !mPicks[String(tanana)]) mPicks[String(tanana)] = '▲';
-          if (renka1 && !mPicks[String(renka1)]) mPicks[String(renka1)] = '△';
-          if (renka2 && !mPicks[String(renka2)]) mPicks[String(renka2)] = '△';
-        }
-
-        if (hm || topRated.length || Object.keys(mPicks).length) {
-          const cleanName = col.label.replace(/^[^\u3040-\u30ff\u4e00-\u9fffA-Za-z0-9]+/, '').trim() || pred.name;
-          newMembers.push({
-            name: cleanName,
-            honmei: hm,
-            comment,
-            topRated,
-            picks: mPicks
-          });
-          Object.entries(mPicks).forEach(([k, v]) => {
-            if (!mergedPicks[k] || v === '◎') mergedPicks[k] = v;
-          });
-        }
-      });
-
-      const summaryVal = (document.getElementById(`manualPredSummary_${predId}`)?.value || '').trim();
-      const insightsRaw = (document.getElementById(`manualPredInsights_${predId}`)?.value || '').trim();
-
-      if (newMembers.length) {
-        pd.members = newMembers;
-        pd.picks = mergedPicks;
-        pd.finalStatus = 'ready';
-      }
-      if (summaryVal) pd.videoSummary = summaryVal;
-      if (insightsRaw) {
-        pd.talkInsights = insightsRaw.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
-      }
-      pd.updatedAt = `手動修正反映済 (${new Date().toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' })})`;
-
-      showToast(`✅ ${pred.name}の本命・評価を正確に更新し、AI予想と比較表に反映しました！`);
-      renderAll();
-    }
-
-    // =========================================================================
-    // 3ステージ展開シミュレーター（重なり回避配置・伸び気配・展開解説）
-    // =========================================================================
-    function computeNonOverlappingSimNodes(race, analysis, stage) {
-      const active = (race?.horses || []).filter(h => !h.scratched);
-      if (!active.length) return [];
-      const tb = race.trackBias || { insideOut: 0, frontBack: 0 };
-
-      const baseXByStyle = (style, st) => {
-        if (st === 1) {
-          return style === '逃げ' ? 84 : style === '先行' ? 68 : style === '差し' ? 46 : 24;
-        }
-        if (st === 2) {
-          return style === '逃げ' ? 82 : style === '先行' ? 69 : style === '差し' ? 52 : 34;
-        }
-        // 4コーナー〜直線（差し・追込が追い上げ、先行も馬場次第で粘る）
-        return style === '逃げ' ? 76 : style === '先行' ? 70 : style === '差し' ? 63 : 51;
-      };
-
-      const nodes = active.map((h, idx) => {
-        const item = analysis.map[h.num] || { rank: active.length, rawScore: 20, trackFit: { score: 0 } };
-        const ratio = active.length > 1 ? idx / (active.length - 1) : 0.5;
-        let x = baseXByStyle(h.style, stage);
-        let y = 24 + ratio * 62; // 24%(内ラチ付近)〜86%(外)
-
-        // 出遅れリスクが高い馬はスタート後に少し後方へ
-        if (stage === 1 && (h.slowStart || 0) >= 18) x -= 7;
-
-        // 3・4コーナーでは有力馬・馬場適合馬がじわっと進出＆有利コースへ寄る
-        const kickPower = (item.rank <= 2 ? 10 : item.rank <= 5 ? 5 : 0) + (item.trackFit?.score > 2 ? 4 : 0) + (h.trainRank === 'S' ? 4 : h.trainRank === 'A' ? 2 : 0);
-        if (stage === 2) {
-          x += kickPower * 0.45;
-          if (tb.insideOut < -8 && h.style !== '追込') y -= 5;
-          if (tb.insideOut > 8 && (h.style === '差し' || h.style === '追込')) y += 6;
-        } else if (stage === 3) {
-          x += kickPower * 0.9;
-          if (tb.insideOut < -8 && item.rank <= 5) y -= 6;
-          if (tb.insideOut > 8 && item.rank <= 5) y += 8;
-        }
-
-        // 伸び気配マーク（3・4コーナーのみ）
-        let surge = 0;
-        if (stage >= 2) {
-          if (item.rank <= 2 || kickPower >= 16) surge = 3;
-          else if (item.rank <= 5 || kickPower >= 10) surge = 2;
-          else if (item.rank <= 9 || kickPower >= 5) surge = 1;
-        }
-
-        return {
-          horse: h,
-          item,
-          x: clamp(x, 10, 89),
-          y: clamp(y, 23, 88),
-          surge
-        };
-      });
-
-      // 重なり回避の反発シミュレーション（チップと馬アイコンが被らないように調整）
-      const minDx = 12.5;
-      const minDy = 11.5;
-      for (let iter = 0; iter < 28; iter++) {
-        for (let i = 0; i < nodes.length; i++) {
-          for (let j = i + 1; j < nodes.length; j++) {
-            const a = nodes[i];
-            const b = nodes[j];
-            const dx = b.x - a.x;
-            const dy = b.y - a.y;
-            if (Math.abs(dx) < minDx && Math.abs(dy) < minDy) {
-              const pushY = (minDy - Math.abs(dy)) * 0.52 * (dy >= 0 ? 1 : -1);
-              const pushX = (minDx - Math.abs(dx)) * 0.28 * (dx >= 0 ? 1 : -1);
-              a.y = clamp(a.y - pushY, 22, 89);
-              b.y = clamp(b.y + pushY, 22, 89);
-              a.x = clamp(a.x - pushX, 9, 90);
-              b.x = clamp(b.x + pushX, 9, 90);
-            }
-          }
-        }
-      }
-
-      return nodes;
-    }
-
-    function buildStageComment(race, nodes, stage) {
-      if (!nodes.length) return '出走馬データを登録すると展開シミュレーションが表示されます。';
-      const front = [...nodes].sort((a, b) => b.x - a.x).slice(0, 2);
-      const surging = nodes.filter(n => n.surge >= 2).sort((a, b) => b.surge - a.surge || a.item.rank - b.item.rank).slice(0, 3);
-      const nigeCount = nodes.filter(n => n.horse.style === '逃げ').length;
-      const pace = nigeCount >= 3 ? 'ハイペース' : nigeCount === 0 ? 'スローペース' : '平均〜やや落ち着いたペース';
-
-      if (stage === 1) {
-        return `${front.map(n => `${n.horse.num}番${n.horse.name}`).join('・')}がハナ〜好位を主張する形。逃げ候補は${nigeCount}頭で、全体は${pace}の入りを想定しています。`;
-      }
-      if (stage === 2) {
-        const names = surging.map(n => `${n.horse.num}番${n.horse.name}`).join('・') || `${front[0]?.horse.num}番${front[0]?.horse.name}`;
-        return `3コーナー手前から馬群が凝縮。${names}あたりが手応え良く進出を開始し、${race.trackBias?.label || '標準馬場'}を意識した進路取りが勝負の分かれ目になります。`;
-      }
-      const names = surging.map(n => `${n.horse.num}番${n.horse.name}`).join('・') || `${front[0]?.horse.num}番${front[0]?.horse.name}`;
-      return `4コーナーから直線へ！伸び気配マーク（>>> / >>）が付く${names}が最も勢いよく抜け出す見立て。${race.trackBias?.label || '馬場傾向'}に合う進路を取れた馬が押し切ります。`;
-    }
-
-    // =========================================================================
-    // 買い目・オッズ目安計算 ＆ トリガミ防止資金配分
-    // =========================================================================
-    function generateTicketsForRace(race, analysis) {
-      const cfg = state.betConfig;
-      const active = (race?.horses || []).filter(h => !h.scratched);
-      if (!active.length || !analysis?.ranked?.length) {
-        return { userEmpty: false, tickets: [], totalCost: 0 };
-      }
-
-      // 1. 予想ソースに応じて上位馬リストを作成
-      let picks = [];
-      if (cfg.source === 'user') {
-        const markWeight = { '◎': 1, '○': 2, '▲': 3, '△': 4, '☆': 5 };
-        const entries = Object.entries(race.userMarks || {})
-          .filter(([, m]) => markWeight[m])
-          .sort((a, b) => markWeight[a[1]] - markWeight[b[1]]);
-        if (!entries.length) {
-          return { userEmpty: true, tickets: [], totalCost: 0 };
-        }
-        picks = entries.map(([num]) => analysis.map[Number(num)]).filter(Boolean);
-      } else if (cfg.source !== 'overall') {
-        const pd = race.predictorData?.[cfg.source];
-        const markWeight = { '◎': 1, '○': 2, '▲': 3, '△': 4, '☆': 5 };
-        if (pd?.finalStatus === 'ready' && pd.picks && Object.keys(pd.picks).length) {
-          picks = Object.entries(pd.picks)
-            .filter(([, m]) => markWeight[m])
-            .sort((a, b) => markWeight[a[1]] - markWeight[b[1]])
-            .map(([num]) => analysis.map[Number(num)])
-            .filter(Boolean);
-        }
-      }
-      if (picks.length < 2) {
-        picks = analysis.ranked.slice(0, 6);
-      }
-
-      const axis = picks[0];
-      const partners = picks.slice(1, 6);
-      const customOdds = race.customOdds || {};
-      const getSingleOdds = (it) => (it?.horse?.odds > 1 ? it.horse.odds : clamp(Math.round((80 / Math.max(2, it?.winProb || 5)) * 10) / 10, 1.5, 99));
-
-      // 2. 券種ごとの買い目組み合わせとモデルオッズ生成
-      const rawTickets = [];
-      if (cfg.type === 'tansho') {
-        picks.slice(0, 3).forEach(it => {
-          const key = `tansho_${it.horse.num}`;
-          const modelOdds = getSingleOdds(it);
-          rawTickets.push({
-            key,
-            label: `${it.horse.num}番`,
-            odds: customOdds[key] ? Number(customOdds[key]) : Number(modelOdds.toFixed(1)),
-            isCustom: !!customOdds[key]
-          });
-        });
-      } else if (cfg.type === 'umaren' || cfg.type === 'wide') {
-        const factor = cfg.type === 'umaren' ? 0.58 : 0.24;
-        partners.slice(0, 4).forEach(p => {
-          const pair = [axis.horse.num, p.horse.num].sort((a, b) => a - b);
-          const key = `${cfg.type}_${pair.join('-')}`;
-          const est = clamp(Math.round(getSingleOdds(axis) * getSingleOdds(p) * factor * 10) / 10, cfg.type === 'wide' ? 1.5 : 2.5, 250);
-          rawTickets.push({
-            key,
-            label: `${pair[0]}-${pair[1]}`,
-            odds: customOdds[key] ? Number(customOdds[key]) : est,
-            isCustom: !!customOdds[key]
-          });
-        });
-      } else if (cfg.type === 'sanrenpuku') {
-        const opp = partners.slice(0, 4);
-        for (let i = 0; i < opp.length; i++) {
-          for (let j = i + 1; j < opp.length; j++) {
-            const tri = [axis.horse.num, opp[i].horse.num, opp[j].horse.num].sort((a, b) => a - b);
-            const key = `sanrenpuku_${tri.join('-')}`;
-            const est = clamp(Math.round(getSingleOdds(axis) * getSingleOdds(opp[i]) * getSingleOdds(opp[j]) * 0.14 * 10) / 10, 4.0, 600);
-            rawTickets.push({
-              key,
-              label: `${tri[0]}-${tri[1]}-${tri[2]}`,
-              odds: customOdds[key] ? Number(customOdds[key]) : est,
-              isCustom: !!customOdds[key]
-            });
-          }
-        }
-      } else if (cfg.type === 'sanrentan') {
-        const opp = partners.slice(0, 3);
-        for (let i = 0; i < opp.length; i++) {
-          for (let j = 0; j < opp.length; j++) {
-            if (i === j) continue;
-            const key = `sanrentan_${axis.horse.num}-${opp[i].horse.num}-${opp[j].horse.num}`;
-            const est = clamp(Math.round(getSingleOdds(axis) * getSingleOdds(opp[i]) * getSingleOdds(opp[j]) * 0.55 * 10) / 10, 8.0, 1500);
-            rawTickets.push({
-              key,
-              label: `${axis.horse.num}→${opp[i].horse.num}→${opp[j].horse.num}`,
-              odds: customOdds[key] ? Number(customOdds[key]) : est,
-              isCustom: !!customOdds[key]
-            });
-          }
-        }
-      }
-
-      if (!rawTickets.length) {
-        return { userEmpty: false, tickets: [], totalCost: 0 };
-      }
-
-      // 3. 予算配分（100円単位）
-      const budget = Math.max(rawTickets.length * 100, Math.round((Number(cfg.budget) || 3000) / 100) * 100);
-      let weights = rawTickets.map(() => 1);
-      if (cfg.allocMode === 'triggami') {
-        weights = rawTickets.map(t => 1 / Math.max(1.1, t.odds));
-      } else if (cfg.allocMode === 'weighted') {
-        weights = rawTickets.map((_, idx) => Math.max(1, rawTickets.length - idx));
-      }
-      const wSum = weights.reduce((a, b) => a + b, 0);
-
-      const stakes = weights.map(w => Math.max(100, Math.floor((budget * (w / wSum)) / 100) * 100));
-      let diff = budget - stakes.reduce((a, b) => a + b, 0);
-      let cursor = 0;
-      while (diff >= 100) {
-        stakes[cursor % stakes.length] += 100;
-        diff -= 100;
-        cursor++;
-      }
-
-      const totalCost = stakes.reduce((a, b) => a + b, 0);
-      const tickets = rawTickets.map((t, idx) => {
-        const stake = stakes[idx];
-        const estReturn = Math.round(stake * t.odds);
-        return {
-          ...t,
-          stake,
-          estReturn,
-          isTriggami: estReturn < totalCost
-        };
-      });
-
-      return { userEmpty: false, tickets, totalCost };
     }
 
     // 過去レース JRA×netkeiba照合・Web自動一括取得＆AI学習
@@ -3736,15 +3223,17 @@ ${cleanText.slice(0, 12000)}`;
           <button id="runAutoResearchBtn" type="button" ${state.isResearching ? 'disabled' : ''} class="flex-1 btn-primary py-3 px-4 rounded-2xl text-sm font-extrabold flex items-center justify-center gap-2">
             <span>✨ JRA×netkeiba照合で最新情報へ更新</span>
           </button>
-          <div class="grid grid-cols-2 sm:flex gap-2 shrink-0">
-            <button id="heroPasteUpdateBtn" type="button" class="py-2.5 px-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-extrabold">📋 コピペ反映</button>
-            <button id="heroShareRaceBtn" type="button" class="py-2.5 px-3 rounded-2xl bg-pink-50 hover:bg-pink-100 text-pink-700 border border-pink-200 text-xs font-extrabold">📤 家族へ共有</button>
+          <div class="grid grid-cols-3 sm:flex gap-1.5 shrink-0">
+            <button id="heroPast5Btn" type="button" class="py-2.5 px-2.5 rounded-2xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-extrabold">🐴 過去5走(${race.horses.filter(h => !h.scratched && h.pastRuns?.length).length}/${race.horses.filter(h => !h.scratched).length})</button>
+            <button id="heroPasteUpdateBtn" type="button" class="py-2.5 px-2.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-extrabold">📋 コピペ</button>
+            <button id="heroShareRaceBtn" type="button" class="py-2.5 px-2.5 rounded-2xl bg-pink-50 hover:bg-pink-100 text-pink-700 border border-pink-200 text-xs font-extrabold">📤 共有</button>
           </div>
         </div>
         <div class="text-[11px] text-slate-400 text-right">最終更新：${escapeHtml(race.lastUpdated)}</div>
       `;
 
       document.getElementById('runAutoResearchBtn')?.addEventListener('click', runFullAutoResearch);
+      document.getElementById('heroPast5Btn')?.addEventListener('click', openBulkModalWithDynamicPresets);
       document.getElementById('heroPasteUpdateBtn')?.addEventListener('click', () => {
         const sel = document.getElementById('pasteModeSelect');
         if (sel) sel.value = race.status === 'finished' ? 'update_result' : 'update_current';
@@ -4081,11 +3570,11 @@ ${cleanText.slice(0, 12000)}`;
                         ${USER_MARK_OPTIONS.map(opt => `<option value="${opt}" ${myMark === opt ? 'selected' : ''}>${opt || '印'}</option>`).join('')}
                       </select>
                     </div>
-                  </div>
-
-                  <!-- 予想師推し＆自己学習バッジ行 -->
-                  ${(item.predBadges.length || item.mem) ? `
+                  <!-- 予想師推し＆過去5走回顧＆自己学習バッジ行 -->
+                  ${(item.predBadges.length || item.mem || item.pastSummary || (item.pastRuns && item.pastRuns.length)) ? `
                     <div class="flex flex-wrap gap-1 mt-2 pl-8">
+                      ${(item.pastRuns && item.pastRuns.length) ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">前${item.pastRuns.length}走:${item.pastRuns.map(r => r.finish || '-').join('-')}</span>` : ''}
+                      ${item.pastSummary ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${item.pastSummary.delta >= 0 ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-700 border-amber-200'}">🐴 ${escapeHtml(item.pastSummary.tag)}${item.pastSummary.delta !== 0 ? ` (${item.pastSummary.delta > 0 ? '+' : ''}${item.pastSummary.delta}pt)` : ''}</span>` : ''}
                       ${item.predBadges.map(b => `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">${escapeHtml(b)}</span>`).join('')}
                       ${item.mem ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${item.mem.delta > 0 ? 'bg-pink-50 text-pink-700 border-pink-200' : 'bg-amber-50 text-amber-700 border-amber-200'} border">🧠 ${escapeHtml(item.mem.tag)} ${item.mem.delta > 0 ? `+${item.mem.delta}pt` : `${item.mem.delta}pt`}</span>` : ''}
                     </div>
@@ -5236,12 +4725,51 @@ ${cleanText.slice(0, 12000)}`;
                 <span class="px-2 py-1 rounded-lg bg-white border border-blue-100 text-slate-700">地力人気：${item.breakdown.pop}pt</span>
                 <span class="px-2 py-1 rounded-lg bg-white border border-blue-100 text-slate-700">馬場適性：${item.breakdown.track}pt</span>
                 <span class="px-2 py-1 rounded-lg bg-white border border-blue-100 text-slate-700">騎手相性：${item.breakdown.jockey}pt</span>
-                <span class="px-2 py-1 rounded-lg bg-white border border-blue-100 text-slate-700">出遅れ補正：${item.breakdown.slow}pt</span>
+                <span class="px-2 py-1 rounded-lg bg-white border border-blue-100 text-emerald-700">過去5走回顧：${item.breakdown.past >= 0 ? '+' : ''}${item.breakdown.past}pt</span>
                 <span class="px-2 py-1 rounded-lg bg-white border border-blue-100 text-pink-700">予想師＆学習：${item.breakdown.pred + item.breakdown.mem + item.breakdown.cond}pt</span>
               </div>
               ${item.jcStat ? `<div class="text-[10px] font-bold text-blue-700">🏇 動的コース学習：${escapeHtml(item.jcStat.jockey)}＠${escapeHtml(item.jcStat.course)}${escapeHtml(item.jcStat.surface)}（複勝${item.jcStat.top3}/${item.jcStat.runs}｜${item.jcStat.bonus >= 0 ? '+' : ''}${item.jcStat.bonus}pt）</div>` : ''}
             </div>
           ` : ''}
+
+          <!-- 出走馬の過去5走（内容・着順・上がり・回顧） -->
+          <div class="p-3 rounded-2xl bg-emerald-50/60 border border-emerald-200 space-y-2">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="font-extrabold text-emerald-900">🐴 直近5走の戦績・内容・回顧（AIスコア直結）</span>
+              <button id="singleHorsePast5Btn" type="button" class="text-[11px] font-extrabold px-2.5 py-1 rounded-xl bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-300 transition">${horse.pastRuns?.length ? '🔄 再調査' : '🔍 この馬の過去5走を調査'}</button>
+            </div>
+            ${horse.pastSummary ? `
+              <div class="p-2.5 rounded-xl bg-white border border-emerald-200 space-y-1">
+                <div class="flex items-center justify-between gap-1 flex-wrap">
+                  <span class="text-[11px] font-extrabold text-emerald-800">${escapeHtml(horse.pastSummary.tag)}</span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${horse.pastSummary.delta >= 0 ? 'bg-pink-50 text-pink-700' : 'bg-amber-50 text-amber-700'}">AI補正 ${horse.pastSummary.delta >= 0 ? '+' : ''}${horse.pastSummary.delta}pt</span>
+                </div>
+                ${horse.pastSummary.courseFit ? `<div class="text-[10px] font-bold text-blue-700">🏟️ 条件適性：${escapeHtml(horse.pastSummary.courseFit)}</div>` : ''}
+                ${horse.pastSummary.note ? `<p class="text-[11px] text-slate-700 leading-relaxed">${escapeHtml(horse.pastSummary.note)}</p>` : ''}
+              </div>
+            ` : ''}
+            ${Array.isArray(horse.pastRuns) && horse.pastRuns.length ? `
+              <div class="space-y-1.5">
+                ${horse.pastRuns.map((pr, idx) => `
+                  <div class="p-2 rounded-xl bg-white border border-emerald-100 space-y-0.5">
+                    <div class="flex items-center justify-between gap-1 flex-wrap">
+                      <div class="flex items-center gap-1.5 flex-wrap">
+                        <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded ${pr.finish === 1 ? 'bg-pink-600 text-white' : pr.finish <= 3 ? 'bg-blue-600 text-white' : 'bg-slate-200 text-slate-700'}">${pr.finish ? pr.finish + '着' : '-'}</span>
+                        <span class="font-extrabold text-slate-800">${escapeHtml(pr.raceName)}</span>
+                        <span class="text-[10px] text-slate-500">${escapeHtml(pr.date)} ${escapeHtml(pr.course)}${escapeHtml(pr.surface)}${pr.distance ? pr.distance + 'm' : ''}${pr.going ? '(' + escapeHtml(pr.going) + ')' : ''}</span>
+                      </div>
+                      <span class="text-[10px] font-bold text-slate-500">${pr.pop ? pr.pop + '人気' : ''} ${pr.margin ? '差' + escapeHtml(pr.margin) : ''} ${pr.agari ? '上' + escapeHtml(pr.agari) : ''}</span>
+                    </div>
+                    ${pr.passing ? `<div class="text-[10px] text-slate-400">通過順：${escapeHtml(pr.passing)}</div>` : ''}
+                    ${pr.review ? `<p class="text-[11px] text-slate-600 leading-relaxed">${escapeHtml(pr.review)}</p>` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            ` : `
+              <p class="text-[11px] text-slate-500">まだ過去5走が未調査です。上の「🔍 この馬の過去5走を調査」またはヘッダーの「🐴 過去5走」から全頭まとめて調査できます。</p>
+            `}
+          </div>
+
           <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100">
             <div class="font-extrabold text-slate-700 mb-0.5">🏋️ 調教・追い切りメモ</div>
             <p class="text-slate-600">${escapeHtml(horse.trainNote || '特記事項なし')}</p>
@@ -5268,6 +4796,7 @@ ${cleanText.slice(0, 12000)}`;
       `;
 
       document.getElementById('closeHorseModalBtn')?.addEventListener('click', () => closeModal('horseModal'));
+      document.getElementById('singleHorsePast5Btn')?.addEventListener('click', () => fetchSingleHorsePast5Runs(horseNum));
       body.querySelectorAll('[data-modal-mark]').forEach(btn => {
         btn.addEventListener('click', () => {
           setUserMark(race, horseNum, btn.dataset.modalMark);
@@ -5324,6 +4853,27 @@ ${cleanText.slice(0, 12000)}`;
     // 初期化イベント登録＆起動
     // =========================================================================
     function openBulkModalWithDynamicPresets() {
+      const race = getSelectedRace();
+      const infoEl = document.getElementById('past5TargetRaceInfo');
+      const runPast5Btn = document.getElementById('runPast5BatchBtn');
+      if (infoEl) {
+        if (race && Array.isArray(race.horses) && race.horses.length) {
+          const active = race.horses.filter(h => !h.scratched);
+          const doneCount = active.filter(h => Array.isArray(h.pastRuns) && h.pastRuns.length > 0).length;
+          infoEl.innerHTML = `
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="font-extrabold text-blue-900">🎯 対象：${escapeHtml(race.date)} ${escapeHtml(race.course)}${escapeHtml(race.raceNum)} ${escapeHtml(race.name)}</span>
+              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-white text-pink-600 border border-pink-200">調査済 ${doneCount} / ${active.length}頭</span>
+            </div>
+            <div class="text-[11px] text-slate-600">${escapeHtml(race.surface)}${race.distance}m（${escapeHtml(race.direction)}）の条件適性と過去5走の内容・不利を照合評価します。</div>
+          `;
+          if (runPast5Btn) runPast5Btn.disabled = false;
+        } else {
+          infoEl.innerHTML = `<div class="font-bold text-amber-700">⚠️ 先に予想したいレースの出馬表を「✨ 照合取得」または「📋 コピペ」で登録してください。</div>`;
+          if (runPast5Btn) runPast5Btn.disabled = true;
+        }
+      }
+
       const dInfo = getDynamicDayInfo();
       const y = dInfo.year;
       const presets = [
@@ -5372,6 +4922,7 @@ ${cleanText.slice(0, 12000)}`;
       document.getElementById('openBulkImportBtn')?.addEventListener('click', openBulkModalWithDynamicPresets);
       document.getElementById('closeBulkImportBtn')?.addEventListener('click', () => closeModal('bulkImportModal'));
       document.getElementById('cancelBulkImportBtn')?.addEventListener('click', () => closeModal('bulkImportModal'));
+      document.getElementById('runPast5BatchBtn')?.addEventListener('click', runPast5RunsBatchResearch);
       document.getElementById('runBulkImportBtn')?.addEventListener('click', runBulkPastRaceImport);
 
       document.getElementById('closeFinishModalBtn')?.addEventListener('click', () => closeModal('finishRaceModal'));
