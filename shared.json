@@ -1,0 +1,1825 @@
+{
+  "v": 2,
+  "sharedId": "1795938523372",
+  "sharedAt": "11/29 16:48",
+  "focusRaceId": "race_today_1795938250107_0",
+  "races": [
+    {
+      "id": "race_today_1795938250107_0",
+      "dayGroup": "today",
+      "date": "2026/11/29(日)",
+      "course": "東京",
+      "raceNum": "12R",
+      "name": "ロンジン賞第46回ジャパンカップ",
+      "grade": "G1",
+      "surface": "芝",
+      "distance": 2400,
+      "direction": "左",
+      "postTime": "15:40",
+      "status": "finished",
+      "lastUpdated": "JRA×netkeiba照合取得 (16:44)",
+      "crossCheck": {
+        "verified": true,
+        "dateChecked": "2026年11月29日(日)",
+        "sources": [
+          "JRA公式",
+          "netkeiba"
+        ],
+        "note": "JRA公式サイトおよびnetkeibaの速報により、開催・出走馬・確定着順の一致を確認済み。"
+      },
+      "trackBias": {
+        "going": "良",
+        "insideOut": 0,
+        "frontBack": 0,
+        "speed": 5,
+        "label": "高速馬場",
+        "summary": "天候晴、芝は良馬場で時計の出やすいコンディション。欧州勢が上位を独占した。"
+      },
+      "result": {
+        "order": [
+          8,
+          9,
+          16,
+          6,
+          4,
+          17
+        ],
+        "payouts": {
+          "tansho": "8: 400円",
+          "umaren": "8-9: 830円"
+        }
+      },
+      "userMarks": {},
+      "customOdds": {},
+      "horses": [
+        {
+          "num": 4,
+          "waku": 2,
+          "name": "クロワデュノール",
+          "jockey": "Ｃ．デムーロ",
+          "odds": 6.1,
+          "pop": 5,
+          "style": "先行",
+          "trainRank": "A",
+          "trainNote": "照合取得データ",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": [
+            "👑ウマキんグ：高評価：春から秋まで皆勤のタフネス。展開次第で最も恵まれる1頭。"
+          ]
+        },
+        {
+          "num": 6,
+          "waku": 3,
+          "name": "マスカレードボール",
+          "jockey": "Ｃ．ルメール",
+          "odds": 5.5,
+          "pop": 4,
+          "style": "差し",
+          "trainRank": "B",
+          "trainNote": "照合取得データ",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": [
+            "👑ウマキんグ：高評価：東京芝【3-2-0-1】のコース巧者。昨年2着の実績があり巻き返し必至。"
+          ]
+        },
+        {
+          "num": 8,
+          "waku": 4,
+          "name": "オンブズマン",
+          "jockey": "Ｗ．ビュイック",
+          "odds": 4,
+          "pop": 1,
+          "style": "先行",
+          "trainRank": "A",
+          "trainNote": "抜群の伸び脚",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": [
+            "👑ウマキんグ：最高評価：海外G1数勝の実力。能力スコアで唯一の90点超えをマーク。"
+          ]
+        },
+        {
+          "num": 9,
+          "waku": 5,
+          "name": "カランダガン",
+          "jockey": "Ｍ．バルザローナ",
+          "odds": 4.6,
+          "pop": 2,
+          "style": "差し",
+          "trainRank": "A",
+          "trainNote": "前年覇者の風格",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": [
+            "👑ウマキんグ：高評価：前年覇者。海外遠征を経てさらに地力が強化されていると判断。"
+          ]
+        },
+        {
+          "num": 16,
+          "waku": 8,
+          "name": "ダノンデサイル",
+          "jockey": "戸崎圭太",
+          "odds": 4.6,
+          "pop": 3,
+          "style": "差し",
+          "trainRank": "B",
+          "trainNote": "日本馬最先着",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": [
+            "👑ウマキんグ：高評価：天皇賞・秋での好走を高く評価。左回りコースへの適性が高い。",
+            "🐼しろクロ競馬：ダノンデサイル：安田調教師が『枠順は関係ない』とコメントしており、外枠からでも実力は侮れない。"
+          ]
+        },
+        {
+          "num": 17,
+          "waku": 8,
+          "name": "ゴリアット",
+          "jockey": "Ｃ．スミヨン",
+          "odds": 100.2,
+          "pop": 11,
+          "style": "差し",
+          "trainRank": "B",
+          "trainNote": "照合取得データ",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": []
+        }
+      ],
+      "predictorData": {
+        "umaking": {
+          "midweekStatus": "ready",
+          "midweekTop": [
+            {
+              "num": 8,
+              "rank": 1,
+              "reason": "英チャンピオンSなど中距離G1での実績が突出。日本の高速馬場にも対応可能なスピードと底力を評価し90.3点の最高得点。"
+            },
+            {
+              "num": 4,
+              "rank": 2,
+              "reason": "現役最強クラスのタフネスさを持ち、昨年のリベンジを狙う一戦。展開が向けば勝ち切る能力があると判断し89.4点。"
+            }
+          ],
+          "finalStatus": "ready",
+          "members": [
+            {
+              "name": "ナーツ",
+              "honmei": 8,
+              "comment": "数々の海外G1で勝利した実績は現役トップクラス。初来日だが、東京2400mの舞台は能力を出し切りやすいと見て本命。連勝中の勢いそのままに世界最強を証明すると期待。",
+              "topRated": [
+                {
+                  "num": 4,
+                  "score": "89.4点",
+                  "note": "レコード決着にも対応できるタフな実力馬。展開の助けがあれば逆転候補筆頭。"
+                },
+                {
+                  "num": 9,
+                  "score": "86.8点",
+                  "note": "昨年の覇者。ドバイなど海外でも安定しており、連覇の可能性は十分高い。"
+                },
+                {
+                  "num": 16,
+                  "score": "86.3点",
+                  "note": "ダービー馬としての意地。前走天皇賞・秋での復調が本物ならここでも崩れない。"
+                },
+                {
+                  "num": 6,
+                  "score": "84.1点",
+                  "note": "東京コースへの適性が非常に高い。昨年のJCでもタイム差なしの2着と舞台実績を重視。"
+                }
+              ],
+              "picks": {
+                "4": "89.4点",
+                "6": "84.1点",
+                "8": "◎",
+                "9": "86.8点",
+                "16": "86.3点"
+              }
+            }
+          ],
+          "picks": {
+            "4": "89.4点",
+            "6": "84.1点",
+            "8": "◎",
+            "9": "86.8点",
+            "16": "86.3点"
+          },
+          "topRated": [
+            {
+              "num": 4,
+              "score": "89.4点",
+              "note": "レコード決着にも対応できるタフな実力馬。展開の助けがあれば逆転候補筆頭。"
+            },
+            {
+              "num": 9,
+              "score": "86.8点",
+              "note": "昨年の覇者。ドバイなど海外でも安定しており、連覇の可能性は十分高い。"
+            },
+            {
+              "num": 16,
+              "score": "86.3点",
+              "note": "ダービー馬としての意地。前走天皇賞・秋での復調が本物ならここでも崩れない。"
+            },
+            {
+              "num": 6,
+              "score": "84.1点",
+              "note": "東京コースへの適性が非常に高い。昨年のJCでもタイム差なしの2着と舞台実績を重視。"
+            }
+          ],
+          "talkInsights": [
+            "メイショウタバルが引っ張る流れを想定しており、先行勢と差し勢のバランスが鍵になると分析。",
+            "欧州馬オンブズマンのJRA適性について、血統と過去のレースラップから高い評価を下している。",
+            "2人組の相方・松浦はカランダガンを本命にしており、コンビ内で日本馬vs海外馬の構図となっている。"
+          ],
+          "videoSummary": "国内外の強豪が集うジャパンカップにおいて、プロギャンブラーのナーツ氏が全頭診断を実施。海外G1馬の能力を高く評価しており、特に英チャンピオンS勝ち馬オンブズマンの適性と地力を最上位に据えています。日本馬ではダービー馬ダノンデサイルやクロワデュノールの逆襲、メイショウタバルが作る展開面を重視した見解となっています。",
+          "videoUrl": "https://www.youtube.com/watch?v=tUOqty7L-aA",
+          "midweekTitle": "【ジャパンカップ2026予想】４連続Ｇ１本命馬券内へ！生涯獲得賞金８億超プロギャンブラーが自信の本命を大公開！！",
+          "updatedAt": "自動検索取得済 (16:45)"
+        },
+        "shirokuro": {
+          "midweekStatus": "none",
+          "midweekTop": [],
+          "finalStatus": "ready",
+          "members": [
+            {
+              "name": "しろ",
+              "honmei": 14,
+              "comment": "14番タガノデュードを本命に指名。春のG1戦線でも上位と差のない競馬をしており、近走の充実度を評価。雨の影響で時計がかかるタフな今の馬場は、瞬発力よりも長く良い脚を使えるこの馬に向くと判断しています。",
+              "topRated": [],
+              "picks": {
+                "14": "◎"
+              }
+            },
+            {
+              "name": "クロ(クロサキ)",
+              "honmei": 1,
+              "comment": "1番ヘデントールを本命に指名。昨年の天皇賞・春を制したスタミナを評価し、剥離骨折からの完全復活を期待。1週前追い切りで剛腕マーカンド騎手を背に重いウッドで見せた抜群の動きが決め手となりました。",
+              "topRated": [],
+              "picks": {
+                "1": "◎"
+              }
+            }
+          ],
+          "picks": {
+            "1": "◎",
+            "14": "◎"
+          },
+          "topRated": [],
+          "talkInsights": [
+            "最終週で内の馬場が荒れているが、道中はロスを削って体力を温存し、直線で外に持ち出す形がジャパンカップの好走パターン。",
+            "キュランダの大逃げが想定され、離れた番手グループを率いる武豊騎手（タバル）のペース配分が実質的なレースの鍵を握る。",
+            "外国馬ゴリアットが早めに動いてきた場合、中団以降の馬群がごちゃつくリスクがあり、枠順による立ち回りが重要になる。"
+          ],
+          "videoSummary": "一流の外国馬が多数参戦した第46回ジャパンカップの最終予想動画です。コースの特性や最終週の荒れた馬場バイアス、枠順確定後の展開を分析し、2人がそれぞれ独自の視点で本命馬を指名しています。特にインが荒れた現在の馬場状態における立ち回りと、スタミナが問われる展開を重視した内容となっています。",
+          "videoUrl": "https://www.youtube.com/watch?v=NVYFSMn5xmA",
+          "updatedAt": "動画直接視聴取得済 (16:46)"
+        }
+      },
+      "retrospective": [
+        {
+          "num": 8,
+          "waku": 4,
+          "name": "オンブズマン",
+          "finishPos": 1,
+          "pop": 1,
+          "trainRank": "A",
+          "trackMark": "○",
+          "delta": 3,
+          "tag": "🏆 完勝・勢い継続",
+          "reason": "堂々の1着。クラス・適性の高さを証明。"
+        },
+        {
+          "num": 9,
+          "waku": 5,
+          "name": "カランダガン",
+          "finishPos": 2,
+          "pop": 2,
+          "trainRank": "A",
+          "trackMark": "○",
+          "delta": 0,
+          "tag": "標準評価",
+          "reason": "力通り・条件相応の走り。"
+        },
+        {
+          "num": 16,
+          "waku": 8,
+          "name": "ダノンデサイル",
+          "finishPos": 3,
+          "pop": 3,
+          "trainRank": "B",
+          "trackMark": "○",
+          "delta": 0,
+          "tag": "標準評価",
+          "reason": "力通り・条件相応の走り。"
+        },
+        {
+          "num": 6,
+          "waku": 3,
+          "name": "マスカレードボール",
+          "finishPos": 4,
+          "pop": 4,
+          "trainRank": "B",
+          "trackMark": "○",
+          "delta": 0,
+          "tag": "標準評価",
+          "reason": "力通り・条件相応の走り。"
+        },
+        {
+          "num": 4,
+          "waku": 2,
+          "name": "クロワデュノール",
+          "finishPos": 5,
+          "pop": 5,
+          "trainRank": "A",
+          "trackMark": "○",
+          "delta": 0,
+          "tag": "標準評価",
+          "reason": "力通り・条件相応の走り。"
+        },
+        {
+          "num": 17,
+          "waku": 8,
+          "name": "ゴリアット",
+          "finishPos": 6,
+          "pop": 11,
+          "trainRank": "B",
+          "trackMark": "○",
+          "delta": 0,
+          "tag": "標準評価",
+          "reason": "力通り・条件相応の走り。"
+        }
+      ]
+    },
+    {
+      "id": "race_today_1795938250114_1",
+      "dayGroup": "today",
+      "date": "2026/11/29(日)",
+      "course": "京都",
+      "raceNum": "12R",
+      "name": "第71回京阪杯",
+      "grade": "G3",
+      "surface": "芝",
+      "distance": 1200,
+      "direction": "右",
+      "postTime": "16:15",
+      "status": "finished",
+      "lastUpdated": "JRA×netkeiba照合取得 (16:44)",
+      "crossCheck": {
+        "verified": true,
+        "dateChecked": "2026年11月29日(日)",
+        "sources": [
+          "JRA公式",
+          "netkeiba"
+        ],
+        "note": "JRA公式・netkeibaにて結果・払戻金の整合性を確認済み。"
+      },
+      "trackBias": {
+        "going": "良",
+        "insideOut": 0,
+        "frontBack": 0,
+        "speed": 4,
+        "label": "標準",
+        "summary": "京都最終レース。内めを突いた馬と外から伸ばした馬の接戦。"
+      },
+      "result": {
+        "order": [
+          5,
+          3,
+          7,
+          11,
+          14
+        ],
+        "payouts": {
+          "tansho": "5: 510円",
+          "umaren": "3-5: 2,580円"
+        }
+      },
+      "userMarks": {},
+      "customOdds": {},
+      "horses": [
+        {
+          "num": 3,
+          "waku": 2,
+          "name": "ヤブサメ",
+          "jockey": "田山旺佑",
+          "odds": 10.6,
+          "pop": 4,
+          "style": "追込",
+          "trainRank": "B",
+          "trainNote": "鋭い末脚",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": []
+        },
+        {
+          "num": 5,
+          "waku": 3,
+          "name": "レイピア",
+          "jockey": "佐々木大輔",
+          "odds": 5.1,
+          "pop": 2,
+          "style": "差し",
+          "trainRank": "A",
+          "trainNote": "重賞初制覇",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": []
+        },
+        {
+          "num": 7,
+          "waku": 4,
+          "name": "リリージョワ",
+          "jockey": "浜中俊",
+          "odds": 3.2,
+          "pop": 1,
+          "style": "先行",
+          "trainRank": "A",
+          "trainNote": "1番人気3着",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": []
+        }
+      ],
+      "predictorData": {},
+      "retrospective": [
+        {
+          "num": 5,
+          "waku": 3,
+          "name": "レイピア",
+          "finishPos": 1,
+          "pop": 2,
+          "trainRank": "A",
+          "trackMark": "○",
+          "delta": 3,
+          "tag": "🏆 完勝・勢い継続",
+          "reason": "堂々の1着。クラス・適性の高さを証明。"
+        },
+        {
+          "num": 3,
+          "waku": 2,
+          "name": "ヤブサメ",
+          "finishPos": 2,
+          "pop": 4,
+          "trainRank": "B",
+          "trackMark": "○",
+          "delta": 0,
+          "tag": "標準評価",
+          "reason": "力通り・条件相応の走り。"
+        },
+        {
+          "num": 7,
+          "waku": 4,
+          "name": "リリージョワ",
+          "finishPos": 3,
+          "pop": 1,
+          "trainRank": "A",
+          "trackMark": "○",
+          "delta": 0,
+          "tag": "標準評価",
+          "reason": "力通り・条件相応の走り。"
+        }
+      ]
+    },
+    {
+      "id": "race_today_1795938250114_2",
+      "dayGroup": "today",
+      "date": "2026/11/29(日)",
+      "course": "東京",
+      "raceNum": "11R",
+      "name": "ウェルカムステークス",
+      "grade": "重賞",
+      "surface": "芝",
+      "distance": 2000,
+      "direction": "左",
+      "postTime": "15:01",
+      "status": "finished",
+      "lastUpdated": "JRA×netkeiba照合取得 (16:44)",
+      "crossCheck": {
+        "verified": true,
+        "dateChecked": "2026年11月29日(日)",
+        "sources": [
+          "JRA公式",
+          "netkeiba"
+        ],
+        "note": "準メインレース。JRA公式とnetkeibaで結果が一致。"
+      },
+      "trackBias": {
+        "going": "良",
+        "insideOut": 0,
+        "frontBack": 0,
+        "speed": 5,
+        "label": "高速",
+        "summary": "1分57秒台の決着。先行・好位勢が有利な展開。"
+      },
+      "result": {
+        "order": [
+          6,
+          11,
+          3,
+          8,
+          10
+        ],
+        "payouts": {
+          "tansho": "6: 190円",
+          "umaren": "6-11: 1,280円"
+        }
+      },
+      "userMarks": {},
+      "customOdds": {},
+      "horses": [
+        {
+          "num": 3,
+          "waku": 2,
+          "name": "スピンザブラッド",
+          "jockey": "Ｍ．バルザローナ",
+          "odds": 50,
+          "pop": 10,
+          "style": "差し",
+          "trainRank": "B",
+          "trainNote": "照合取得データ",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": []
+        },
+        {
+          "num": 6,
+          "waku": 4,
+          "name": "ゴーラッキー",
+          "jockey": "Ｃ．ルメール",
+          "odds": 1.9,
+          "pop": 1,
+          "style": "逃げ",
+          "trainRank": "A",
+          "trainNote": "圧倒的人気に応える",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": []
+        },
+        {
+          "num": 11,
+          "waku": 7,
+          "name": "ログラール",
+          "jockey": "Ｃ．スミヨン",
+          "odds": 16.1,
+          "pop": 7,
+          "style": "先行",
+          "trainRank": "B",
+          "trainNote": "照合取得データ",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": []
+        }
+      ],
+      "predictorData": {},
+      "retrospective": [
+        {
+          "num": 6,
+          "waku": 4,
+          "name": "ゴーラッキー",
+          "finishPos": 1,
+          "pop": 1,
+          "trainRank": "A",
+          "trackMark": "○",
+          "delta": 3,
+          "tag": "🏆 完勝・勢い継続",
+          "reason": "堂々の1着。クラス・適性の高さを証明。"
+        },
+        {
+          "num": 11,
+          "waku": 7,
+          "name": "ログラール",
+          "finishPos": 2,
+          "pop": 7,
+          "trainRank": "B",
+          "trackMark": "○",
+          "delta": 4,
+          "tag": "✨ 地力強化・次走注目",
+          "reason": "調教Bの動き通り2着に好走。充実期に入っており次走も評価上げ。"
+        },
+        {
+          "num": 3,
+          "waku": 2,
+          "name": "スピンザブラッド",
+          "finishPos": 3,
+          "pop": 10,
+          "trainRank": "B",
+          "trackMark": "○",
+          "delta": 4,
+          "tag": "✨ 地力強化・次走注目",
+          "reason": "調教Bの動き通り3着に好走。充実期に入っており次走も評価上げ。"
+        }
+      ]
+    },
+    {
+      "id": "arch_1795938431587_0",
+      "dayGroup": "archive",
+      "date": "2023/11/26(日)",
+      "course": "東京",
+      "raceNum": "12R",
+      "name": "第43回ジャパンカップ",
+      "grade": "G1",
+      "surface": "芝",
+      "distance": 2400,
+      "direction": "左",
+      "postTime": "15:40",
+      "status": "finished",
+      "lastUpdated": "過去一括・JRA×netkeiba照合済",
+      "crossCheck": {
+        "verified": true,
+        "dateChecked": "2023/11/26(日)",
+        "sources": [
+          "JRA公式",
+          "netkeiba"
+        ],
+        "note": "過去一括取得でJRA公式×netkeibaの確定結果を照合済み"
+      },
+      "trackBias": {
+        "going": "良",
+        "insideOut": 0,
+        "frontBack": -1,
+        "speed": 9,
+        "label": "高速馬場",
+        "summary": "パンサラッサの大逃げにより1000m通過57秒6の超ハイペース。基本はフラットだが、世界最高峰の持続力が問われる展開。"
+      },
+      "result": {
+        "order": [
+          2,
+          1,
+          17
+        ],
+        "payouts": {
+          "tansho": "130円",
+          "umaren": "180円"
+        }
+      },
+      "userMarks": {},
+      "customOdds": {},
+      "horses": [
+        {
+          "num": 1,
+          "waku": 1,
+          "name": "リバティアイランド",
+          "jockey": "川田将雅",
+          "odds": 3.7,
+          "pop": 2,
+          "style": "先行",
+          "trainRank": "A",
+          "trainNote": "三冠達成後も疲労感なし。古馬の壁に挑むに相応しい鋭い伸び。",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": []
+        },
+        {
+          "num": 2,
+          "waku": 1,
+          "name": "イクイノックス",
+          "jockey": "Ｃ．ルメール",
+          "odds": 1.3,
+          "pop": 1,
+          "style": "先行",
+          "trainRank": "S",
+          "trainNote": "併せ馬を圧倒する抜群の推進力。世界1位の貫禄を示す完璧な仕上がり。",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": []
+        },
+        {
+          "num": 17,
+          "waku": 8,
+          "name": "スターズオンアース",
+          "jockey": "Ｗ．ビュイック",
+          "odds": 26.6,
+          "pop": 5,
+          "style": "先行",
+          "trainRank": "A",
+          "trainNote": "外枠を感じさせない集中力。一週前追い切りで自己ベストを更新。",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": []
+        }
+      ],
+      "predictorData": {},
+      "retrospective": [
+        {
+          "num": 2,
+          "waku": 1,
+          "name": "イクイノックス",
+          "finishPos": 1,
+          "pop": 1,
+          "trainRank": "S",
+          "trackMark": "○",
+          "delta": 4,
+          "tag": "✨ 地力強化・次走注目",
+          "reason": "調教Sの動き通り1着に好走。充実期に入っており次走も評価上げ。"
+        },
+        {
+          "num": 1,
+          "waku": 1,
+          "name": "リバティアイランド",
+          "finishPos": 2,
+          "pop": 2,
+          "trainRank": "A",
+          "trackMark": "○",
+          "delta": 0,
+          "tag": "標準評価",
+          "reason": "力通り・条件相応の走り。"
+        },
+        {
+          "num": 17,
+          "waku": 8,
+          "name": "スターズオンアース",
+          "finishPos": 3,
+          "pop": 5,
+          "trainRank": "A",
+          "trackMark": "○",
+          "delta": 4,
+          "tag": "✨ 地力強化・次走注目",
+          "reason": "調教Aの動き通り3着に好走。充実期に入っており次走も評価上げ。"
+        }
+      ]
+    },
+    {
+      "id": "arch_1795938431588_1",
+      "dayGroup": "archive",
+      "date": "2023/11/19(日)",
+      "course": "京都",
+      "raceNum": "11R",
+      "name": "第40回マイルチャンピオンシップ",
+      "grade": "G1",
+      "surface": "芝",
+      "distance": 1600,
+      "direction": "右",
+      "postTime": "15:40",
+      "status": "finished",
+      "lastUpdated": "過去一括・JRA×netkeiba照合済",
+      "crossCheck": {
+        "verified": true,
+        "dateChecked": "2023/11/19(日)",
+        "sources": [
+          "JRA公式",
+          "netkeiba"
+        ],
+        "note": "過去一括取得でJRA公式×netkeibaの確定結果を照合済み"
+      },
+      "trackBias": {
+        "going": "良",
+        "insideOut": 1,
+        "frontBack": -2,
+        "speed": 7,
+        "label": "標準馬場",
+        "summary": "内目を通った馬が粘る傾向の中、大外からナミュールが異次元の末脚を披露。展開は中団以降に有利。"
+      },
+      "result": {
+        "order": [
+          16,
+          1,
+          5
+        ],
+        "payouts": {
+          "tansho": "1,730円",
+          "umaren": "3,460円"
+        }
+      },
+      "userMarks": {},
+      "customOdds": {},
+      "horses": [
+        {
+          "num": 1,
+          "waku": 1,
+          "name": "ソウルラッシュ",
+          "jockey": "Ｊ．モレイラ",
+          "odds": 5.4,
+          "pop": 3,
+          "style": "差し",
+          "trainRank": "B",
+          "trainNote": "力強い脚さばきで体調の良さが目立つ。内枠を活かせる機敏さがある。",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": []
+        },
+        {
+          "num": 5,
+          "waku": 3,
+          "name": "ジャスティンカフェ",
+          "jockey": "坂井瑠星",
+          "odds": 13.5,
+          "pop": 7,
+          "style": "差し",
+          "trainRank": "A",
+          "trainNote": "首を低く保ち、直線での爆発力を感じさせる非常に良い気配。",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": []
+        },
+        {
+          "num": 16,
+          "waku": 8,
+          "name": "ナミュール",
+          "jockey": "藤岡康太",
+          "odds": 17.3,
+          "pop": 5,
+          "style": "追込",
+          "trainRank": "A",
+          "trainNote": "急遽の代打騎乗にも動じない充実ぶり。坂路で軽快な動きを連発。",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": []
+        }
+      ],
+      "predictorData": {},
+      "retrospective": [
+        {
+          "num": 16,
+          "waku": 8,
+          "name": "ナミュール",
+          "finishPos": 1,
+          "pop": 5,
+          "trainRank": "A",
+          "trackMark": "○",
+          "delta": 4,
+          "tag": "✨ 地力強化・次走注目",
+          "reason": "調教Aの動き通り1着に好走。充実期に入っており次走も評価上げ。"
+        },
+        {
+          "num": 1,
+          "waku": 1,
+          "name": "ソウルラッシュ",
+          "finishPos": 2,
+          "pop": 3,
+          "trainRank": "B",
+          "trackMark": "○",
+          "delta": 0,
+          "tag": "標準評価",
+          "reason": "力通り・条件相応の走り。"
+        },
+        {
+          "num": 5,
+          "waku": 3,
+          "name": "ジャスティンカフェ",
+          "finishPos": 3,
+          "pop": 7,
+          "trainRank": "A",
+          "trackMark": "○",
+          "delta": 4,
+          "tag": "✨ 地力強化・次走注目",
+          "reason": "調教Aの動き通り3着に好走。充実期に入っており次走も評価上げ。"
+        }
+      ]
+    },
+    {
+      "id": "arch_1795938431588_2",
+      "dayGroup": "archive",
+      "date": "2023/11/12(日)",
+      "course": "京都",
+      "raceNum": "11R",
+      "name": "第48回エリザベス女王杯",
+      "grade": "G1",
+      "surface": "芝",
+      "distance": 2200,
+      "direction": "右",
+      "postTime": "15:40",
+      "status": "finished",
+      "lastUpdated": "過去一括・JRA×netkeiba照合済",
+      "crossCheck": {
+        "verified": true,
+        "dateChecked": "2023/11/12(日)",
+        "sources": [
+          "JRA公式",
+          "netkeiba"
+        ],
+        "note": "過去一括取得でJRA公式×netkeibaの確定結果を照合済み"
+      },
+      "trackBias": {
+        "going": "良",
+        "insideOut": 0,
+        "frontBack": -1,
+        "speed": 6,
+        "label": "標準馬場",
+        "summary": "1000m通過61秒1のスローペース。好位の内目をロスなく立ち回った馬に有利な展開。"
+      },
+      "result": {
+        "order": [
+          1,
+          2,
+          3
+        ],
+        "payouts": {
+          "tansho": "240円",
+          "umaren": "1,440円"
+        }
+      },
+      "userMarks": {},
+      "customOdds": {},
+      "horses": [
+        {
+          "num": 1,
+          "waku": 1,
+          "name": "ブレイディヴェーグ",
+          "jockey": "Ｃ．ルメール",
+          "odds": 2.4,
+          "pop": 1,
+          "style": "差し",
+          "trainRank": "A",
+          "trainNote": "キャリア5戦目ながら風格十分。バネのある動きで馬体もパンパンに張る。",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": []
+        },
+        {
+          "num": 2,
+          "waku": 2,
+          "name": "ルージュエヴァイユ",
+          "jockey": "松山弘平",
+          "odds": 9.9,
+          "pop": 5,
+          "style": "差し",
+          "trainRank": "B",
+          "trainNote": "前走以上の仕上がり。活気に満ち溢れ、距離延長への不安を感じさせない。",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": []
+        },
+        {
+          "num": 3,
+          "waku": 2,
+          "name": "ハーパー",
+          "jockey": "川田将雅",
+          "odds": 6.5,
+          "pop": 3,
+          "style": "先行",
+          "trainRank": "A",
+          "trainNote": "牝馬三冠を戦い抜いた安定感。入念な乗り込みで息も完璧に整う。",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": []
+        }
+      ],
+      "predictorData": {},
+      "retrospective": [
+        {
+          "num": 1,
+          "waku": 1,
+          "name": "ブレイディヴェーグ",
+          "finishPos": 1,
+          "pop": 1,
+          "trainRank": "A",
+          "trackMark": "○",
+          "delta": 3,
+          "tag": "🏆 完勝・勢い継続",
+          "reason": "堂々の1着。クラス・適性の高さを証明。"
+        },
+        {
+          "num": 2,
+          "waku": 2,
+          "name": "ルージュエヴァイユ",
+          "finishPos": 2,
+          "pop": 5,
+          "trainRank": "B",
+          "trackMark": "○",
+          "delta": 4,
+          "tag": "✨ 地力強化・次走注目",
+          "reason": "調教Bの動き通り2着に好走。充実期に入っており次走も評価上げ。"
+        },
+        {
+          "num": 3,
+          "waku": 2,
+          "name": "ハーパー",
+          "finishPos": 3,
+          "pop": 3,
+          "trainRank": "A",
+          "trackMark": "○",
+          "delta": 0,
+          "tag": "標準評価",
+          "reason": "力通り・条件相応の走り。"
+        }
+      ]
+    },
+    {
+      "id": "race_nextweek_1795938467451_0",
+      "dayGroup": "nextweek",
+      "date": "2026/12/06(日)",
+      "course": "中京",
+      "raceNum": "11R",
+      "name": "チャンピオンズカップ",
+      "grade": "G1",
+      "surface": "ダート",
+      "distance": 1800,
+      "direction": "左",
+      "postTime": "15:40",
+      "status": "preview",
+      "lastUpdated": "JRA×netkeiba照合取得 (16:47)",
+      "crossCheck": {
+        "verified": true,
+        "dateChecked": "2026年12月5日〜12月6日",
+        "sources": [
+          "JRA公式",
+          "netkeiba"
+        ],
+        "note": "JRA公式の特別登録馬レーティング順位およびnetkeibaの出走想定情報により、2026年の開催と出走予定馬を照合済み。"
+      },
+      "trackBias": {
+        "going": "良",
+        "insideOut": 0,
+        "frontBack": 0,
+        "speed": 5,
+        "label": "標準",
+        "summary": "中京ダートは直線に坂があり、底力とパワーが問われる。"
+      },
+      "userMarks": {},
+      "customOdds": {},
+      "horses": [
+        {
+          "num": 1,
+          "waku": 1,
+          "name": "ミッキーファイト",
+          "jockey": "戸崎圭太",
+          "odds": 0,
+          "pop": 1,
+          "style": "先行",
+          "trainRank": "B",
+          "trainNote": "レーティング1位（119）",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": []
+        },
+        {
+          "num": 2,
+          "waku": 1,
+          "name": "ウィルソンテソーロ",
+          "jockey": "川田将雅",
+          "odds": 0,
+          "pop": 2,
+          "style": "先行",
+          "trainRank": "B",
+          "trainNote": "レーティング2位（119）、ラストラン予定",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": []
+        },
+        {
+          "num": 3,
+          "waku": 2,
+          "name": "シルバーレシオ",
+          "jockey": "C.デムーロ",
+          "odds": 0,
+          "pop": 3,
+          "style": "先行",
+          "trainRank": "B",
+          "trainNote": "ジャパンダートクラシック覇者",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": []
+        },
+        {
+          "num": 4,
+          "waku": 2,
+          "name": "ダブルハートボンド",
+          "jockey": "坂井瑠星",
+          "odds": 0,
+          "pop": 4,
+          "style": "先行",
+          "trainRank": "B",
+          "trainNote": "前年覇者、連覇に挑む",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": []
+        },
+        {
+          "num": 5,
+          "waku": 3,
+          "name": "ロードクロンヌ",
+          "jockey": "横山和生",
+          "odds": 0,
+          "pop": 5,
+          "style": "先行",
+          "trainRank": "B",
+          "trainNote": "みやこS勝ち馬",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": []
+        },
+        {
+          "num": 6,
+          "waku": 3,
+          "name": "ラムジェット",
+          "jockey": "三浦皇成",
+          "odds": 0,
+          "pop": 6,
+          "style": "追込",
+          "trainRank": "B",
+          "trainNote": "照合取得データ",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": []
+        },
+        {
+          "num": 7,
+          "waku": 4,
+          "name": "テンカジョウ",
+          "jockey": "池添謙一",
+          "odds": 0,
+          "pop": 7,
+          "style": "追込",
+          "trainRank": "B",
+          "trainNote": "照合取得データ",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": []
+        },
+        {
+          "num": 8,
+          "waku": 4,
+          "name": "ムルソー",
+          "jockey": "松山弘平",
+          "odds": 0,
+          "pop": 8,
+          "style": "逃げ",
+          "trainRank": "B",
+          "trainNote": "照合取得データ",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": []
+        },
+        {
+          "num": 9,
+          "waku": 5,
+          "name": "ペリエール",
+          "jockey": "武豊",
+          "odds": 0,
+          "pop": 9,
+          "style": "先行",
+          "trainRank": "B",
+          "trainNote": "照合取得データ",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": []
+        },
+        {
+          "num": 10,
+          "waku": 5,
+          "name": "ヴァルツァーシャル",
+          "jockey": "斎藤新",
+          "odds": 0,
+          "pop": 10,
+          "style": "差し",
+          "trainRank": "B",
+          "trainNote": "照合取得データ",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": []
+        }
+      ],
+      "predictorData": {}
+    },
+    {
+      "id": "race_nextweek_1795938467452_1",
+      "dayGroup": "nextweek",
+      "date": "2026/12/05(土)",
+      "course": "中山",
+      "raceNum": "11R",
+      "name": "スポーツニッポン賞ステイヤーズステークス",
+      "grade": "G2",
+      "surface": "芝",
+      "distance": 3600,
+      "direction": "右",
+      "postTime": "15:45",
+      "status": "preview",
+      "lastUpdated": "JRA×netkeiba照合取得 (16:47)",
+      "crossCheck": {
+        "verified": true,
+        "dateChecked": "2026年12月5日〜12月6日",
+        "sources": [
+          "JRA公式",
+          "netkeiba"
+        ],
+        "note": "2026年12月5日中山11RとしてJRA公式番組表およびnetkeiba想定馬情報を照合。"
+      },
+      "trackBias": {
+        "going": "良",
+        "insideOut": 0,
+        "frontBack": 0,
+        "speed": 3,
+        "label": "スタミナ要",
+        "summary": "JRA平地最長距離。内回りを2周し、急坂を3回超える過酷な舞台。"
+      },
+      "userMarks": {},
+      "customOdds": {},
+      "horses": [
+        {
+          "num": 1,
+          "waku": 1,
+          "name": "ローシャムパーク",
+          "jockey": "C.ルメール",
+          "odds": 0,
+          "pop": 1,
+          "style": "差し",
+          "trainRank": "B",
+          "trainNote": "照合取得データ",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": []
+        },
+        {
+          "num": 2,
+          "waku": 2,
+          "name": "ホーエリート",
+          "jockey": "戸崎圭太",
+          "odds": 0,
+          "pop": 2,
+          "style": "先行",
+          "trainRank": "B",
+          "trainNote": "前年覇者",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": []
+        },
+        {
+          "num": 3,
+          "waku": 3,
+          "name": "コーチェラバレー",
+          "jockey": "横山和生",
+          "odds": 0,
+          "pop": 3,
+          "style": "先行",
+          "trainRank": "B",
+          "trainNote": "照合取得データ",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": []
+        },
+        {
+          "num": 4,
+          "waku": 4,
+          "name": "ショウナンラプンタ",
+          "jockey": "A.プーシャン",
+          "odds": 0,
+          "pop": 4,
+          "style": "差し",
+          "trainRank": "B",
+          "trainNote": "照合取得データ",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": []
+        },
+        {
+          "num": 5,
+          "waku": 5,
+          "name": "ゴールデンスナップ",
+          "jockey": "浜中俊",
+          "odds": 0,
+          "pop": 5,
+          "style": "追込",
+          "trainRank": "B",
+          "trainNote": "照合取得データ",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": []
+        },
+        {
+          "num": 6,
+          "waku": 6,
+          "name": "マイネルカンパーナ",
+          "jockey": "津村明秀",
+          "odds": 0,
+          "pop": 6,
+          "style": "差し",
+          "trainRank": "B",
+          "trainNote": "照合取得データ",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": []
+        },
+        {
+          "num": 7,
+          "waku": 7,
+          "name": "メイショウブレゲ",
+          "jockey": "石橋脩",
+          "odds": 0,
+          "pop": 7,
+          "style": "差し",
+          "trainRank": "B",
+          "trainNote": "照合取得データ",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": []
+        },
+        {
+          "num": 8,
+          "waku": 8,
+          "name": "パンジャ",
+          "jockey": "田辺裕信",
+          "odds": 0,
+          "pop": 8,
+          "style": "差し",
+          "trainRank": "B",
+          "trainNote": "照合取得データ",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": []
+        }
+      ],
+      "predictorData": {}
+    },
+    {
+      "id": "race_nextweek_1795938467452_2",
+      "dayGroup": "nextweek",
+      "date": "2026/12/05(土)",
+      "course": "阪神",
+      "raceNum": "11R",
+      "name": "鳴尾記念",
+      "grade": "G3",
+      "surface": "芝",
+      "distance": 1800,
+      "direction": "右",
+      "postTime": "15:35",
+      "status": "preview",
+      "lastUpdated": "JRA×netkeiba照合取得 (16:47)",
+      "crossCheck": {
+        "verified": true,
+        "dateChecked": "2026年12月5日〜12月6日",
+        "sources": [
+          "JRA公式",
+          "netkeiba"
+        ],
+        "note": "2026年度より施行時期が12月に変更されており、JRA公式の重賞一覧とnetkeibaの出走想定で一致を確認。"
+      },
+      "trackBias": {
+        "going": "良",
+        "insideOut": 0,
+        "frontBack": 0,
+        "speed": 5,
+        "label": "高速",
+        "summary": "12月の阪神開幕週。外回り1800mで行われ、切れ味が重視される。"
+      },
+      "userMarks": {},
+      "customOdds": {},
+      "horses": [
+        {
+          "num": 1,
+          "waku": 1,
+          "name": "ゾロアストロ",
+          "jockey": "0",
+          "odds": 0,
+          "pop": 1,
+          "style": "先行",
+          "trainRank": "B",
+          "trainNote": "照合取得データ",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": []
+        },
+        {
+          "num": 2,
+          "waku": 2,
+          "name": "サトノシャイニング",
+          "jockey": "西村淳也",
+          "odds": 0,
+          "pop": 2,
+          "style": "先行",
+          "trainRank": "B",
+          "trainNote": "照合取得データ",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": []
+        },
+        {
+          "num": 3,
+          "waku": 3,
+          "name": "ロードデルレイ",
+          "jockey": "T.マーカンド",
+          "odds": 0,
+          "pop": 3,
+          "style": "差し",
+          "trainRank": "B",
+          "trainNote": "照合取得データ",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": []
+        },
+        {
+          "num": 4,
+          "waku": 4,
+          "name": "ガイアメンテ",
+          "jockey": "武豊",
+          "odds": 0,
+          "pop": 4,
+          "style": "差し",
+          "trainRank": "B",
+          "trainNote": "照合取得データ",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": []
+        },
+        {
+          "num": 5,
+          "waku": 5,
+          "name": "サフィラ",
+          "jockey": "松山弘平",
+          "odds": 0,
+          "pop": 5,
+          "style": "差し",
+          "trainRank": "B",
+          "trainNote": "照合取得データ",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": []
+        },
+        {
+          "num": 6,
+          "waku": 6,
+          "name": "ファーヴェント",
+          "jockey": "C.デムーロ",
+          "odds": 0,
+          "pop": 6,
+          "style": "差し",
+          "trainRank": "B",
+          "trainNote": "照合取得データ",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": []
+        },
+        {
+          "num": 7,
+          "waku": 7,
+          "name": "ホウオウビスケッツ",
+          "jockey": "岩田康誠",
+          "odds": 0,
+          "pop": 7,
+          "style": "逃げ",
+          "trainRank": "B",
+          "trainNote": "照合取得データ",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": []
+        },
+        {
+          "num": 8,
+          "waku": 8,
+          "name": "デビットバローズ",
+          "jockey": "池添謙一",
+          "odds": 0,
+          "pop": 8,
+          "style": "先行",
+          "trainRank": "B",
+          "trainNote": "照合取得データ",
+          "slowStart": 11,
+          "scratched": false,
+          "videoComments": []
+        }
+      ],
+      "predictorData": {}
+    }
+  ],
+  "predictors": [
+    {
+      "id": "umaking",
+      "name": "ウマキんグ",
+      "emoji": "👑",
+      "channelUrl": "https://www.youtube.com/results?search_query=%E3%82%A6%E3%83%9E%E3%82%AD%E3%82%93%E3%82%B0+%E7%AB%B6%E9%A6%AC%E4%BA%88%E6%83%B3",
+      "hasMidweekTraining": false,
+      "honmeiOnly": false,
+      "topRatedMode": true,
+      "finalEta": "前日夜〜当日朝",
+      "desc": "ナーツゴンニャー中井の本命1頭＋評価点数の高い上位4頭を集計",
+      "compareColumns": [
+        {
+          "key": "narts",
+          "label": "👑ナーツ",
+          "matchNames": [
+            "ナーツ",
+            "中井"
+          ]
+        }
+      ],
+      "promptHint": "ウマキんグは2人組ですが、「ナーツ（ナーツゴンニャー中井）」の予想のみを抽出してください（松浦の予想は混ぜないこと）。ナーツは本命1頭のみ発表するため、honmeiに本命1頭を入れ、それ以外は動画内の評価点数・評価順が高い上位4頭を topRated 配列（馬番・点数ラベル）に入れてください。"
+    },
+    {
+      "id": "shirokuro",
+      "name": "しろクロ競馬",
+      "emoji": "🐼",
+      "channelUrl": "https://www.youtube.com/results?search_query=%E3%81%97%E3%82%8D%E3%82%AF%E3%83%AD%E7%AB%B6%E9%A6%AC",
+      "hasMidweekTraining": true,
+      "honmeiOnly": true,
+      "topRatedMode": false,
+      "finalEta": "当日朝8時頃",
+      "desc": "週中の追い切り評価（クロサキ担当）＋最終本命動画（しろ・クロサキ各本命1頭のみ）",
+      "compareColumns": [
+        {
+          "key": "shiro",
+          "label": "🐼しろ",
+          "matchNames": [
+            "しろ",
+            "シロ",
+            "白"
+          ]
+        },
+        {
+          "key": "kuro",
+          "label": "🐼クロ(クロサキ)",
+          "matchNames": [
+            "くろ",
+            "クロ",
+            "黒",
+            "クロサキ",
+            "黒崎"
+          ]
+        }
+      ],
+      "promptHint": "しろクロ競馬は2人組です。「クロ」の呼び名は「クロサキ（黒崎）」であり、週中の追い切り（調教）評価もクロサキが担当しています。「しろ（白）」と「クロ（クロサキ）」を絶対に混同しないでください。動画内で「私、クロサキの本命は〜」等と名乗る発言・テロップに注目し、members配列に「しろ」と「クロ(クロサキ)」それぞれの本命1頭（honmei）のみを入れてください。対抗(○)・単穴(▲)・連下(△)は絶対に作らず、確証がない場合は honmei: 0 としてください。"
+    }
+  ],
+  "aiLite": {
+    "weights": {
+      "train": 0.985,
+      "track": 1.008,
+      "pop": 0.975,
+      "jockey": 0.995,
+      "slowStart": 1.008,
+      "umaking": 1,
+      "shirokuro": 1
+    },
+    "conditionProfiles": {
+      "東京・芝・中長距離": {
+        "count": 3,
+        "weights": {
+          "train": 1.002,
+          "track": 1.017,
+          "pop": 0.977,
+          "jockey": 1.006
+        },
+        "styleBonus": {
+          "逃げ": 0,
+          "先行": 0.14,
+          "差し": 0.03,
+          "追込": 0
+        },
+        "avgError": 0.048
+      },
+      "京都・芝・短距離": {
+        "count": 1,
+        "weights": {
+          "train": 0.989,
+          "track": 0.999,
+          "pop": 0.984,
+          "jockey": 1.001
+        },
+        "styleBonus": {
+          "逃げ": 0,
+          "先行": -0.07,
+          "差し": 0.01,
+          "追込": 0.05
+        },
+        "avgError": 0.1117
+      },
+      "京都・芝・マイル": {
+        "count": 1,
+        "weights": {
+          "train": 0.996,
+          "track": 0.994,
+          "pop": 1.008,
+          "jockey": 0.993
+        },
+        "styleBonus": {
+          "逃げ": 0,
+          "先行": 0,
+          "差し": -0.09,
+          "追込": 0.02
+        },
+        "avgError": 0.0836
+      },
+      "京都・芝・中長距離": {
+        "count": 1,
+        "weights": {
+          "train": 0.991,
+          "track": 1.002,
+          "pop": 0.996,
+          "jockey": 0.995
+        },
+        "styleBonus": {
+          "逃げ": 0,
+          "先行": -0.04,
+          "差し": 0.06,
+          "追込": 0
+        },
+        "avgError": 0.0718
+      }
+    },
+    "jockeyCourseStats": {
+      "Ｃ．デムーロ_東京_芝": {
+        "jockey": "Ｃ．デムーロ",
+        "course": "東京",
+        "surface": "芝",
+        "runs": 1,
+        "wins": 0,
+        "top3": 0,
+        "bonus": -1.05
+      },
+      "Ｃ．ルメール_東京_芝": {
+        "jockey": "Ｃ．ルメール",
+        "course": "東京",
+        "surface": "芝",
+        "runs": 3,
+        "wins": 2,
+        "top3": 2,
+        "bonus": 2.57
+      },
+      "Ｗ．ビュイック_東京_芝": {
+        "jockey": "Ｗ．ビュイック",
+        "course": "東京",
+        "surface": "芝",
+        "runs": 2,
+        "wins": 1,
+        "top3": 2,
+        "bonus": 3.92
+      },
+      "Ｍ．バルザローナ_東京_芝": {
+        "jockey": "Ｍ．バルザローナ",
+        "course": "東京",
+        "surface": "芝",
+        "runs": 2,
+        "wins": 0,
+        "top3": 2,
+        "bonus": 3.92
+      },
+      "戸崎圭太_東京_芝": {
+        "jockey": "戸崎圭太",
+        "course": "東京",
+        "surface": "芝",
+        "runs": 1,
+        "wins": 0,
+        "top3": 1,
+        "bonus": 2.45
+      },
+      "Ｃ．スミヨン_東京_芝": {
+        "jockey": "Ｃ．スミヨン",
+        "course": "東京",
+        "surface": "芝",
+        "runs": 2,
+        "wins": 0,
+        "top3": 1,
+        "bonus": 1.12
+      },
+      "田山旺佑_京都_芝": {
+        "jockey": "田山旺佑",
+        "course": "京都",
+        "surface": "芝",
+        "runs": 1,
+        "wins": 0,
+        "top3": 1,
+        "bonus": 2.45
+      },
+      "佐々木大輔_京都_芝": {
+        "jockey": "佐々木大輔",
+        "course": "京都",
+        "surface": "芝",
+        "runs": 1,
+        "wins": 1,
+        "top3": 1,
+        "bonus": 2.45
+      },
+      "浜中俊_京都_芝": {
+        "jockey": "浜中俊",
+        "course": "京都",
+        "surface": "芝",
+        "runs": 1,
+        "wins": 0,
+        "top3": 1,
+        "bonus": 2.45
+      },
+      "川田将雅_東京_芝": {
+        "jockey": "川田将雅",
+        "course": "東京",
+        "surface": "芝",
+        "runs": 1,
+        "wins": 0,
+        "top3": 1,
+        "bonus": 2.45
+      },
+      "Ｊ．モレイラ_京都_芝": {
+        "jockey": "Ｊ．モレイラ",
+        "course": "京都",
+        "surface": "芝",
+        "runs": 1,
+        "wins": 0,
+        "top3": 1,
+        "bonus": 2.45
+      },
+      "坂井瑠星_京都_芝": {
+        "jockey": "坂井瑠星",
+        "course": "京都",
+        "surface": "芝",
+        "runs": 1,
+        "wins": 0,
+        "top3": 1,
+        "bonus": 2.45
+      },
+      "藤岡康太_京都_芝": {
+        "jockey": "藤岡康太",
+        "course": "京都",
+        "surface": "芝",
+        "runs": 1,
+        "wins": 1,
+        "top3": 1,
+        "bonus": 2.45
+      },
+      "Ｃ．ルメール_京都_芝": {
+        "jockey": "Ｃ．ルメール",
+        "course": "京都",
+        "surface": "芝",
+        "runs": 1,
+        "wins": 1,
+        "top3": 1,
+        "bonus": 2.45
+      },
+      "松山弘平_京都_芝": {
+        "jockey": "松山弘平",
+        "course": "京都",
+        "surface": "芝",
+        "runs": 1,
+        "wins": 0,
+        "top3": 1,
+        "bonus": 2.45
+      },
+      "川田将雅_京都_芝": {
+        "jockey": "川田将雅",
+        "course": "京都",
+        "surface": "芝",
+        "runs": 1,
+        "wins": 0,
+        "top3": 1,
+        "bonus": 2.45
+      }
+    },
+    "horseMemory": {
+      "オンブズマン": {
+        "delta": 3,
+        "tag": "🏆 完勝・勢い継続",
+        "note": "堂々の1着。クラス・適性の高さを証明。",
+        "raceName": "ロンジン賞第46回ジャパンカップ"
+      },
+      "レイピア": {
+        "delta": 3,
+        "tag": "🏆 完勝・勢い継続",
+        "note": "堂々の1着。クラス・適性の高さを証明。",
+        "raceName": "第71回京阪杯"
+      },
+      "スピンザブラッド": {
+        "delta": 4,
+        "tag": "✨ 地力強化・次走注目",
+        "note": "調教Bの動き通り3着に好走。充実期に入っており次走も評価上げ。",
+        "raceName": "ウェルカムステークス"
+      },
+      "ゴーラッキー": {
+        "delta": 3,
+        "tag": "🏆 完勝・勢い継続",
+        "note": "堂々の1着。クラス・適性の高さを証明。",
+        "raceName": "ウェルカムステークス"
+      },
+      "ログラール": {
+        "delta": 4,
+        "tag": "✨ 地力強化・次走注目",
+        "note": "調教Bの動き通り2着に好走。充実期に入っており次走も評価上げ。",
+        "raceName": "ウェルカムステークス"
+      },
+      "イクイノックス": {
+        "delta": 4,
+        "tag": "✨ 地力強化・次走注目",
+        "note": "調教Sの動き通り1着に好走。充実期に入っており次走も評価上げ。",
+        "raceName": "第43回ジャパンカップ"
+      },
+      "スターズオンアース": {
+        "delta": 4,
+        "tag": "✨ 地力強化・次走注目",
+        "note": "調教Aの動き通り3着に好走。充実期に入っており次走も評価上げ。",
+        "raceName": "第43回ジャパンカップ"
+      },
+      "ジャスティンカフェ": {
+        "delta": 4,
+        "tag": "✨ 地力強化・次走注目",
+        "note": "調教Aの動き通り3着に好走。充実期に入っており次走も評価上げ。",
+        "raceName": "第40回マイルチャンピオンシップ"
+      },
+      "ナミュール": {
+        "delta": 4,
+        "tag": "✨ 地力強化・次走注目",
+        "note": "調教Aの動き通り1着に好走。充実期に入っており次走も評価上げ。",
+        "raceName": "第40回マイルチャンピオンシップ"
+      },
+      "ブレイディヴェーグ": {
+        "delta": 3,
+        "tag": "🏆 完勝・勢い継続",
+        "note": "堂々の1着。クラス・適性の高さを証明。",
+        "raceName": "第48回エリザベス女王杯"
+      },
+      "ルージュエヴァイユ": {
+        "delta": 4,
+        "tag": "✨ 地力強化・次走注目",
+        "note": "調教Bの動き通り2着に好走。充実期に入っており次走も評価上げ。",
+        "raceName": "第48回エリザベス女王杯"
+      }
+    }
+  }
+}
