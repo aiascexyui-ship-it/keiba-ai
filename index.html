@@ -1948,6 +1948,87 @@
         .sort((a, b) => a.num - b.num);
     }
 
+    // 出走馬に欠番（有力馬や上位5着のみ抽出など）がある場合、不足馬番と全着順を再検索して全頭補完する
+    async function completeMissingHorsesIfNeeded(race, expectedTotal = 0, onStatus = null) {
+      if (!race || !Array.isArray(race.horses) || race.horses.length === 0) return;
+      const existingNums = new Set(race.horses.map(h => Number(h.num)).filter(n => n > 0));
+      const maxExisting = Math.max(0, ...existingNums);
+      const orderNums = Array.isArray(race.result?.order) ? race.result.order.map(Number).filter(n => n > 0) : [];
+      const maxOrder = Math.max(0, ...orderNums);
+      const targetTotal = Math.max(Number(expectedTotal) || 0, maxExisting, maxOrder);
+
+      // 1番〜targetTotal のうち欠けている馬番を特定
+      if (targetTotal < 4) return;
+      const missingNums = [];
+      for (let n = 1; n <= targetTotal; n++) {
+        if (!existingNums.has(n)) missingNums.push(n);
+      }
+      const needOrderComplete = race.status === 'finished' && orderNums.length < targetTotal;
+
+      // 欠番がなく、確定着順も全頭揃っていればスキップ
+      if (missingNums.length === 0 && !needOrderComplete) return;
+
+      if (typeof onStatus === 'function') {
+        onStatus(`① JRA×netkeibaから残り${missingNums.length}頭${needOrderComplete ? 'と全着順' : ''}を補完取得中...`);
+      } else {
+        showToast(`🔍 「${race.name}」の残り${missingNums.length}頭${needOrderComplete ? '・全着順' : ''}をJRA×netkeibaから補完中...`);
+      }
+
+      try {
+        const systemPrompt = [
+          'あなたはJRA中央競馬の出馬表・全着順補完エンジンです。',
+          'JRA公式サイト(jra.go.jp)とnetkeiba(race.netkeiba.com / db.netkeiba.com)を照合し、指定された未取得馬番の正確な馬名・枠番・騎手・単勝オッズ・脚質・調教ランクをJSONのみで返してください。',
+          '掲示板の上位5頭だけに省略するのは絶対禁止です。指定された馬番すべてと、確定済みレースなら1着〜最下位までの全着順(finishedOrder)を漏れなく出力してください（出走取消馬がいれば scratched:true にすること）。'
+        ].join('\n');
+
+        const userQuery = `開催日: ${race.date} / 競馬場: ${race.course}${race.raceNum} / レース名: ${race.name}
+現在取得済みの馬番: ${Array.from(existingNums).sort((a, b) => a - b).join(', ')}
+未取得の馬番（これらをすべて返してください）: ${missingNums.length ? missingNums.join(', ') : 'なし（全着順のみ確認）'}
+${race.status === 'finished' ? 'レースは結果確定済みです。JRA公式とnetkeibaの全着順表から、1着〜最下位までの全馬番を finishedOrder 配列で返してください。' : ''}
+
+出力JSON形式（trainNoteは15文字以内で簡潔に）:
+{
+  "totalRunners": ${targetTotal},
+  "finishedOrder": [],
+  "horses": [
+    { "num": 1, "waku": 1, "name": "正確な馬名", "jockey": "正確な騎手名", "odds": 12.5, "pop": 6, "style": "先行", "trainRank": "B", "trainNote": "順調", "scratched": false }
+  ]
+}`;
+
+        const text = await callGeminiWithSearch(systemPrompt, userQuery);
+        const parsed = extractJsonFromText(text);
+        const added = normalizeHorseList(parsed?.horses || []);
+        if (added.length) {
+          const mergedMap = new Map();
+          race.horses.forEach(h => mergedMap.set(h.num, h));
+          added.forEach(nh => {
+            if (!mergedMap.has(nh.num)) {
+              mergedMap.set(nh.num, nh);
+            }
+          });
+          race.horses = Array.from(mergedMap.values()).sort((a, b) => a.num - b.num);
+        }
+
+        // 確定着順（1着〜最下位）が補完できていれば反映
+        if (race.status === 'finished' && Array.isArray(parsed?.finishedOrder) && parsed.finishedOrder.length > orderNums.length) {
+          if (!race.result) race.result = { order: [], payouts: { tansho: '-', umaren: '-' } };
+          race.result.order = parsed.finishedOrder.map(Number).filter(n => n > 0);
+        }
+
+        // 枠番・人気順の整合性を再調整
+        const total = race.horses.length;
+        const withOdds = race.horses.filter(h => !h.scratched && h.odds > 1).sort((a, b) => a.odds - b.odds);
+        withOdds.forEach((h, i) => { h.pop = i + 1; });
+        race.horses.forEach(h => {
+          if (!h.waku || h.waku < 1 || h.waku > 8) {
+            h.waku = clamp(Math.ceil(h.num / Math.max(1, Math.ceil(total / 8))), 1, 8);
+          }
+        });
+      } catch (e) {
+        // 補完失敗時は取得済みリストをそのまま維持
+      }
+    }
+
     // 指定日（昨日・今日・来週）のJRA主要レースをJRA公式＆netkeibaの2サイト照合で新規取得
     async function fetchDayRacesCrossChecked(dayGroup) {
       if (state.isFetchingDay) return;
@@ -1963,14 +2044,15 @@
       try {
         const systemPrompt = [
           'あなたはJRA中央競馬のデータ照合エンジンです。',
-          '必ずGoogle検索で「JRA公式サイト（jra.go.jp）」と「netkeiba（race.netkeiba.com / db.netkeiba.com）」の両方を調べ、開催年月日・レース名・出走馬（馬番・馬名・騎手）・確定着順をクロスチェックしてください。',
-          '【絶対厳守】指定された年月日のレース情報のみを返すこと。別年の同じレース名（例：昨年や一昨年の出走馬・結果）を絶対に混ぜないこと。',
+          '必ずGoogle検索で「JRA公式サイト（jra.go.jp）」と「netkeiba（race.netkeiba.com / db.netkeiba.com）」の両方を調べ、開催年月日・レース名・出走全頭（馬番・馬名・騎手）・確定全着順をクロスチェックしてください。',
+          '【絶対厳守1】指定された年月日のレース情報のみを返すこと。別年の同じレース名（例：昨年や一昨年の出走馬・結果）を絶対に混ぜないこと。',
+          '【絶対厳守2：上位5頭だけの省略を完全禁止】結果確定後であっても掲示板の上位5頭や人気馬だけに省略せず、必ずJRA公式とnetkeibaの全着順表・出馬表から1番〜最終馬番まで出走全頭（16頭・18頭すべて）を horses 配列に、確定済みなら1着〜最下位までの全着順を finishedOrder 配列に出力すること。trainNoteは15文字以内で簡潔にし、全頭出力を最優先してください。',
           '両サイトで一致確認できた出走馬・騎手・着順のみ出力し、不明な項目は捏造せず空や0にしてください。JSONのみ返してください。'
         ].join('\n');
 
         const userQuery = `対象年月日: ${targetInfo.searchText}
-この日に行われる（または行われた）JRA中央競馬の重賞・メインレース（最大3レース）について、JRA公式(jra.go.jp)とnetkeiba(netkeiba.com)の両方を検索・照合してください。
-${isPast ? '結果が確定しているため、正確な確定着順（1着〜全頭または上位馬番）と単勝・馬連払戻も照合して含めてください。' : isPreview ? '来週開催のため、登録馬・想定騎手（枠順未確定なら連番）として取得してください。' : '確定している出馬表（枠番・馬番・馬名・騎手・最新単勝オッズ・調教評価）を照合して取得してください。'}
+この日に行われる（または行われた）JRA中央競馬の重賞・メインレース（最大3レース）について、JRA公式(jra.go.jp)とnetkeiba(race.netkeiba.com / db.netkeiba.com)の両方を検索・照合してください。
+${isPast ? '結果が確定しているため、上位5頭だけに省略せず、1番〜最終馬番までの出走全頭（horses）と1着〜最下位までの全確定着順（finishedOrder）、単勝・馬連払戻をすべて照合して含めてください。' : isPreview ? '来週開催のため、登録馬・想定騎手（枠順未確定なら連番）として全頭取得してください。' : '確定している出馬表（枠番・馬番・馬名・騎手・最新単勝オッズ・調教評価）を上位馬だけに省略せず1番から最終馬番まで全頭照合して取得してください。すでに発走・結果確定済みのレースも、上位5頭だけにせず必ず出走全頭と全確定着順（1着〜最下位）を返してください。'}
 該当日にJRA開催がない場合は {"hasRacing":false,"reason":"理由","races":[]} を返してください。
 
 出力JSON形式:
@@ -1988,11 +2070,12 @@ ${isPast ? '結果が確定しているため、正確な確定着順（1着〜�
       "distance": 2400,
       "direction": "左",
       "postTime": "15:40",
+      "totalRunners": 18,
       "status": "${isPast ? 'finished' : isPreview ? 'preview' : 'upcoming'}",
       "crossCheck": {
         "verified": true,
         "sources": ["JRA公式", "netkeiba"],
-        "note": "JRA公式とnetkeibaで年月日・出走馬・騎手の一致を確認"
+        "note": "JRA公式とnetkeibaで年月日・出走全頭・騎手・全着順の一致を確認"
       },
       "trackBias": {
         "going": "良",
@@ -2005,7 +2088,7 @@ ${isPast ? '結果が確定しているため、正確な確定着順（1着〜�
       "finishedOrder": [],
       "payouts": { "tansho": "", "umaren": "" },
       "horses": [
-        { "num": 1, "waku": 1, "name": "正確な馬名", "jockey": "正確な騎手名", "odds": 4.5, "pop": 1, "style": "先行", "trainRank": "A", "trainNote": "追い切り評価" }
+        { "num": 1, "waku": 1, "name": "正確な馬名", "jockey": "正確な騎手名", "odds": 4.5, "pop": 1, "style": "先行", "trainRank": "A", "trainNote": "動き軽快" }
       ]
     }
   ]
@@ -2021,9 +2104,10 @@ ${isPast ? '結果が確定しているため、正確な確定着順（1着〜�
         }
 
         let added = 0;
-        parsed.races.forEach((item, idx) => {
+        for (let idx = 0; idx < parsed.races.length; idx++) {
+          const item = parsed.races[idx];
           const horses = normalizeHorseList(item.horses);
-          if (!item.name || horses.length < 2) return;
+          if (!item.name || horses.length < 2) continue;
           const existing = state.races.find(r => r.dayGroup === dayGroup && r.name === item.name);
           const isFin = item.status === 'finished' || (Array.isArray(item.finishedOrder) && item.finishedOrder.length >= 3);
           const raceObj = {
@@ -2044,7 +2128,7 @@ ${isPast ? '結果が確定しているため、正確な確定着順（1着〜�
               verified: item.crossCheck?.verified !== false,
               dateChecked: parsed.verifiedDate || targetInfo.searchText,
               sources: Array.isArray(item.crossCheck?.sources) && item.crossCheck.sources.length ? item.crossCheck.sources : ['JRA公式', 'netkeiba'],
-              note: item.crossCheck?.note || 'JRA公式・netkeibaの両サイトで年月日と出走馬を照合済み'
+              note: item.crossCheck?.note || 'JRA公式・netkeibaの両サイトで年月日と出走全頭を照合済み'
             },
             trackBias: {
               going: item.trackBias?.going || '良',
@@ -2064,6 +2148,9 @@ ${isPast ? '結果が確定しているため、正確な確定着順（1着〜�
             predictorData: existing?.predictorData || {}
           };
 
+          // 上位5頭・有力馬のみに省略されて欠番がある場合は自動で全頭＆全着順を補完
+          await completeMissingHorsesIfNeeded(raceObj, Number(item.totalRunners) || 0);
+
           if (existing) {
             const pos = state.races.indexOf(existing);
             state.races[pos] = raceObj;
@@ -2072,12 +2159,12 @@ ${isPast ? '結果が確定しているため、正確な確定着順（1着〜�
           }
           if (raceObj.status === 'finished') analyzeAndLearnFinishedRace(raceObj, false);
           added++;
-        });
+        }
 
         if (added > 0) {
           const dayList = state.races.filter(r => r.dayGroup === dayGroup);
           if (dayList.length) state.selectedRaceId = dayList[0].id;
-          showToast(`✅ JRA×netkeiba照合で ${added}レース（${targetInfo.short}）を新規取得しました！`);
+          showToast(`✅ JRA×netkeiba照合で ${added}レース（${targetInfo.short}・全頭反映）を新規取得しました！`);
         } else {
           showToast('⚠️ 一致確認できる出馬表データが見つかりませんでした。「📋 コピペ」登録もお試しください。');
         }
@@ -2091,7 +2178,7 @@ ${isPast ? '結果が確定しているため、正確な確定着順（1着〜�
       }
     }
 
-    // 4段階ワンボタン自動おまかせ調査（JRA公式×netkeiba 2サイト照合で出馬表・騎手・結果を厳密更新）
+    // 4段階ワンボタン自動おまかせ調査（JRA公式×netkeiba 2サイト照合で出走全頭・騎手・全着順を厳密更新）
     async function runFullAutoResearch() {
       const race = getSelectedRace();
       if (!race || state.isResearching) return;
@@ -2104,11 +2191,11 @@ ${isPast ? '結果が確定しているため、正確な確定着順（1着〜�
       };
 
       try {
-        // STEP 1: JRA公式×netkeiba 2サイト照合で出馬表・騎手・調教・オッズ・確定結果を検証更新
-        updateStep(1, '① JRA公式×netkeibaで年月日・出馬表・騎手・オッズ・結果を照合中...');
+        // STEP 1: JRA公式×netkeiba 2サイト照合で出走全頭・騎手・調教・オッズ・全着順を検証更新
+        updateStep(1, '① JRA公式×netkeibaで年月日・出走全頭・騎手・オッズ・全着順を照合中...');
         const s1Text = await callGeminiWithSearch(
-          'JRA公式サイト(jra.go.jp)とnetkeiba(netkeiba.com)の両方を検索・照合し、指定された正確な年月日の出馬表（枠番・馬番・馬名・騎手・最新単勝オッズ・調教評価）および確定結果（発走後のみ）をJSONだけで返してください。別年のデータや推測で馬名・騎手・着順を絶対に捏造しないでください。',
-          `開催日: ${race.date} / 競馬場: ${race.course}${race.raceNum} / レース名: ${race.name}（${race.surface}${race.distance}m）\nJRA公式とnetkeibaの2サイトを照合して正確な出走全馬（馬番・馬名・騎手・オッズ・脚質・調教ランク）と最新馬場傾向、レース終了済みなら確定着順をJSONで返して。\n形式: {"verified":true,"sources":["JRA公式","netkeiba"],"checkNote":"照合メモ","trackLabel":"...","trackSummary":"...","going":"良","insideOut":0,"frontBack":0,"speed":5,"horses":[{"num":1,"waku":1,"name":"馬名","jockey":"騎手","odds":5.4,"pop":2,"style":"先行","trainRank":"A","trainNote":"..."}],"finishedOrder":[],"payouts":{"tansho":"","umaren":""}}`
+          'JRA公式サイト(jra.go.jp)とnetkeiba(race.netkeiba.com / db.netkeiba.com)の両方を検索・照合し、指定された正確な年月日の出馬表（枠番・馬番・馬名・騎手・最新単勝オッズ・調教評価）および確定結果（発走後のみ）をJSONだけで返してください。【絶対厳守】結果確定後であっても掲示板の上位5頭だけに省略せず、必ず1番から最終馬番まで出走全頭（18頭立てなら18頭すべて）を horses 配列に、確定済みなら1着〜最下位までの全着順を finishedOrder 配列に出力すること。trainNoteは15文字以内で簡潔にしてください。別年のデータや推測で馬名・騎手・着順を絶対に捏造しないでください。',
+          `開催日: ${race.date} / 競馬場: ${race.course}${race.raceNum} / レース名: ${race.name}（${race.surface}${race.distance}m）\nJRA公式とnetkeibaの2サイトを照合して、上位5頭だけに省略せず1番から最終馬番まで出走全頭（馬番・馬名・騎手・オッズ・脚質・調教ランク）と最新馬場傾向、レース終了済みなら1着〜最下位までの全確定着順をJSONで返して。\n形式: {"verified":true,"totalRunners":18,"sources":["JRA公式","netkeiba"],"checkNote":"照合メモ","trackLabel":"...","trackSummary":"...","going":"良","insideOut":0,"frontBack":0,"speed":5,"horses":[{"num":1,"waku":1,"name":"馬名","jockey":"騎手","odds":5.4,"pop":2,"style":"先行","trainRank":"A","trainNote":"動き良好"}],"finishedOrder":[],"payouts":{"tansho":"","umaren":""}}`
         );
         const s1 = extractJsonFromText(s1Text);
         if (s1) {
@@ -2119,25 +2206,31 @@ ${isPast ? '結果が確定しているため、正確な確定着順（1着〜�
           if (typeof s1.frontBack === 'number') race.trackBias.frontBack = clamp(s1.frontBack, -45, 45);
           if (typeof s1.speed === 'number') race.trackBias.speed = clamp(s1.speed, -45, 45);
 
-          // 照合取得した出走馬一覧で馬番・馬名・騎手を正確に同期（既存コメントは保持）
+          // 照合取得した出走馬一覧で馬番・馬名・騎手を正確に同期（既存馬・既存コメントも保持）
           if (Array.isArray(s1.horses) && s1.horses.length >= 2) {
-            const oldMap = {};
-            race.horses.forEach(oh => { oldMap[oh.name] = oh; });
-            race.horses = normalizeHorseList(s1.horses).map(nh => {
-              const prev = oldMap[nh.name];
+            const oldByName = {};
+            const oldByNum = {};
+            race.horses.forEach(oh => {
+              oldByName[oh.name] = oh;
+              oldByNum[oh.num] = oh;
+            });
+            const normalizedNew = normalizeHorseList(s1.horses).map(nh => {
+              const prev = oldByName[nh.name] || oldByNum[nh.num];
               return {
                 ...nh,
                 videoComments: prev?.videoComments || nh.videoComments || []
               };
             });
+            // 新取得の方が少ない場合（万が一上位5頭のみ返ってきた場合）は既存馬を消さずにマージ
+            if (normalizedNew.length < race.horses.length) {
+              const merged = new Map();
+              race.horses.forEach(oh => merged.set(oh.num, oh));
+              normalizedNew.forEach(nh => merged.set(nh.num, nh));
+              race.horses = Array.from(merged.values()).sort((a, b) => a.num - b.num);
+            } else {
+              race.horses = normalizedNew;
+            }
           }
-
-          race.crossCheck = {
-            verified: s1.verified !== false,
-            dateChecked: race.date,
-            sources: Array.isArray(s1.sources) && s1.sources.length ? s1.sources : ['JRA公式', 'netkeiba'],
-            note: s1.checkNote || 'JRA公式×netkeibaで最新出馬表・騎手を照合更新済み'
-          };
 
           if (Array.isArray(s1.finishedOrder) && s1.finishedOrder.length >= 3) {
             race.status = 'finished';
@@ -2149,6 +2242,16 @@ ${isPast ? '結果が確定しているため、正確な確定着順（1着〜�
               }
             };
           }
+
+          // 欠番や未取得着順がある場合は自動で全頭＆全着順補完リトライ
+          await completeMissingHorsesIfNeeded(race, Number(s1.totalRunners) || 0, msg => updateStep(1, msg));
+
+          race.crossCheck = {
+            verified: s1.verified !== false,
+            dateChecked: race.date,
+            sources: Array.isArray(s1.sources) && s1.sources.length ? s1.sources : ['JRA公式', 'netkeiba'],
+            note: s1.checkNote || `JRA公式×netkeibaで最新出馬表（全${race.horses.length}頭）・騎手を照合更新済み`
+          };
         }
 
         // STEP 2: 馬場バイアス反映
@@ -2981,11 +3084,12 @@ ${cleanText.slice(0, 12000)}`;
         const systemPrompt = [
           'あなたはJRA中央競馬の過去レースデータ照合エンジンです。',
           '必ずGoogle検索でJRA公式サイト(jra.go.jp)とnetkeiba(db.netkeiba.com / race.netkeiba.com)の両方を照合し、指定条件に合う実在の確定レース（最大3レース）のみをJSONで返してください。',
+          '【絶対厳守】掲示板の上位5頭だけに省略せず、必ず1番〜最終馬番までの出走全頭（horses）と1着〜最下位までの全確定着順（finishedOrder）を漏れなく出力すること。trainNoteは15文字以内で簡潔にしてください。',
           '架空の馬名・騎手・着順や別年の結果を絶対に混ぜないこと。JSONのみ返してください。'
         ].join('\n');
 
         const userQuery = `取得条件: ${query}
-この条件に合致するJRA中央競馬の確定済みレース（最大3レース）について、JRA公式とnetkeibaで年月日・馬番・馬名・騎手・単勝オッズ・確定着順を照合してJSONで返してください。
+この条件に合致するJRA中央競馬の確定済みレース（最大3レース）について、JRA公式とnetkeibaで年月日・出走全頭（1番〜最終馬番）・騎手・単勝オッズ・全確定着順（1着〜最下位）を照合してJSONで返してください。上位5頭だけの省略は禁止です。
 出力JSON形式:
 {
   "races": [
@@ -2999,6 +3103,7 @@ ${cleanText.slice(0, 12000)}`;
       "distance": 2200,
       "direction": "右",
       "postTime": "15:40",
+      "totalRunners": 18,
       "trackBias": { "going": "良", "insideOut": 0, "frontBack": 0, "speed": 5, "label": "標準馬場", "summary": "当日の馬場傾向" },
       "finishedOrder": [1, 5, 8],
       "payouts": { "tansho": "350円", "umaren": "1,280円" },
@@ -3013,11 +3118,12 @@ ${cleanText.slice(0, 12000)}`;
         const text = await callGeminiWithSearch(systemPrompt, userQuery);
         const parsed = extractJsonFromText(text);
 
-        setProg(75, '全頭回顧＆AI自己学習へ反映中...');
+        setProg(75, '全頭補完・全頭回顧＆AI自己学習へ反映中...');
         if (parsed && Array.isArray(parsed.races)) {
-          parsed.races.forEach((item, idx) => {
+          for (let idx = 0; idx < parsed.races.length; idx++) {
+            const item = parsed.races[idx];
             const horses = normalizeHorseList(item.horses);
-            if (!item.name || horses.length < 3) return;
+            if (!item.name || horses.length < 3) continue;
             const order = Array.isArray(item.finishedOrder) && item.finishedOrder.length >= 3
               ? item.finishedOrder.map(Number)
               : horses.map(h => h.num);
@@ -3041,7 +3147,7 @@ ${cleanText.slice(0, 12000)}`;
                 verified: true,
                 dateChecked: item.date || '',
                 sources: ['JRA公式', 'netkeiba'],
-                note: '過去一括取得でJRA公式×netkeibaの確定結果を照合済み'
+                note: '過去一括取得でJRA公式×netkeibaの全頭・確定結果を照合済み'
               },
               trackBias: {
                 going: item.trackBias?.going || '良',
@@ -3064,6 +3170,9 @@ ${cleanText.slice(0, 12000)}`;
               predictorData: existing?.predictorData || {}
             };
 
+            // 上位5頭のみになっていた場合は残り全頭と全着順を自動補完
+            await completeMissingHorsesIfNeeded(raceObj, Number(item.totalRunners) || 0);
+
             if (existing) {
               state.races[state.races.indexOf(existing)] = raceObj;
             } else {
@@ -3071,7 +3180,7 @@ ${cleanText.slice(0, 12000)}`;
             }
             analyzeAndLearnFinishedRace(raceObj, false);
             importedCount++;
-          });
+          }
         }
       } catch (e) {
         // エラー時はダミーデータを混ぜず正直に案内する
@@ -3118,8 +3227,8 @@ ${cleanText.slice(0, 12000)}`;
       let newRace = null;
       try {
         const text = await callGeminiWithSearch(
-          'JRA公式サイト(jra.go.jp)とnetkeiba(netkeiba.com)の両方を検索・照合し、指定された年月日の実在レース情報のみをJSONで返してください。別年のデータや架空の馬は絶対に混ぜないこと。',
-          `開催年月日: ${searchDateText}\nレース名: ${raceName}\nJRA公式とnetkeibaを照合し、出馬表（枠番・馬番・馬名・騎手・単勝オッズ・脚質・調教評価）・競馬場・距離・芝/ダート・コース傾向、確定済みなら着順もJSONで返して。\n形式: {"found":true,"course":"中山","raceNum":"11R","grade":"G1","surface":"芝","distance":2500,"direction":"右","postTime":"15:40","status":"upcoming","trackLabel":"...","trackSummary":"...","finishedOrder":[],"payouts":{"tansho":"","umaren":""},"horses":[{"num":1,"waku":1,"name":"正確な馬名","jockey":"正確な騎手","odds":4.5,"pop":1,"style":"先行","trainRank":"A","trainNote":"..."}]}`
+          'JRA公式サイト(jra.go.jp)とnetkeiba(race.netkeiba.com / db.netkeiba.com)の両方を検索・照合し、指定された年月日の実在レース情報のみをJSONで返してください。【絶対厳守】結果確定後であっても掲示板の上位5頭だけに省略せず、必ず1番から最終馬番まで出走全頭（18頭立てなら18頭すべて）と、確定済みなら1着〜最下位までの全確定着順(finishedOrder)を漏れなく出力すること。trainNoteは15文字以内にしてください。別年のデータや架空の馬は絶対に混ぜないこと。',
+          `開催年月日: ${searchDateText}\nレース名: ${raceName}\nJRA公式とnetkeibaを照合し、上位5頭だけに省略せず1番から最終馬番まで出走全頭（枠番・馬番・馬名・騎手・単勝オッズ・脚質・調教評価）・競馬場・距離・芝/ダート・コース傾向、確定済みなら1着〜最下位までの全着順もJSONで返して。\n形式: {"found":true,"totalRunners":18,"course":"中山","raceNum":"11R","grade":"G1","surface":"芝","distance":2500,"direction":"右","postTime":"15:40","status":"upcoming","trackLabel":"...","trackSummary":"...","finishedOrder":[],"payouts":{"tansho":"","umaren":""},"horses":[{"num":1,"waku":1,"name":"正確な馬名","jockey":"正確な騎手","odds":4.5,"pop":1,"style":"先行","trainRank":"A","trainNote":"順調"}]}`
         );
         const d = extractJsonFromText(text);
         const horses = normalizeHorseList(d?.horses);
@@ -3143,7 +3252,7 @@ ${cleanText.slice(0, 12000)}`;
               verified: true,
               dateChecked: searchDateText,
               sources: ['JRA公式', 'netkeiba'],
-              note: `${searchDateText} の出走馬・騎手をJRA公式×netkeibaで照合済み`
+              note: `${searchDateText} の出走全頭・騎手をJRA公式×netkeibaで照合済み`
             },
             trackBias: { going: '良', insideOut: 0, frontBack: 0, speed: 5, label: d.trackLabel || '標準馬場', summary: d.trackSummary || 'コース特徴を自動反映しました。' },
             result: isFin ? {
@@ -3154,6 +3263,7 @@ ${cleanText.slice(0, 12000)}`;
             horses,
             predictorData: {}
           };
+          await completeMissingHorsesIfNeeded(newRace, Number(d.totalRunners) || 0);
         }
       } catch (e) { /* 取得不可時はダミーを作らない */ }
 
@@ -4331,6 +4441,19 @@ ${cleanText.slice(0, 12000)}`;
         });
       });
 
+      const registeredNums = new Set((analysis.ranked || []).map(x => Number(x.horse.num)));
+      const outsidePicks = [];
+      flatCols.forEach(fc => {
+        const pd = race.predictorData?.[fc.pred.id];
+        const mp = getMemberPicksForColumn(fc.pred, pd, fc.col, fc.colIdx);
+        Object.entries(mp || {}).forEach(([numStr, mk]) => {
+          const n = Number(numStr);
+          if (n > 0 && !registeredNums.has(n)) {
+            outsidePicks.push(`${fc.col.label}: ${n}番(${mk})`);
+          }
+        });
+      });
+
       return `
         <div class="glass-card p-3.5 sm:p-4 space-y-2.5">
           <div class="flex items-center justify-between flex-wrap gap-1">
@@ -4385,6 +4508,11 @@ ${cleanText.slice(0, 12000)}`;
               </tbody>
             </table>
           </div>
+          ${outsidePicks.length ? `
+            <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-800 font-bold">
+              ⚠️ 出馬表に未登録の馬番が予想に入っています：${escapeHtml(outsidePicks.join(' / '))}（「✨ JRA×netkeiba照合で最新情報へ更新」を押すと全頭補完されます）
+            </div>
+          ` : ''}
         </div>
       `;
     }
