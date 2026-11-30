@@ -1958,23 +1958,30 @@
 
     async function fetchPast5RunsForHorseSubset(race, targetHorses, onProgress = null) {
       const batchSize = 4;
+      const raceYear = Number(String(race.date || '').match(/^(20\d{2})/)?.[1] || new Date().getFullYear());
+      const raceIsoMatch = String(race.date || '').match(/(\d{4})\/(\d{1,2})\/(\d{1,2})/);
+      const maxAllowedIso = raceIsoMatch
+        ? `${raceIsoMatch[1]}-${String(raceIsoMatch[2]).padStart(2, '0')}-${String(raceIsoMatch[3]).padStart(2, '0')}`
+        : formatDateIso(new Date());
+
       for (let i = 0; i < targetHorses.length; i += batchSize) {
         const chunk = targetHorses.slice(i, i + batchSize);
         if (typeof onProgress === 'function') {
           onProgress(i, targetHorses.length, chunk.map(h => `${h.num}番${h.name}`).join('・'));
         }
         const systemPrompt = [
-          'あなたはJRA中央競馬の競走馬・過去5走戦績およびレース回顧分析エンジンです。',
-          'netkeiba(db.netkeiba.com)とJRA公式を照合し、指定された馬それぞれの直近5走の着順・レース名・開催日・競馬場・芝ダート・距離・馬場状態・人気・着差・上がり3F・通過順・不利や内容の回顧をJSONのみで返してください。',
-          'また今回のレース条件に対する適性評価（delta: -6〜+8の数値補正、tag: 短い評価ラベル、courseFit: 今回の距離・コース適性、note: 回顧まとめ）も出力してください。'
+          `あなたはJRA中央競馬の競走馬・直近5走戦績およびレース回顧分析エンジンです（基準日：${race.date}）。`,
+          `【絶対厳守】netkeiba(db.netkeiba.com)の競走馬戦績テーブルの「一番上から連続する直近5行（前走・2走前・3走前・4走前・5走前）」のみを新しい順（降順）で取得してください。`,
+          `重賞だけを抜粋したり、間の条件戦・OP戦を飛ばしたり、${raceYear - 2}年以前の古いレースを混ぜることは厳禁です。必ず基準日（${race.date}）の直前に実際に出走した連続5走を1つも飛ばさず出力してください。`,
+          'また今回のレース条件に対する直近5走ベースの適性評価（delta: -6〜+8の数値補正、tag: 短い評価ラベル、courseFit: 今回の距離・コース適性、note: 直近5走の内容・ローテーション回顧まとめ）も出力してください。'
         ].join('\n');
 
         const horseListStr = chunk.map(h => `馬番${h.num}: ${h.name}（今回騎手:${h.jockey}）`).join('\n');
-        const userQuery = `【今回の予想レース】${race.date} ${race.course}${race.raceNum} ${race.name}（${race.surface}${race.distance}m・${race.direction}回り・馬場:${race.trackBias?.going || '良'}）
+        const userQuery = `【今回の予想レース（基準日）】${race.date} ${race.course}${race.raceNum} ${race.name}（${race.surface}${race.distance}m・${race.direction}回り・馬場:${race.trackBias?.going || '良'}）
 【調査対象馬（${chunk.length}頭）】
 ${horseListStr}
 
-出力JSON形式:
+出力JSON形式（pastRunsは必ず新しい順＝index0が前走、index1が2走前、index2が3走前、index3が4走前、index4が5走前）:
 {
   "results": [
     {
@@ -1982,12 +1989,12 @@ ${horseListStr}
       "name": "馬名",
       "pastSummary": {
         "delta": 4,
-        "tag": "不利あり見直し",
+        "tag": "前走不利あり見直し",
         "courseFit": "同距離・左回り好成績",
-        "note": "前走は直線で進路が狭くなりながら上がり最速で0.2秒差。今回の条件替わりで前進必至。"
+        "note": "前走は直線で進路が狭くなりながら上がり最速で0.2秒差。直近の充実度が高く今回の条件替わりで前進必至。"
       },
       "pastRuns": [
-        { "date": "2026/10/18", "course": "東京", "raceName": "富士S", "surface": "芝", "distance": 1600, "going": "良", "finish": 4, "pop": 2, "margin": "0.2", "agari": "33.1", "passing": "8-7", "review": "直線で前が壁になり追い出し遅れ。脚は余していた。" }
+        { "runOrder": 1, "date": "2026/10/18", "course": "東京", "raceName": "富士S", "surface": "芝", "distance": 1600, "going": "良", "finish": 4, "pop": 2, "margin": "0.2", "agari": "33.1", "passing": "8-7", "review": "直線で前が壁になり追い出し遅れ。脚は余していた。" }
       ]
     }
   ]
@@ -2000,25 +2007,37 @@ ${horseListStr}
             const target = race.horses.find(h => h.num === Number(resItem.num) || h.name === resItem.name);
             if (!target) return;
             if (Array.isArray(resItem.pastRuns) && resItem.pastRuns.length) {
-              target.pastRuns = resItem.pastRuns.slice(0, 5).map(pr => ({
-                date: String(pr.date || '').trim(),
-                course: String(pr.course || '').trim(),
-                raceName: String(pr.raceName || '').trim(),
-                surface: String(pr.surface || '').trim(),
-                distance: Number(pr.distance) || 0,
-                going: String(pr.going || '').trim(),
-                finish: Number(pr.finish) || 0,
-                pop: Number(pr.pop) || 0,
-                margin: String(pr.margin || '').trim(),
-                agari: String(pr.agari || '').trim(),
-                passing: String(pr.passing || '').trim(),
-                review: String(pr.review || '').trim()
-              }));
+              const normalizedRuns = resItem.pastRuns.map((pr, idx) => {
+                const rawDate = String(pr.date || '').trim();
+                const dm = rawDate.match(/(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
+                const sortIso = dm
+                  ? `${dm[1]}-${String(dm[2]).padStart(2, '0')}-${String(dm[3]).padStart(2, '0')}`
+                  : `0000-00-${String(99 - idx).padStart(2, '0')}`;
+                return {
+                  sortIso,
+                  date: dm ? `${dm[1]}/${dm[2]}/${dm[3]}` : rawDate,
+                  course: String(pr.course || '').trim(),
+                  raceName: String(pr.raceName || '').trim(),
+                  surface: String(pr.surface || '').trim(),
+                  distance: Number(pr.distance) || 0,
+                  going: String(pr.going || '').trim(),
+                  finish: Number(pr.finish) || 0,
+                  pop: Number(pr.pop) || 0,
+                  margin: String(pr.margin || '').trim(),
+                  agari: String(pr.agari || '').trim(),
+                  passing: String(pr.passing || '').trim(),
+                  review: String(pr.review || '').trim()
+                };
+              }).filter(pr => pr.sortIso === '0000-00-99' || pr.sortIso < maxAllowedIso);
+
+              // 日付の新しい順（直近＝前走が先頭）に並べ替えて直近5走を確定
+              normalizedRuns.sort((a, b) => b.sortIso.localeCompare(a.sortIso));
+              target.pastRuns = normalizedRuns.slice(0, 5).map(({ sortIso, ...rest }) => rest);
             }
             if (resItem.pastSummary) {
               target.pastSummary = {
                 delta: clamp(Number(resItem.pastSummary.delta) || 0, -8, 10),
-                tag: String(resItem.pastSummary.tag || '過去5走分析済').trim(),
+                tag: String(resItem.pastSummary.tag || '直近5走分析済').trim(),
                 courseFit: String(resItem.pastSummary.courseFit || '').trim(),
                 note: String(resItem.pastSummary.note || '').trim()
               };
@@ -2177,9 +2196,13 @@ ${horseListStr}
     function openBulkModalWithDynamicPresets() {
       const race = getSelectedRace();
       const infoEl = document.getElementById('past5TargetRaceInfo');
+      const modeSel = document.getElementById('past5ModeSelect');
       if (infoEl && race) {
         const doneCnt = race.horses.filter(h => Array.isArray(h.pastRuns) && h.pastRuns.length > 0).length;
-        infoEl.innerHTML = `<div class="font-extrabold text-blue-900">対象レース：${escapeHtml(race.date)} ${escapeHtml(race.course)}${escapeHtml(race.raceNum)} ${escapeHtml(race.name)}</div><div class="text-[11px] text-slate-600">全${race.horses.length}頭中 <strong>${doneCnt}頭</strong> の過去5走が調査済みです（結果は各馬をタップして確認できます）。</div>`;
+        infoEl.innerHTML = `<div class="font-extrabold text-blue-900">対象レース：${escapeHtml(race.date)} ${escapeHtml(race.course)}${escapeHtml(race.raceNum)} ${escapeHtml(race.name)}</div><div class="text-[11px] text-slate-600">全${race.horses.length}頭中 <strong>${doneCnt}頭</strong> が調査済みです。基準日（${escapeHtml(race.date)}）直前の「前走〜5走前」を新しい順で取得します。</div>`;
+        if (modeSel && doneCnt > 0) {
+          modeSel.value = 'all';
+        }
       }
       openModal('bulkImportModal');
     }
@@ -3418,8 +3441,52 @@ ${horseListStr}
     }
 
     // =========================================================================
-    // 馬詳細モーダル（過去5走＆回顧＋脚質ワンタップ切替）＆着順確定モーダル
+    // 馬詳細モーダル（AI評価ポイント内訳・買い材料＆懸念点・直近5走＆脚質/マイ印調整）
     // =========================================================================
+    function buildHorseStrengthsAndRisks(race, horse, rInfo) {
+      const strengths = [];
+      const risks = [];
+      const bd = rInfo?.breakdown || {};
+      const bias = race.trackBias || { insideOut: 0, frontBack: 0 };
+
+      if (horse.trainRank === 'S' || horse.trainRank === 'A') {
+        strengths.push(`調教評価「${horse.trainRank}」（${horse.trainNote || '仕上がり良好'}）で状態面が充実`);
+      } else if (horse.trainRank === 'C') {
+        risks.push(`調教評価「C」（${horse.trainNote || 'やや割引'}）で上積み面に課題`);
+      }
+
+      if ((bd.trackScore || 0) >= 2.5) {
+        strengths.push(`${horse.waku}枠・${horse.style}脚質が現在の馬場傾向（${bias.label || '標準'}）と好相性`);
+      } else if ((bd.trackScore || 0) <= -1.5) {
+        risks.push(`現在の馬場傾向（${bias.label || '標準'}）に対して枠順・脚質面でロスが出る懸念`);
+      }
+
+      if ((bd.jockeyScore || 0) >= 2.0) {
+        strengths.push(`${horse.jockey}騎手（複勝率${rInfo?.jockeyInfo?.rate || 30}%）の鞍上強化・コース巧者ぶり`);
+      }
+
+      if ((bd.paceScore || 0) >= 2.5) {
+        strengths.push(`今回の展開ペース想定に脚質（${horse.style}）がぴったり合致`);
+      } else if ((bd.paceScore || 0) <= -1.5) {
+        risks.push(`展開ペース的に持ち味を活かしきれないリスクあり`);
+      }
+
+      if (horse.pastSummary?.delta > 0) {
+        strengths.push(`直近5走分析：${horse.pastSummary.tag}（${horse.pastSummary.courseFit || '近走内容良好'}）`);
+      } else if (horse.pastSummary?.delta < 0) {
+        risks.push(`直近5走分析：${horse.pastSummary.tag}`);
+      }
+
+      if ((bd.predScore || 0) > 0) {
+        strengths.push(`YouTube予想師の注目・本命評価を獲得（+${bd.predScore}pt）`);
+      }
+
+      if (strengths.length === 0) strengths.push('大きな減点材料がなく、展開ひとつで上位食い込みが可能');
+      if (risks.length === 0) risks.push('目立った死角は少なく、あとは当日の気配とスムーズな進路取り次第');
+
+      return { strengths, risks };
+    }
+
     function openHorseModal(horseNum) {
       const race = getSelectedRace();
       const horse = race?.horses.find(h => h.num === horseNum);
@@ -3430,52 +3497,175 @@ ${horseListStr}
       if (!body) return;
 
       const pastRuns = Array.isArray(horse.pastRuns) ? horse.pastRuns : [];
+      const myMark = race.userMarks?.[horse.num] || '';
+      const bd = rInfo?.breakdown || {
+        baseAbility: 0,
+        trainScore: 0,
+        trackScore: 0,
+        jockeyScore: 0,
+        paceScore: 0,
+        predScore: 0,
+        past5Delta: 0
+      };
+      const fmtPt = (v) => {
+        const n = Number(v) || 0;
+        return `${n >= 0 ? '+' : ''}${n.toFixed(1)}pt`;
+      };
+      const ptBadgeClass = (v) => {
+        const n = Number(v) || 0;
+        if (n > 0) return 'bg-blue-50 text-blue-700 border-blue-200';
+        if (n < 0) return 'bg-rose-50 text-rose-700 border-rose-200';
+        return 'bg-slate-50 text-slate-600 border-slate-200';
+      };
+
+      const { strengths, risks } = buildHorseStrengthsAndRisks(race, horse, rInfo);
+
+      // 直近5走の中で今回の条件（芝/ダート・距離±200m以内・同競馬場）と一致する好走があるか判定
+      const sameCondRuns = pastRuns.filter(pr =>
+        pr.surface === race.surface &&
+        Math.abs((Number(pr.distance) || 0) - (Number(race.distance) || 0)) <= 200 &&
+        Number(pr.finish) > 0 && Number(pr.finish) <= 3
+      );
+
       body.innerHTML = `
         <div class="flex items-start justify-between gap-2">
-          <div class="flex items-center gap-2.5">
-            <span class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-extrabold waku-${horse.waku}">${horse.num}</span>
-            <div>
-              <h3 class="text-base font-extrabold text-slate-900">${escapeHtml(horse.name)}</h3>
-              <p class="text-xs text-slate-500">${escapeHtml(horse.jockey)} / 調教${escapeHtml(horse.trainRank)}（${escapeHtml(horse.trainNote)}）</p>
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-extrabold shrink-0 waku-${horse.waku}">${horse.num}</span>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900 truncate">${escapeHtml(horse.name)}</h3>
+                ${rInfo?.aiMark ? `<span class="px-2 py-0.5 rounded-full bg-pink-600 text-white text-[10px] font-extrabold">AI印 ${escapeHtml(rInfo.aiMark)}</span>` : ''}
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(horse.jockey)}（複勝率${rInfo?.jockeyInfo?.rate || 28}%） / 調教${escapeHtml(horse.trainRank)}</p>
             </div>
           </div>
-          <button id="closeHorseModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 font-bold">✕</button>
+          <button id="closeHorseModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 font-bold shrink-0">✕</button>
         </div>
 
-        <div class="p-3 rounded-2xl bg-blue-50/70 border border-blue-100 space-y-2">
-          <div class="text-xs font-extrabold text-blue-900">🏇 脚質ワンタップ調整（展開シミュレーター連動）</div>
-          <div class="grid grid-cols-4 gap-1.5">
-            ${['逃げ', '先行', '差し', '追込'].map(st => `<button type="button" data-style="${st}" class="change-style-btn py-1.5 rounded-xl text-xs font-extrabold border ${horse.style === st ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-700 border-blue-200'}">${st}</button>`).join('')}
+        <!-- 1. AI総合スコア＆項目別評価ポイント内訳 -->
+        ${rInfo ? `
+        <div class="p-3.5 rounded-2xl bg-gradient-to-br from-blue-50/90 via-white to-pink-50/80 border border-blue-200 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[10px] font-bold text-slate-500">AI総合評価ポイント（全${analysis.ranked.length}頭中 ${rInfo.rank}位）</div>
+              <div class="text-xl font-extrabold text-blue-700">${rInfo.totalScore}<span class="text-xs font-bold text-slate-500 ml-0.5">pt</span></div>
+            </div>
+            <div class="text-right space-y-0.5">
+              <div class="text-xs font-extrabold text-slate-800">推定勝率：<span class="text-blue-600">${rInfo.winProb}%</span></div>
+              <div class="text-[11px] font-bold ${rInfo.expectedValue >= 1.0 ? 'text-pink-600' : 'text-slate-500'}">単勝${rInfo.effectiveOdds.toFixed(1)}倍 / 期待値 <strong>${rInfo.expectedValue}</strong>${rInfo.expectedValue >= 1.1 ? ' 🔥妙味あり' : ''}</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-[11px]">
+            <div class="p-2 rounded-xl bg-white border border-slate-200 flex items-center justify-between">
+              <span class="text-slate-500 font-bold">基礎能力</span>
+              <span class="font-extrabold text-slate-800">${Number(bd.baseAbility).toFixed(1)}pt</span>
+            </div>
+            <div class="p-2 rounded-xl border flex items-center justify-between ${ptBadgeClass(bd.trainScore)}">
+              <span class="font-bold">調教(${escapeHtml(horse.trainRank)})</span>
+              <span class="font-extrabold">${fmtPt(bd.trainScore)}</span>
+            </div>
+            <div class="p-2 rounded-xl border flex items-center justify-between ${ptBadgeClass(bd.trackScore)}">
+              <span class="font-bold">馬場・枠適性</span>
+              <span class="font-extrabold">${fmtPt(bd.trackScore)}</span>
+            </div>
+            <div class="p-2 rounded-xl border flex items-center justify-between ${ptBadgeClass(bd.jockeyScore)}">
+              <span class="font-bold">騎手スコア</span>
+              <span class="font-extrabold">${fmtPt(bd.jockeyScore)}</span>
+            </div>
+            <div class="p-2 rounded-xl border flex items-center justify-between ${ptBadgeClass(bd.paceScore)}">
+              <span class="font-bold">展開適性</span>
+              <span class="font-extrabold">${fmtPt(bd.paceScore)}</span>
+            </div>
+            <div class="p-2 rounded-xl border flex items-center justify-between ${ptBadgeClass(bd.past5Delta)}">
+              <span class="font-bold">直近5走補正</span>
+              <span class="font-extrabold">${fmtPt(bd.past5Delta)}</span>
+            </div>
+            ${Number(bd.predScore) !== 0 ? `
+            <div class="col-span-2 sm:col-span-3 p-2 rounded-xl border flex items-center justify-between ${ptBadgeClass(bd.predScore)}">
+              <span class="font-bold">🎥 YouTube予想師加点</span>
+              <span class="font-extrabold">${fmtPt(bd.predScore)}</span>
+            </div>` : ''}
+          </div>
+          <div class="text-[11px] text-slate-600 bg-white/80 px-2.5 py-1.5 rounded-xl border border-blue-100">
+            🏇 <strong>調教メモ：</strong>${escapeHtml(horse.trainNote || '順調')} ／ <strong>騎手傾向：</strong>${escapeHtml(rInfo.jockeyInfo?.note || '')}
+          </div>
+        </div>` : ''}
+
+        <!-- 2. ユーザー向け：AI買い材料（強み）＆不安材料（リスク）サマリー -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+          <div class="p-2.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-1">
+            <div class="font-extrabold text-emerald-800">✅ 買い材料・推しポイント</div>
+            ${strengths.map(s => `<div class="text-slate-700 leading-snug">・${escapeHtml(s)}</div>`).join('')}
+          </div>
+          <div class="p-2.5 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-1">
+            <div class="font-extrabold text-amber-800">⚠️ 不安材料・チェック点</div>
+            ${risks.map(r => `<div class="text-slate-700 leading-snug">・${escapeHtml(r)}</div>`).join('')}
           </div>
         </div>
 
+        <!-- 3. モーダル内でそのままマイ印・脚質・直前オッズをワンタップ調整 -->
+        <div class="p-3 rounded-2xl bg-slate-50 border border-blue-100 space-y-2.5 text-xs">
+          <div>
+            <div class="font-extrabold text-pink-700 mb-1">🎯 この馬へのマイ印（ワンタップ設定）</div>
+            <div class="grid grid-cols-7 gap-1">
+              ${USER_MARK_OPTIONS.map(m => `<button type="button" data-mymark="${m}" class="modal-mymark-btn py-1.5 rounded-xl font-extrabold border ${myMark === m ? 'bg-pink-600 text-white border-pink-600' : 'bg-white text-slate-700 border-slate-200'}">${m || '無'}</button>`).join('')}
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 border-t border-slate-200/70">
+            <div>
+              <div class="font-extrabold text-blue-900 mb-1">🏇 脚質調整（展開図連動）</div>
+              <div class="grid grid-cols-4 gap-1">
+                ${['逃げ', '先行', '差し', '追込'].map(st => `<button type="button" data-style="${st}" class="change-style-btn py-1.5 rounded-xl text-[11px] font-extrabold border ${horse.style === st ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-700 border-blue-200'}">${st}</button>`).join('')}
+              </div>
+            </div>
+            <div>
+              <div class="font-extrabold text-slate-700 mb-1">💴 単勝オッズ微調整（期待値再計算）</div>
+              <div class="flex gap-1">
+                <input id="modalCustomOddsInput" type="number" step="0.1" min="1.0" value="${rInfo ? rInfo.effectiveOdds.toFixed(1) : (horse.odds || '')}" class="w-full px-2.5 py-1 rounded-xl border border-blue-200 bg-white text-xs font-bold">
+                <button id="saveModalCustomOddsBtn" type="button" class="px-2.5 py-1 rounded-xl bg-blue-600 text-white text-[11px] font-extrabold shrink-0">反映</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. 直近5走の戦績・回顧分析（重複を解消して1つに集約） -->
         <div class="space-y-2">
           <div class="flex items-center justify-between gap-2">
-            <h4 class="text-xs font-extrabold text-slate-800">🐴 直近5走の戦績・回顧分析</h4>
-            <button id="singleHorsePast5Btn" type="button" class="px-2.5 py-1 rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-700 border border-pink-200 text-[11px] font-extrabold">🔍 この馬の過去5走を調査</button>
+            <h4 class="text-xs font-extrabold text-slate-800">🐴 直近5走の戦績・回顧分析（前走〜5走前）</h4>
+            <button id="singleHorsePast5Btn" type="button" class="px-2.5 py-1 rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-700 border border-pink-200 text-[11px] font-extrabold">🔍 直近5走を再取得</button>
           </div>
+          ${sameCondRuns.length ? `<div class="px-2.5 py-1.5 rounded-xl bg-blue-50 border border-blue-200 text-[11px] font-extrabold text-blue-800">🏅 条件適性あり：直近5走内で今回と同条件（${escapeHtml(race.surface)}・近距離）の3着以内が ${sameCondRuns.length}回あります</div>` : ''}
           ${horse.pastSummary ? `<div class="p-2.5 rounded-xl bg-pink-50/70 border border-pink-200 text-xs text-slate-700"><div class="font-extrabold text-pink-800">評価：${escapeHtml(horse.pastSummary.tag)}（AI補正 ${horse.pastSummary.delta >= 0 ? '+' : ''}${horse.pastSummary.delta}pt）</div><p class="mt-0.5 text-[11px]">${escapeHtml(horse.pastSummary.note)}</p></div>` : ''}
           ${pastRuns.length ? `<div class="space-y-2">
-            ${pastRuns.map(pr => `<div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">
-              <div class="flex items-center justify-between font-extrabold">
-                <span>${escapeHtml(pr.date)} ${escapeHtml(pr.course)} ${escapeHtml(pr.raceName)}（${escapeHtml(pr.surface)}${pr.distance}m）</span>
-                <span class="${pr.finish <= 3 ? 'text-pink-600' : 'text-slate-700'}">${pr.finish}着（${pr.pop}人気）</span>
+            ${pastRuns.map((pr, idx) => `<div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">
+              <div class="flex items-center justify-between gap-1.5 font-extrabold">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="shrink-0 px-1.5 py-0.5 rounded text-[10px] ${idx === 0 ? 'bg-blue-600 text-white' : 'bg-blue-100 text-blue-800'}">${idx === 0 ? '前走' : `${idx + 1}走前`}</span>
+                  <span class="truncate">${escapeHtml(pr.date)} ${escapeHtml(pr.course)} ${escapeHtml(pr.raceName)}（${escapeHtml(pr.surface)}${pr.distance}m）</span>
+                </div>
+                <span class="shrink-0 ${pr.finish <= 3 ? 'text-pink-600' : 'text-slate-700'}">${pr.finish}着（${pr.pop}人気）</span>
               </div>
               <div class="text-[11px] text-slate-500">通過:${escapeHtml(pr.passing || '-')} / 上がり:${escapeHtml(pr.agari || '-')} / 着差:${escapeHtml(pr.margin || '-')}</div>
               ${pr.review ? `<div class="text-[11px] text-slate-700 bg-white p-1.5 rounded-lg border border-slate-100">💬 ${escapeHtml(pr.review)}</div>` : ''}
             </div>`).join('')}
-          </div>` : `<div class="p-3 rounded-xl bg-slate-50 text-xs text-slate-500 text-center">まだ過去5走データが未取得です。上の「🔍 この馬の過去5走を調査」またはヘッダーの「🐴 過去5走」から取得できます。</div>`}
+          </div>` : `<div class="p-3 rounded-xl bg-slate-50 text-xs text-slate-500 text-center">まだ直近5走データが未取得です。上の「🔍 直近5走を再取得」またはヘッダーの「🐴 過去5走」から取得できます。</div>`}
         </div>
-
-        ${rInfo ? `<div class="p-3 rounded-2xl bg-slate-50 text-[11px] text-slate-600 flex justify-between">
-          <span>AI総合スコア：<strong>${rInfo.totalScore}点</strong>（${rInfo.rank}位）</span>
-          <span>推定勝率：<strong>${rInfo.winProb}%</strong> / 期待値：<strong>${rInfo.expectedValue}</strong></span>
-        </div>` : ''}
       `;
 
       openModal('horseModal');
       document.getElementById('closeHorseModalBtn')?.addEventListener('click', () => closeModal('horseModal'));
       document.getElementById('singleHorsePast5Btn')?.addEventListener('click', () => fetchSingleHorsePast5Runs(horseNum));
+      body.querySelectorAll('.modal-mymark-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          race.userMarks = race.userMarks || {};
+          race.userMarks[horse.num] = btn.dataset.mymark || '';
+          saveAppState();
+          showToast(`🎯 ${horse.name}に「${race.userMarks[horse.num] || '印解除'}」を設定しました`);
+          renderAll();
+          openHorseModal(horseNum);
+        });
+      });
       body.querySelectorAll('.change-style-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           horse.style = btn.dataset.style;
@@ -3484,6 +3674,17 @@ ${horseListStr}
           renderAll();
           openHorseModal(horseNum);
         });
+      });
+      document.getElementById('saveModalCustomOddsBtn')?.addEventListener('click', () => {
+        const val = Number(document.getElementById('modalCustomOddsInput')?.value);
+        if (val >= 1.0) {
+          race.customOdds = race.customOdds || {};
+          race.customOdds[horse.num] = val;
+          saveAppState();
+          showToast(`💴 ${horse.name}の単勝オッズを ${val.toFixed(1)}倍 に反映しました`);
+          renderAll();
+          openHorseModal(horseNum);
+        }
       });
     }
 
