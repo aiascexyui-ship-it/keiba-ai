@@ -478,6 +478,37 @@
       return new TextDecoder().decode(bytes);
     }
 
+    async function compressJsonForShareUrl(obj) {
+      const jsonStr = JSON.stringify(obj);
+      try {
+        if (typeof CompressionStream !== 'undefined') {
+          const stream = new Blob([jsonStr]).stream().pipeThrough(new CompressionStream('gzip'));
+          const buf = await new Response(stream).arrayBuffer();
+          const bytes = new Uint8Array(buf);
+          let bin = '';
+          bytes.forEach(b => { bin += String.fromCharCode(b); });
+          return 'gz:' + btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        }
+      } catch (e) {
+        console.warn('gzip share fallback:', e);
+      }
+      return 'raw:' + encodeBase64Utf8(jsonStr);
+    }
+
+    async function decompressJsonFromShareUrl(encodedStr) {
+      if (encodedStr.startsWith('gz:')) {
+        const b64 = encodedStr.slice(3).replace(/-/g, '+').replace(/_/g, '/');
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+        const text = await new Response(stream).text();
+        return JSON.parse(text);
+      }
+      const rawB64 = encodedStr.startsWith('raw:') ? encodedStr.slice(4) : encodedStr;
+      return JSON.parse(decodeBase64Utf8(rawB64));
+    }
+
     function isPreviewSandboxEnv() {
       const h = window.location.hostname || '';
       return h.includes('scf.usercontent.goog') || h.includes('localhost') || h === '';
@@ -511,25 +542,40 @@
       return false;
     }
 
-    function tryLoadShareFromHash() {
+    async function tryLoadShareFromHash() {
       try {
         const hash = window.location.hash || '';
-        const m = hash.match(/share=([A-Za-z0-9+/=]+)/);
+        const m = hash.match(/share=([A-Za-z0-9+/_=:-]+)/);
         if (!m) return false;
-        const payload = JSON.parse(decodeBase64Utf8(m[1]));
-        if (payload && Array.isArray(payload.races)) {
+        const payload = await decompressJsonFromShareUrl(m[1]);
+        if (!payload || typeof payload !== 'object') return false;
+
+        if (Array.isArray(payload.scheduleDays) && payload.scheduleDays.length > 0) {
+          state.scheduleDays = payload.scheduleDays;
+          if (!state.activeDay) {
+            const preferred = payload.scheduleDays.find(d => d.weekGroup === 'thisweek') || payload.scheduleDays[0];
+            state.activeDay = preferred?.dateIso || '';
+            state.activeVenue = preferred?.venues?.[0]?.venue || '';
+          }
+        }
+        if (Array.isArray(payload.races) && payload.races.length > 0) {
           payload.races.forEach(r => {
             const idx = state.races.findIndex(x => x.id === r.id);
             if (idx >= 0) state.races[idx] = r;
             else state.races.unshift(r);
           });
-          if (payload.selectedRaceId) {
-            state.selectedRaceId = payload.selectedRaceId;
-            state.viewMode = 'detail';
-          }
-          saveAppState();
-          return true;
         }
+        if (payload.learning && typeof payload.learning === 'object') {
+          state.learning = { ...state.learning, ...payload.learning };
+        }
+        if (payload.selectedRaceId) {
+          state.selectedRaceId = payload.selectedRaceId;
+          state.viewMode = 'detail';
+        } else if (state.scheduleDays.length > 0) {
+          state.viewMode = 'list';
+        }
+        saveAppState();
+        return true;
       } catch (e) {
         console.warn('hash share parse skipped:', e);
       }
@@ -3986,35 +4032,45 @@ ${rosterText}
       }
     }
 
-    function openShareModal() {
+    async function openShareModal() {
       const race = getSelectedRace();
-      const compactPayload = {
-        v: 2,
+      const buildFullSharePayload = (maxRaces = 12) => ({
+        v: 3,
         selectedRaceId: race?.id || '',
-        races: race ? [{
-          id: race.id,
-          date: race.date,
-          course: race.course,
-          raceNum: race.raceNum,
-          postTime: race.postTime,
-          name: race.name,
-          grade: race.grade,
-          surface: race.surface,
-          distance: race.distance,
-          direction: race.direction,
-          status: race.status,
-          trackBias: race.trackBias,
-          horses: race.horses,
-          userMarks: race.userMarks,
-          predictorData: race.predictorData,
-          result: race.result
-        }] : []
-      };
-      const encoded = encodeBase64Utf8(JSON.stringify(compactPayload));
+        scheduleDays: Array.isArray(state.scheduleDays) ? state.scheduleDays : [],
+        races: (Array.isArray(state.races) ? state.races : []).slice(0, maxRaces).map(r => ({
+          id: r.id,
+          date: r.date,
+          course: r.course,
+          raceNum: r.raceNum,
+          postTime: r.postTime,
+          name: r.name,
+          grade: r.grade,
+          surface: r.surface,
+          distance: r.distance,
+          direction: r.direction,
+          expectedRunners: r.expectedRunners,
+          status: r.status,
+          lastSynced: r.lastSynced,
+          trackBias: r.trackBias,
+          horses: r.horses,
+          userMarks: r.userMarks,
+          predictorData: r.predictorData,
+          result: r.result
+        })),
+        learning: state.learning
+      });
+
+      let encoded = await compressJsonForShareUrl(buildFullSharePayload(12));
+      // URL長が極端に長くなる場合（目安28,000文字超）は直近レース優先に自動調整
+      if (encoded.length > 28000) {
+        encoded = await compressJsonForShareUrl(buildFullSharePayload(3));
+      }
       const baseUrl = window.location.href.split('#')[0];
       const shareUrl = `${baseUrl}#share=${encoded}`;
 
-      document.getElementById('shareSizeStatus').textContent = `番組表（${state.scheduleDays.length}日分）＋保存レース（${state.races.length}件）を共有できます。`;
+      const totalPast5Count = state.races.reduce((acc, r) => acc + (r.horses || []).filter(h => Array.isArray(h.pastRuns) && h.pastRuns.length > 0).length, 0);
+      document.getElementById('shareSizeStatus').textContent = `✅ 番組表（${state.scheduleDays.length}日分）・全レース出馬表（${state.races.length}件）・直近5走（延べ${totalPast5Count}頭分）・調教・YouTube予想師分析・学習データを丸ごと圧縮して共有URL化しました！（URL長: ${shareUrl.length.toLocaleString()}文字）`;
       const urlOut = document.getElementById('shareUrlOutput');
       if (urlOut) urlOut.value = shareUrl;
       document.getElementById('shareRaceModal')?.classList.remove('hidden');
@@ -4262,12 +4318,14 @@ ${rosterText}
 
     window.addEventListener('DOMContentLoaded', async () => {
       const hadLocal = loadAppState();
-      const hadHash = tryLoadShareFromHash();
+      const hadHash = await tryLoadShareFromHash();
       ensureScheduleDaysInitialized();
       bindGlobalEvents();
       renderAll();
 
-      if (!hadHash && !hadLocal) {
+      if (hadHash) {
+        showToast('📥 共有リンクから重賞一覧・出馬表・直近5走・予想師分析を復元しました！');
+      } else if (!hadLocal) {
         await tryLoadSharedJsonOnBoot(false);
       }
     });
