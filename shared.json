@@ -1,103 +1,39 @@
 {
   "v": 3,
-  "exportedAt": "2026-12-05T16:55:45.157Z",
+  "exportedAt": "2026-12-12T08:01:19.848Z",
   "scheduleDays": [
-    {
-      "dateIso": "2026-11-28",
-      "dateJp": "2026/11/28(土)",
-      "shortTab": "11/28(土)",
-      "weekGroup": "lastweek",
-      "venues": [
-        {
-          "venue": "京都",
-          "races": [
-            {
-              "raceNum": "11R",
-              "postTime": "15:40",
-              "name": "ラジオNIKKEI杯京都2歳ステークス",
-              "grade": "G3",
-              "surface": "芝",
-              "distance": 2000,
-              "direction": "右",
-              "runnersCount": 16,
-              "status": "upcoming"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "dateIso": "2026-11-29",
-      "dateJp": "2026/11/29(日)",
-      "shortTab": "11/29(日)",
-      "weekGroup": "lastweek",
-      "venues": [
-        {
-          "venue": "東京",
-          "races": [
-            {
-              "raceNum": "12R",
-              "postTime": "15:40",
-              "name": "ジャパンカップ",
-              "grade": "G1",
-              "surface": "芝",
-              "distance": 2400,
-              "direction": "左",
-              "runnersCount": 18,
-              "status": "upcoming"
-            }
-          ]
-        },
-        {
-          "venue": "京都",
-          "races": [
-            {
-              "raceNum": "11R",
-              "postTime": "15:15",
-              "name": "京阪杯",
-              "grade": "G3",
-              "surface": "芝",
-              "distance": 1200,
-              "direction": "右",
-              "runnersCount": 18,
-              "status": "upcoming"
-            }
-          ]
-        }
-      ]
-    },
     {
       "dateIso": "2026-12-05",
       "dateJp": "2026/12/05(土)",
       "shortTab": "12/5(土)",
-      "weekGroup": "thisweek",
+      "weekGroup": "lastweek",
       "venues": [
         {
           "venue": "中山",
           "races": [
             {
               "raceNum": "11R",
-              "postTime": "15:25",
-              "name": "スポーツニッポン賞ステイヤーズステークス",
+              "postTime": "15:45",
+              "name": "ステイヤーズステークス",
               "grade": "G2",
               "surface": "芝",
               "distance": 3600,
               "direction": "右",
-              "runnersCount": 16,
+              "runnersCount": 14,
               "status": "upcoming"
             }
           ]
         },
         {
-          "venue": "京都",
+          "venue": "阪神",
           "races": [
             {
               "raceNum": "11R",
-              "postTime": "15:45",
-              "name": "チャレンジカップ",
+              "postTime": "15:30",
+              "name": "鳴尾記念",
               "grade": "G3",
               "surface": "芝",
-              "distance": 2000,
+              "distance": 1800,
               "direction": "右",
               "runnersCount": 16,
               "status": "upcoming"
@@ -110,14 +46,14 @@
       "dateIso": "2026-12-06",
       "dateJp": "2026/12/06(日)",
       "shortTab": "12/6(日)",
-      "weekGroup": "thisweek",
+      "weekGroup": "lastweek",
       "venues": [
         {
           "venue": "中京",
           "races": [
             {
               "raceNum": "11R",
-              "postTime": "15:40",
+              "postTime": "15:30",
               "name": "チャンピオンズカップ",
               "grade": "G1",
               "surface": "ダート",
@@ -134,14 +70,14 @@
       "dateIso": "2026-12-12",
       "dateJp": "2026/12/12(土)",
       "shortTab": "12/12(土)",
-      "weekGroup": "nextweek",
+      "weekGroup": "thisweek",
       "venues": [
         {
           "venue": "中京",
           "races": [
             {
               "raceNum": "11R",
-              "postTime": "15:35",
+              "postTime": "15:45",
               "name": "中日新聞杯",
               "grade": "G3",
               "surface": "芝",
@@ -158,24 +94,8 @@
       "dateIso": "2026-12-13",
       "dateJp": "2026/12/13(日)",
       "shortTab": "12/13(日)",
-      "weekGroup": "nextweek",
+      "weekGroup": "thisweek",
       "venues": [
-        {
-          "venue": "阪神",
-          "races": [
-            {
-              "raceNum": "11R",
-              "postTime": "15:40",
-              "name": "阪神ジュベナイルフィリーズ",
-              "grade": "G1",
-              "surface": "芝",
-              "distance": 1600,
-              "direction": "右",
-              "runnersCount": 18,
-              "status": "upcoming"
-            }
-          ]
-        },
         {
           "venue": "中山",
           "races": [
@@ -191,1683 +111,1126 @@
               "status": "upcoming"
             }
           ]
+        },
+        {
+          "venue": "阪神",
+          "races": [
+            {
+              "raceNum": "11R",
+              "postTime": "15:40",
+              "name": "阪神ジュベナイルフィリーズ",
+              "grade": "G1",
+              "surface": "芝",
+              "distance": 1600,
+              "direction": "右",
+              "runnersCount": 18,
+              "status": "upcoming"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dateIso": "2026-12-19",
+      "dateJp": "2026/12/19(土)",
+      "shortTab": "12/19(土)",
+      "weekGroup": "nextweek",
+      "venues": [
+        {
+          "venue": "中山",
+          "races": [
+            {
+              "raceNum": "11R",
+              "postTime": "15:25",
+              "name": "ターコイズステークス",
+              "grade": "G3",
+              "surface": "芝",
+              "distance": 1600,
+              "direction": "右",
+              "runnersCount": 16,
+              "status": "upcoming"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dateIso": "2026-12-20",
+      "dateJp": "2026/12/20(日)",
+      "shortTab": "12/20(日)",
+      "weekGroup": "nextweek",
+      "venues": [
+        {
+          "venue": "阪神",
+          "races": [
+            {
+              "raceNum": "11R",
+              "postTime": "15:40",
+              "name": "朝日杯フューチュリティステークス",
+              "grade": "G1",
+              "surface": "芝",
+              "distance": 1600,
+              "direction": "右",
+              "runnersCount": 18,
+              "status": "upcoming"
+            }
+          ]
         }
       ]
     }
   ],
   "races": [
     {
-      "id": "2026-12-06_中京_11R_チャンピオンズカップ",
-      "date": "2026/12/06",
-      "course": "中京",
+      "id": "2026-12-13_阪神_11R_阪神ジュベナイルフィリーズ",
+      "date": "2026/12/13",
+      "course": "阪神",
       "raceNum": "11R",
       "postTime": "15:40",
-      "name": "チャンピオンズカップ",
+      "name": "阪神ジュベナイルフィリーズ",
       "grade": "G1",
-      "surface": "ダート",
-      "distance": 1800,
-      "direction": "左",
-      "expectedRunners": 16,
+      "surface": "芝",
+      "distance": 1600,
+      "direction": "右",
+      "expectedRunners": 18,
       "status": "upcoming",
-      "lastSynced": "枠順3段階検証済 (01:37)",
+      "lastSynced": "枠順3段階検証済 (16:53)",
       "trackBias": {
         "going": "良",
-        "railBias": "フラット",
-        "paceBias": "差し有利"
+        "railBias": "内有利",
+        "paceBias": "フラット"
       },
       "horses": [
         {
           "num": 1,
           "waku": 1,
-          "name": "ヴァルツァーシャル",
-          "jockey": "斎藤新",
-          "style": "追込",
-          "trainRank": "A",
-          "trainNote": "美浦Wで力強い伸び脚。前走以上の気配で、終いの反応も鋭い。",
-          "trainingHistory": [
-            {
-              "stage": "1週前追い切り",
-              "date": "2026/11/25",
-              "course": "美浦W",
-              "going": "良",
-              "time": "82.4-66.1-51.2-36.8-11.5",
-              "effort": "強め",
-              "partner": "併せ同入",
-              "comment": "重心が低く安定した走り"
-            },
-            {
-              "stage": "最終追い切り",
-              "date": "2026/12/02",
-              "course": "美浦W",
-              "going": "良",
-              "time": "67.8-52.1-37.4-11.2",
-              "effort": "馬なり",
-              "partner": "併せ先着",
-              "comment": "軽快なフットワークで加速力抜群"
-            }
-          ],
-          "odds": 46.4,
-          "pop": 10,
+          "name": "ジーティーマイカ",
+          "jockey": "松山弘平",
+          "style": "先行",
+          "trainRank": "B",
+          "trainNote": "順調",
+          "trainingHistory": [],
+          "odds": 2.2,
+          "pop": 1,
           "finishPos": 0,
           "finishTime": "",
           "pastRuns": [
             {
-              "date": "2026/11/08",
-              "course": "京都",
-              "raceName": "みやこS",
-              "surface": "ダ",
-              "distance": 1800,
-              "finish": 4,
-              "pop": 9,
-              "margin": "0.4",
-              "agari": "37.2",
-              "passing": "8-8",
-              "review": "中団から脚を伸ばしたが、前残りの展開に泣いた。地力は証明。"
-            },
-            {
-              "date": "2026/09/26",
-              "course": "阪神",
-              "raceName": "シリウスS",
-              "surface": "ダ",
-              "distance": 2000,
+              "date": "2026/08/30",
+              "course": "中京",
+              "raceName": "中京2歳S",
+              "surface": "芝",
+              "distance": 1400,
               "finish": 1,
-              "pop": 5,
-              "margin": "-0.1",
-              "agari": "36.8",
-              "passing": "10-7",
-              "review": "外から力強く突き抜け重賞2勝目。充実一途の走り。"
+              "pop": 1,
+              "margin": "-0.3",
+              "agari": "33.0",
+              "passing": "6-6",
+              "review": "外から見事なごぼう抜きを披露して重賞初制覇を飾り、世代トップクラスの能力を示した。"
             },
             {
-              "date": "2026/08/08",
-              "course": "札幌",
-              "raceName": "エルムS",
-              "surface": "ダ",
-              "distance": 1700,
-              "finish": 11,
-              "pop": 6,
-              "margin": "1.2",
-              "agari": "37.5",
-              "passing": "12-12",
-              "review": "小回りコースで展開向かず。度外視可能な一戦。"
-            },
-            {
-              "date": "2026/05/17",
-              "course": "京都",
-              "raceName": "平安S",
-              "surface": "ダ",
-              "distance": 1900,
-              "finish": 5,
-              "pop": 8,
-              "margin": "0.6",
-              "agari": "36.5",
-              "passing": "11-10",
-              "review": "終いは堅実だが、上位勢の決め手に一歩及ばず。"
-            },
-            {
-              "date": "2026/03/24",
-              "course": "中山",
-              "raceName": "マーチS",
-              "surface": "ダ",
-              "distance": 1800,
-              "finish": 3,
-              "pop": 4,
-              "margin": "0.3",
-              "agari": "37.0",
-              "passing": "9-7",
-              "review": "トップハンデを背負いながらも、しぶとく伸びて3着確保。"
+              "date": "2026/06/28",
+              "course": "福島",
+              "raceName": "2歳新馬",
+              "surface": "芝",
+              "distance": 1200,
+              "finish": 1,
+              "pop": 1,
+              "margin": "-1.1",
+              "agari": "33.6",
+              "passing": "3-3",
+              "review": "初戦から後続を7馬身突き放す圧倒的な走りで、コースレコードタイをマークした。"
             }
           ],
           "pastSummary": {
             "delta": 2,
-            "tag": "本格化",
-            "note": "シリウスSを制し本格化。中京1800mは守備範囲で、展開が向けば古馬の意地を見せられる。"
+            "tag": "無敗の重賞馬",
+            "note": "デビューからメンバー中最上位の切れ味を発揮して2連勝。距離延長と最内枠での立ち回りが鍵となるが、ポテンシャルは非常に高い。"
           },
           "staleChecked": false
         },
         {
           "num": 2,
           "waku": 1,
-          "name": "ドンインザムード",
-          "jockey": "荻野極",
+          "name": "ラプチュラス",
+          "jockey": "国分恭介",
           "style": "先行",
           "trainRank": "B",
-          "trainNote": "坂路で淡々としたリズム。時計は平凡だが、脚取りは確か。",
-          "trainingHistory": [
-            {
-              "stage": "1週前追い切り",
-              "date": "2026/11/26",
-              "course": "栗東CW",
-              "going": "良",
-              "time": "83.5-67.9-52.8-38.1-11.9",
-              "effort": "一杯",
-              "partner": "併せ遅れ",
-              "comment": "追われてからの反応に一息"
-            },
-            {
-              "stage": "最終追い切り",
-              "date": "2026/12/03",
-              "course": "栗東坂路",
-              "going": "良",
-              "time": "54.2-39.1-25.4-12.5",
-              "effort": "馬なり",
-              "partner": "単走",
-              "comment": "整える程度も活気は十分"
-            }
-          ],
-          "odds": 37.6,
-          "pop": 9,
+          "trainNote": "順調",
+          "trainingHistory": [],
+          "odds": 107.9,
+          "pop": 15,
           "finishPos": 0,
           "finishTime": "",
           "pastRuns": [
             {
-              "date": "2026/11/14",
+              "date": "2026/11/22",
               "course": "東京",
-              "raceName": "武蔵野S",
-              "surface": "ダ",
+              "raceName": "赤松賞",
+              "surface": "芝",
               "distance": 1600,
-              "finish": 15,
-              "pop": 1,
-              "margin": "1.1",
-              "agari": "36.8",
-              "passing": "3-6",
-              "review": "1番人気に支持されたが、直線失速。距離短縮が裏目に出たか。"
-            },
-            {
-              "date": "2026/07/26",
-              "course": "中京",
-              "raceName": "東海S",
-              "surface": "ダ",
-              "distance": 1400,
               "finish": 3,
-              "pop": 1,
-              "margin": "0.5",
-              "agari": "37.2",
-              "passing": "4-5",
-              "review": "好位追走も最後は甘くなった。中京コース自体は問題なし。"
+              "pop": 3,
+              "margin": "0.1",
+              "agari": "34.3",
+              "passing": "2-2",
+              "review": "好位からしぶとく脚を伸ばし、昇級戦のオープンクラスでも十分に通用する能力を示した。"
             },
             {
-              "date": "2026/05/23",
-              "course": "東京",
-              "raceName": "欅S",
-              "surface": "ダ",
-              "distance": 1400,
-              "finish": 1,
-              "pop": 1,
-              "margin": "-1.2",
-              "agari": "35.8",
-              "passing": "2-3",
-              "review": "スピードの違いを見せつけ圧勝。オープンクラスでは力が違う。"
-            },
-            {
-              "date": "2026/04/26",
-              "course": "東京",
-              "raceName": "オアシスS",
-              "surface": "ダ",
+              "date": "2026/09/20",
+              "course": "中山",
+              "raceName": "2歳新馬",
+              "surface": "芝",
               "distance": 1600,
               "finish": 1,
               "pop": 2,
               "margin": "-0.1",
-              "agari": "35.4",
-              "passing": "2-2",
-              "review": "好位から危なげなく抜け出し連勝。マイル適性の高さを示した。"
-            },
-            {
-              "date": "2026/02/15",
-              "course": "東京",
-              "raceName": "バレンタインS",
-              "surface": "ダ",
-              "distance": 1400,
-              "finish": 2,
-              "pop": 1,
-              "margin": "0.1",
-              "agari": "35.5",
-              "passing": "4-4",
-              "review": "勝ち馬の決め手に屈したが、内容は安定している。"
+              "agari": "36.3",
+              "passing": "4-2-3",
+              "review": "タフな重馬場の中山マイルを克服し、先行策から競り勝ってデビュー勝ちを収めた。"
             }
           ],
           "pastSummary": {
-            "delta": 3,
-            "tag": "距離延長",
-            "note": "近走は短距離〜マイルで活躍。1800mへの延長が鍵だが、レパードS勝ちもありこなせる下地はある。"
+            "delta": 2,
+            "tag": "堅実駆け",
+            "note": "中山のマイル新馬戦を勝った後、東京の赤松賞でも3着と堅実な脚を見せており、阪神の外回りマイルでも対応可能。"
           },
           "staleChecked": false
         },
         {
           "num": 3,
           "waku": 2,
-          "name": "テンカジョウ",
-          "jockey": "池添謙一",
-          "style": "追込",
-          "trainRank": "S",
-          "trainNote": "栗東CWで自己ベストに近い時計。抜群の推進力で絶好調の域。",
-          "trainingHistory": [
-            {
-              "stage": "1週前追い切り",
-              "date": "2026/11/25",
-              "course": "栗東CW",
-              "going": "良",
-              "time": "80.1-64.8-50.2-35.9-11.1",
-              "effort": "強め",
-              "partner": "併せ先着",
-              "comment": "唸るような手応えで圧倒"
-            },
-            {
-              "stage": "最終追い切り",
-              "date": "2026/12/02",
-              "course": "栗東CW",
-              "going": "良",
-              "time": "81.5-65.9-51.1-36.5-11.3",
-              "effort": "馬なり",
-              "partner": "単走",
-              "comment": "持ったままで好時計をマーク"
-            }
-          ],
-          "odds": 102.9,
-          "pop": 14,
+          "name": "ローズサルーテ",
+          "jockey": "小林美駒",
+          "style": "差し",
+          "trainRank": "B",
+          "trainNote": "順調",
+          "trainingHistory": [],
+          "odds": 14,
+          "pop": 4,
           "finishPos": 0,
           "finishTime": "",
           "pastRuns": [
             {
-              "date": "2026/11/03",
-              "course": "金沢",
-              "raceName": "JBCレディスクラシック",
-              "surface": "ダ",
-              "distance": 1500,
+              "date": "2026/10/24",
+              "course": "東京",
+              "raceName": "アルテミスS",
+              "surface": "芝",
+              "distance": 1600,
               "finish": 2,
-              "pop": 2,
-              "margin": "0.5",
-              "agari": "37.5",
-              "passing": "3-3",
-              "review": "勝ち馬が強すぎたが、2着は死守。距離不足も対応した。"
+              "pop": 10,
+              "margin": "0.2",
+              "agari": "34.1",
+              "passing": "8-13",
+              "review": "人気薄ながら稍重の馬場を苦にせず鋭く追い込み、2着に好走して地力を示した。"
             },
             {
-              "date": "2026/10/06",
-              "course": "大井",
-              "raceName": "レディスプレリュード",
-              "surface": "ダ",
-              "distance": 1800,
+              "date": "2026/09/22",
+              "course": "中山",
+              "raceName": "2歳新馬",
+              "surface": "芝",
+              "distance": 1600,
               "finish": 1,
-              "pop": 1,
-              "margin": "-0.2",
-              "agari": "37.0",
-              "passing": "2-2",
-              "review": "貫禄の走りで重賞連勝。1800mでの安定感は抜群。"
-            },
-            {
-              "date": "2026/05/13",
-              "course": "川崎",
-              "raceName": "エンプレス杯",
-              "surface": "ダ",
-              "distance": 2100,
-              "finish": 3,
-              "pop": 2,
-              "margin": "0.8",
-              "agari": "38.5",
-              "passing": "2-2",
-              "review": "距離が少し長かったか、最後は脚が上がった。"
-            },
-            {
-              "date": "2026/04/08",
-              "course": "川崎",
-              "raceName": "川崎記念",
-              "surface": "ダ",
-              "distance": 2100,
-              "finish": 4,
-              "pop": 5,
-              "margin": "1.0",
-              "agari": "39.0",
-              "passing": "4-4",
-              "review": "牡馬の強豪相手に掲示板確保。地力の高さを見せた。"
-            },
-            {
-              "date": "2026/02/11",
-              "course": "船橋",
-              "raceName": "クイーン賞",
-              "surface": "ダ",
-              "distance": 1800,
-              "finish": 1,
-              "pop": 1,
-              "margin": "-0.5",
-              "agari": "37.8",
-              "passing": "2-2",
-              "review": "57キロの斤量を跳ね除け完勝。ここでは力が違った。"
+              "pop": 3,
+              "margin": "0.0",
+              "agari": "",
+              "passing": "",
+              "review": "中山の重馬場を先行して押し切り、デビュー戦から高い勝負根性を見せた。"
             }
           ],
           "pastSummary": {
-            "delta": 1,
-            "tag": "砂の女王",
-            "note": "牝馬ダート路線のトップ。1800mはベストで、牡馬相手でも引けを取らないパワーがある。"
+            "delta": 2,
+            "tag": "重賞好走",
+            "note": "アルテミスSで2着に入るなど、マイル重賞で通用する持続力を証明。タフな馬場や前が止まる展開でさらに浮上する一頭。"
           },
           "staleChecked": false
         },
         {
           "num": 4,
           "waku": 2,
-          "name": "パイロマンサー",
-          "jockey": "C.ルメール",
-          "style": "先行",
+          "name": "タンタフェリチア",
+          "jockey": "吉村誠之助",
+          "style": "差し",
           "trainRank": "B",
-          "trainNote": "美浦Wで併せ馬。食らいつく根性は見せたが、まだ上積み余地あり。",
-          "trainingHistory": [
-            {
-              "stage": "1週前追い切り",
-              "date": "2026/11/25",
-              "course": "美浦W",
-              "going": "良",
-              "time": "84.2-68.5-53.1-38.5-12.0",
-              "effort": "強め",
-              "partner": "併せ同入",
-              "comment": "及第点の動きも少し重い印象"
-            },
-            {
-              "stage": "最終追い切り",
-              "date": "2026/12/02",
-              "course": "美浦W",
-              "going": "良",
-              "time": "68.9-53.5-38.2-11.8",
-              "effort": "馬なり",
-              "partner": "併せ先着",
-              "comment": "素軽さは出てきたが完調手前"
-            }
-          ],
-          "odds": 24.1,
-          "pop": 7,
+          "trainNote": "順調",
+          "trainingHistory": [],
+          "odds": 114.5,
+          "pop": 16,
           "finishPos": 0,
           "finishTime": "",
           "pastRuns": [
             {
-              "date": "2026/10/07",
-              "course": "大井",
-              "raceName": "ジャパンダートクラシック",
-              "surface": "ダ",
-              "distance": 2000,
-              "finish": 5,
-              "pop": 4,
-              "margin": "0.9",
-              "agari": "38.5",
-              "passing": "4-4",
-              "review": "距離の壁か、直線で伸びを欠いた。1800mなら見直し。"
-            },
-            {
-              "date": "2026/08/09",
-              "course": "新潟",
-              "raceName": "レパードS",
-              "surface": "ダ",
-              "distance": 1800,
-              "finish": 2,
-              "pop": 4,
-              "margin": "0.0",
-              "agari": "36.8",
-              "passing": "3-2",
-              "review": "勝ち馬とハナ差の接戦。負けて強しの内容。"
-            },
-            {
-              "date": "2026/03/28",
-              "course": "メイダン",
-              "raceName": "UAEダービー",
-              "surface": "ダ",
-              "distance": 1900,
-              "finish": 3,
-              "pop": 0,
-              "margin": "0.4",
-              "agari": "0.0",
-              "passing": "2-2",
-              "review": "海外の強豪相手に3着と健闘。精神面の強さを見せた。"
-            },
-            {
-              "date": "2025/12/17",
-              "course": "川崎",
-              "raceName": "全日本2歳優駿",
-              "surface": "ダ",
+              "date": "2026/10/24",
+              "course": "東京",
+              "raceName": "2歳未勝利",
+              "surface": "芝",
               "distance": 1600,
-              "finish": 1,
-              "pop": 2,
-              "margin": "0.0",
-              "agari": "38.2",
-              "passing": "2-2",
-              "review": "激しい叩き合いを制し2歳王者に。勝負根性が光る。"
-            },
-            {
-              "date": "2025/11/02",
-              "course": "京都",
-              "raceName": "もちの木賞",
-              "surface": "ダ",
-              "distance": 1800,
               "finish": 1,
               "pop": 1,
               "margin": "-0.1",
-              "agari": "37.5",
+              "agari": "34.4",
+              "passing": "2-2",
+              "review": "好位のインでスムーズに立ち回り、直線しぶとうく抜け出して初勝利を挙げた。"
+            },
+            {
+              "date": "2026/10/03",
+              "course": "東京",
+              "raceName": "2歳新馬",
+              "surface": "芝",
+              "distance": 1400,
+              "finish": 2,
+              "pop": 2,
+              "margin": "0.0",
+              "agari": "33.9",
               "passing": "3-3",
-              "review": "好位から抜け出し連勝。1800mへの適性を示した。"
+              "review": "終いまでメンバー上位の脚を使ってクビ差の惜敗。内容は非常に濃いものだった。"
             }
           ],
           "pastSummary": {
             "delta": 2,
-            "tag": "世代上位",
-            "note": "2歳王者。3歳になっても崩れず、1800mは最も得意とする条件。立ち回り次第でチャンス。"
+            "tag": "上昇ムード",
+            "note": "デビュー戦の惜敗を経て前走の東京マイル未勝利戦を快勝。相手強化と右回りへの対応がカギになるが、素質は高い。"
           },
           "staleChecked": false
         },
         {
           "num": 5,
           "waku": 3,
-          "name": "シルバーレシオ",
-          "jockey": "C.デムーロ",
-          "style": "先行",
-          "trainRank": "A",
-          "trainNote": "栗東坂路で力強い登坂。集中力が高まっており、一発の気配。",
-          "trainingHistory": [
-            {
-              "stage": "1週前追い切り",
-              "date": "2026/11/26",
-              "course": "栗東坂路",
-              "going": "良",
-              "time": "52.1-37.8-24.5-12.1",
-              "effort": "一杯",
-              "partner": "単走",
-              "comment": "力強く坂を駆け上がった"
-            },
-            {
-              "stage": "最終追い切り",
-              "date": "2026/12/03",
-              "course": "栗東坂路",
-              "going": "良",
-              "time": "53.5-38.4-24.9-12.2",
-              "effort": "馬なり",
-              "partner": "単走",
-              "comment": "余力十分でバランスも良好"
-            }
-          ],
-          "odds": 6.7,
-          "pop": 3,
+          "name": "シルバーウィル",
+          "jockey": "浜中俊",
+          "style": "逃げ",
+          "trainRank": "B",
+          "trainNote": "順調",
+          "trainingHistory": [],
+          "odds": 19.6,
+          "pop": 7,
           "finishPos": 0,
           "finishTime": "",
           "pastRuns": [
             {
-              "date": "2026/10/07",
-              "course": "大井",
-              "raceName": "ジャパンダートクラシック",
-              "surface": "ダ",
-              "distance": 2000,
+              "date": "2026/09/27",
+              "course": "中山",
+              "raceName": "サフラン賞",
+              "surface": "芝",
+              "distance": 1600,
               "finish": 1,
-              "pop": 1,
+              "pop": 2,
               "margin": "-0.2",
-              "agari": "37.5",
-              "passing": "5-4",
-              "review": "世代最強を証明する完勝。古馬相手でも主役を張れる。"
+              "agari": "35.7",
+              "passing": "1-1-1",
+              "review": "好スタートからハナを主張し、最後まで後続を寄せ付けず快勝して連勝を飾った。"
             },
             {
-              "date": "2026/06/10",
-              "course": "大井",
-              "raceName": "東京ダービー",
-              "surface": "ダ",
-              "distance": 2000,
-              "finish": 2,
-              "pop": 1,
-              "margin": "0.3",
-              "agari": "38.2",
-              "passing": "4-4",
-              "review": "逃げ馬を捉えきれなかったが、力は出し切った。"
-            },
-            {
-              "date": "2026/05/02",
-              "course": "京都",
-              "raceName": "ユニコーンS",
-              "surface": "ダ",
-              "distance": 1900,
-              "finish": 1,
-              "pop": 1,
-              "margin": "-0.1",
-              "agari": "36.8",
-              "passing": "8-7",
-              "review": "直線一気の差し切りで重賞初制覇。瞬発力は一級品。"
-            },
-            {
-              "date": "2026/04/05",
-              "course": "阪神",
-              "raceName": "3歳1勝クラス",
-              "surface": "ダ",
+              "date": "2026/08/08",
+              "course": "札幌",
+              "raceName": "2歳新馬",
+              "surface": "芝",
               "distance": 1800,
               "finish": 1,
-              "pop": 1,
-              "margin": "-1.4",
-              "agari": "36.5",
-              "passing": "4-3",
-              "review": "他馬を寄せ付けない圧勝劇。ここでは器が違った。"
-            },
-            {
-              "date": "2026/01/10",
-              "course": "京都",
-              "raceName": "3歳1勝クラス",
-              "surface": "ダ",
-              "distance": 1800,
-              "finish": 2,
               "pop": 3,
-              "margin": "0.0",
-              "agari": "36.1",
-              "passing": "6-5",
-              "review": "勝ち馬を捉えきれなかったが、上がり最速をマーク。"
+              "margin": "-0.4",
+              "agari": "35.2",
+              "passing": "1-1-1-1",
+              "review": "初戦から果敢に逃げの手に出てそのまま押し切る強い競馬を見せた。"
             }
           ],
           "pastSummary": {
-            "delta": 1,
-            "tag": "新星",
-            "note": "JDCを制した3歳世代の筆頭。中京1800mは父ルヴァンスレーヴが制した舞台で、父子制覇に期待。"
+            "delta": 2,
+            "tag": "無敗の逃げ馬",
+            "note": "新馬戦、サフラン賞と逃げ切って無傷の2連勝。自分のペースで運べた時のしぶさつが武器で、阪神マイルの主導権争いが注目される。"
           },
           "staleChecked": false
         },
         {
           "num": 6,
           "waku": 3,
-          "name": "カズタンジャー",
-          "jockey": "田山旺佑",
+          "name": "レイクイーン",
+          "jockey": "藤懸貴志",
           "style": "逃げ",
           "trainRank": "B",
-          "trainNote": "栗東CWで長めから追われる。スタミナは十分だが、瞬発力に課題。",
-          "trainingHistory": [
-            {
-              "stage": "1週前追い切り",
-              "date": "2026/11/25",
-              "course": "栗東CW",
-              "going": "良",
-              "time": "98.5-82.1-66.8-52.1-37.9-12.2",
-              "effort": "強め",
-              "partner": "併せ遅れ",
-              "comment": "スタミナ重視の調整内容"
-            },
-            {
-              "stage": "最終追い切り",
-              "date": "2026/12/02",
-              "course": "栗東CW",
-              "going": "良",
-              "time": "83.2-67.5-52.4-37.8-11.9",
-              "effort": "馬なり",
-              "partner": "併せ同入",
-              "comment": "リズム良く走れているが平凡"
-            }
-          ],
-          "odds": 196,
-          "pop": 16,
+          "trainNote": "順調",
+          "trainingHistory": [],
+          "odds": 59.9,
+          "pop": 11,
           "finishPos": 0,
           "finishTime": "",
           "pastRuns": [
             {
-              "date": "2026/10/18",
-              "course": "東京",
-              "raceName": "ブラジルC",
-              "surface": "ダ",
-              "distance": 2100,
-              "finish": 3,
-              "pop": 2,
-              "margin": "0.3",
-              "agari": "36.8",
-              "passing": "10-8",
-              "review": "後方から脚を伸ばして3着。スタミナの豊富さを見せた。"
-            },
-            {
-              "date": "2026/09/26",
-              "course": "阪神",
-              "raceName": "シリウスS",
-              "surface": "ダ",
-              "distance": 2000,
-              "finish": 4,
-              "pop": 3,
-              "margin": "0.5",
-              "agari": "37.2",
-              "passing": "8-8",
-              "review": "終いまで堅実に伸びたが、上位3頭には届かず。"
-            },
-            {
-              "date": "2026/08/29",
-              "course": "新潟",
-              "raceName": "BSN賞",
-              "surface": "ダ",
-              "distance": 1800,
+              "date": "2026/10/04",
+              "course": "京都",
+              "raceName": "2歳未勝利",
+              "surface": "芝",
+              "distance": 1600,
               "finish": 1,
-              "pop": 1,
-              "margin": "-0.2",
-              "agari": "36.5",
-              "passing": "5-4",
-              "review": "好位から抜け出し快勝。1800mでも対応可能。"
-            },
-            {
-              "date": "2026/07/01",
-              "course": "大井",
-              "raceName": "帝王賞",
-              "surface": "ダ",
-              "distance": 2000,
-              "finish": 6,
-              "pop": 7,
-              "margin": "1.2",
-              "agari": "38.5",
-              "passing": "9-9",
-              "review": "相手が強力だったが、大崩れせず地力を示した。"
-            },
-            {
-              "date": "2026/05/04",
-              "course": "名古屋",
-              "raceName": "名古屋GP",
-              "surface": "ダ",
-              "distance": 2100,
-              "finish": 5,
               "pop": 2,
-              "margin": "1.1",
-              "agari": "39.2",
-              "passing": "6-6",
-              "review": "地方の深い砂に苦戦。中央の軽いダートの方が合う。"
+              "margin": "-0.3",
+              "agari": "33.9",
+              "passing": "1-1",
+              "review": "先頭集団からメンバー最速タイの切れる末脚を繰り出し、完勝で勝ち上がりを決めた。"
+            },
+            {
+              "date": "2026/09/13",
+              "course": "阪神",
+              "raceName": "2歳未勝利",
+              "surface": "芝",
+              "distance": 1600,
+              "finish": 2,
+              "pop": 4,
+              "margin": "0.1",
+              "agari": "34.1",
+              "passing": "2-3",
+              "review": "舞台となった阪神マイルで連対を果たし、コース適性の高さを示した。"
+            },
+            {
+              "date": "2026/07/19",
+              "course": "小倉",
+              "raceName": "2歳新馬",
+              "surface": "芝",
+              "distance": 1800,
+              "finish": 3,
+              "pop": 4,
+              "margin": "1.0",
+              "agari": "35.8",
+              "passing": "4-4-4-4",
+              "review": "デビュー戦は道中4番手からじりじりと伸びて3着に入線した。"
             }
           ],
           "pastSummary": {
-            "delta": 3,
-            "tag": "堅実",
-            "note": "長距離ダートで安定。1800mはやや忙しい可能性があるが、タフな展開になれば浮上する。"
+            "delta": 2,
+            "tag": "コース実績あり",
+            "note": "阪神マイルの未勝利戦で2着、京都の同距離戦をレコード級の脚で勝っており、舞台適性はメンバー上位。"
           },
           "staleChecked": false
         },
         {
           "num": 7,
           "waku": 4,
-          "name": "ラムジェット",
-          "jockey": "三浦皇成",
-          "style": "追込",
-          "trainRank": "A",
-          "trainNote": "栗東CWで併せ馬。終い重点も回転の速いフットワークで11.2秒をマーク。前走以上の気配。",
+          "name": "ルークウォーム",
+          "jockey": "津村明秀",
+          "style": "逃げ",
+          "trainRank": "S",
+          "trainNote": "抜群のスピード感とブレない体幹で絶好の気配",
           "trainingHistory": [
             {
               "stage": "1週前追い切り",
-              "date": "2026/11/26",
-              "course": "栗東CW",
+              "date": "2026/12/03",
+              "course": "美浦W",
               "going": "良",
-              "time": "80.5-65.2-50.8-36.5-11.5",
-              "effort": "一杯",
-              "partner": "併せ先着",
-              "comment": "長めから負荷をかけられ力強い伸び"
+              "time": "69.0-52.8-37.4-11.0",
+              "effort": "馬なり",
+              "partner": "単走",
+              "comment": "素軽く抜群の伸び脚を披露"
             },
             {
               "stage": "最終追い切り",
-              "date": "2026/12/02",
-              "course": "栗東CW",
-              "going": "良",
-              "time": "81.8-66.2-51.5-36.8-11.2",
+              "date": "2026/12/09",
+              "course": "美浦坂路",
+              "going": "重",
+              "time": "53.0-38.8-25.3-12.4",
               "effort": "馬なり",
-              "partner": "併せ先着",
-              "comment": "反応鋭く、ラストのキレは秀逸"
+              "partner": "単走",
+              "comment": "重馬場を苦にせず軽快なフットワーク"
             }
           ],
-          "odds": 45.9,
-          "pop": 11,
+          "odds": 8.3,
+          "pop": 3,
           "finishPos": 0,
           "finishTime": "",
           "pastRuns": [
             {
-              "date": "2026/11/08",
-              "course": "京都",
-              "raceName": "みやこS",
-              "surface": "ダ",
-              "distance": 1800,
-              "finish": 4,
-              "pop": 3,
-              "margin": "0.4",
-              "agari": "36.5",
-              "passing": "12-12",
-              "review": "後方から追い上げるも前が止まらず"
-            },
-            {
-              "date": "2026/09/26",
-              "course": "阪神",
-              "raceName": "シリウスS",
-              "surface": "ダ",
-              "distance": 2000,
-              "finish": 2,
+              "date": "2026/08/08",
+              "course": "新潟",
+              "raceName": "ダリア賞",
+              "surface": "芝",
+              "distance": 1400,
+              "finish": 1,
               "pop": 1,
-              "margin": "0.1",
-              "agari": "36.2",
-              "passing": "10-9",
-              "review": "勝ち馬を上回る脚で猛追も僅かに届かず"
+              "margin": "-0.0",
+              "agari": "33.5",
+              "passing": "1-1",
+              "review": "内からハナを主張してそのまま押し切り、2歳コースレコードを更新する強い内容。"
             },
             {
-              "date": "2026/07/01",
-              "course": "大井",
-              "raceName": "帝王賞",
-              "surface": "ダ",
-              "distance": 2000,
-              "finish": 3,
-              "pop": 3,
-              "margin": "0.5",
-              "agari": "37.8",
-              "passing": "8-8-7-6",
-              "review": "タフな馬場でしぶとく伸びて圏内確保"
-            },
-            {
-              "date": "2026/02/22",
+              "date": "2026/06/20",
               "course": "東京",
-              "raceName": "フェブラリーS",
-              "surface": "ダ",
-              "distance": 1600,
-              "finish": 5,
-              "pop": 4,
-              "margin": "0.6",
-              "agari": "35.1",
-              "passing": "14-14",
-              "review": "マイルのスピード決着では一歩遅れた"
-            },
-            {
-              "date": "2025/12/07",
-              "course": "中京",
-              "raceName": "チャンピオンズC",
-              "surface": "ダ",
-              "distance": 1800,
-              "finish": 3,
-              "pop": 5,
-              "margin": "0.3",
-              "agari": "36.0",
-              "passing": "11-11",
-              "review": "外から豪快に伸びてG1でも通用を証明"
+              "raceName": "2歳新馬",
+              "surface": "芝",
+              "distance": 1400,
+              "finish": 1,
+              "pop": 1,
+              "margin": "-0.2",
+              "agari": "33.8",
+              "passing": "2-2",
+              "review": "好位追走からしぶとく抜け出し、初陣を快勝。"
             }
           ],
           "pastSummary": {
-            "delta": 0,
-            "tag": "末脚堅実",
-            "note": "中京1800mは昨年の3着舞台。4角での加速が鍵だが、直線の長い中京なら自慢の末脚をフルに発揮できる。展開待ちの側面はあるが、地力は上位。"
+            "delta": 2,
+            "tag": "スピード因子の証明",
+            "note": "前走ダリア賞で2歳コースレコードを叩き出したスピード馬。マイル延長への対応が鍵となるが、自分の形に持ち込めば不気味。"
           },
           "staleChecked": false
         },
         {
           "num": 8,
           "waku": 4,
-          "name": "ペリエール",
-          "jockey": "武豊",
-          "style": "先行",
+          "name": "イモージェン",
+          "jockey": "北村友一",
+          "style": "差し",
           "trainRank": "B",
-          "trainNote": "美浦Wで単走。リズム重視の内容だが、直線で手前を替えてからの加速はスムーズ。",
+          "trainNote": "追われての反応がひと息でやや重さが残る",
           "trainingHistory": [
             {
               "stage": "1週前追い切り",
-              "date": "2026/11/25",
-              "course": "美浦W",
+              "date": "2026/12/02",
+              "course": "栗東CW",
               "going": "良",
-              "time": "66.8-51.5-37.2-11.4",
-              "effort": "強め",
-              "partner": "単走",
-              "comment": "活気ある動きで体調の良さが目立つ"
+              "time": "82.2-67.3-52.9-37.8-11.5",
+              "effort": "一杯",
+              "partner": "併せ遅れ",
+              "comment": "追われての反応が鈍く僚馬に遅れる"
             },
             {
               "stage": "最終追い切り",
-              "date": "2026/12/02",
-              "course": "美浦W",
-              "going": "良",
-              "time": "67.2-52.0-37.4-11.6",
+              "date": "2026/12/09",
+              "course": "栗東坂路",
+              "going": "重",
+              "time": "56.2-41.1-27.0-13.9",
               "effort": "馬なり",
-              "partner": "単走",
-              "comment": "軽快な脚捌きで仕上がり順調"
+              "partner": "併せ先着",
+              "comment": "時計はかかるも最後までしっかりと登坂"
             }
           ],
-          "odds": 55.2,
-          "pop": 12,
+          "odds": 70.6,
+          "pop": 13,
           "finishPos": 0,
           "finishTime": "",
           "pastRuns": [
             {
-              "date": "2026/10/12",
-              "course": "盛岡",
-              "raceName": "南部杯",
-              "surface": "ダ",
-              "distance": 1600,
+              "date": "2026/10/31",
+              "course": "京都",
+              "raceName": "ファンタジーS",
+              "surface": "芝",
+              "distance": 1400,
               "finish": 5,
-              "pop": 5,
-              "margin": "0.8",
-              "agari": "36.2",
-              "passing": "4-4",
-              "review": "好位追走も直線で上位勢に突き放された"
-            },
-            {
-              "date": "2026/08/08",
-              "course": "札幌",
-              "raceName": "エルムS",
-              "surface": "ダ",
-              "distance": 1700,
-              "finish": 2,
-              "pop": 4,
-              "margin": "0.2",
-              "agari": "36.8",
-              "passing": "3-3",
-              "review": "小回り適性を見せ最後までしぶとく粘る"
-            },
-            {
-              "date": "2026/04/26",
-              "course": "東京",
-              "raceName": "オアシスS",
-              "surface": "ダ",
-              "distance": 1600,
-              "finish": 4,
-              "pop": 3,
+              "pop": 2,
               "margin": "0.4",
+              "agari": "33.9",
+              "passing": "6-6",
+              "review": "スローの上がり勝負でチグハグな競馬になり、最後は伸びるも掲示板まで。"
+            },
+            {
+              "date": "2026/07/19",
+              "course": "函館",
+              "raceName": "函館2歳S",
+              "surface": "芝",
+              "distance": 1200,
+              "finish": 2,
+              "pop": 2,
+              "margin": "0.0",
               "agari": "35.9",
-              "passing": "5-5",
-              "review": "斤量59kgを背負いながらも大崩れせず"
+              "passing": "9-8",
+              "review": "重馬場の中しっかりと追い込んでクビ差の惜しい2着。"
             },
             {
-              "date": "2026/02/22",
-              "course": "東京",
-              "raceName": "フェブラリーS",
-              "surface": "ダ",
-              "distance": 1600,
-              "finish": 10,
-              "pop": 9,
-              "margin": "1.2",
-              "agari": "36.5",
-              "passing": "6-7",
-              "review": "直線入り口で手応え怪しくなり失速"
-            },
-            {
-              "date": "2025/12/07",
-              "course": "中京",
-              "raceName": "チャンピオンズC",
-              "surface": "ダ",
-              "distance": 1800,
-              "finish": 10,
-              "pop": 15,
-              "margin": "1.5",
-              "agari": "37.8",
-              "passing": "5-5",
-              "review": "距離の壁に泣き、直線は余力なし"
+              "date": "2026/06/20",
+              "course": "函館",
+              "raceName": "2歳新馬",
+              "surface": "芝",
+              "distance": 1200,
+              "finish": 1,
+              "pop": 3,
+              "margin": "-0.2",
+              "agari": "33.6",
+              "passing": "2-2",
+              "review": "初戦から安定した行きっぷりを見せ、鮮やかに差し切り勝ち。"
             }
           ],
           "pastSummary": {
-            "delta": -1,
-            "tag": "マイル志向",
-            "note": "本質は1600m以下。1800mのG1ではスタミナ面で不安が残り、昨年の大敗からも距離延長はマイナス材料。内枠を利してロスなく立ち回りたい。"
+            "delta": 2,
+            "tag": "底力秘める末脚",
+            "note": "前走ファンタジーSは窮屈な競馬で切れ負けしたが、阪神のマイル舞台でスムーズなら一変の余地あり。"
           },
           "staleChecked": false
         },
         {
           "num": 9,
           "waku": 5,
-          "name": "バトルクライ",
-          "jockey": "原優介",
-          "style": "先行",
-          "trainRank": "B",
-          "trainNote": "坂路で調整。時計は目立たないが、踏み込みが深く力強さは十分。デキ落ちはない。",
+          "name": "プルヴィナル",
+          "jockey": "C.ルメール",
+          "style": "差し",
+          "trainRank": "A",
+          "trainNote": "推進力十分で素軽い身のこなし",
           "trainingHistory": [
             {
               "stage": "1週前追い切り",
-              "date": "2026/11/26",
+              "date": "2026/12/02",
               "course": "美浦W",
               "going": "良",
-              "time": "67.5-52.2-37.8-11.7",
-              "effort": "強め",
-              "partner": "併せ併入",
-              "comment": "格下相手に手応えで見劣るも時計は及第点"
+              "time": "67.9-52.6-37.7-11.2",
+              "effort": "一杯",
+              "partner": "併せ同入",
+              "comment": "アルテミスS勝ち馬らしい上々の動き"
             },
             {
               "stage": "最終追い切り",
-              "date": "2026/12/02",
+              "date": "2026/12/09",
               "course": "美浦坂路",
-              "going": "良",
-              "time": "53.5-38.8-25.2-12.4",
+              "going": "重",
+              "time": "53.0-38.8-25.6-12.7",
               "effort": "馬なり",
               "partner": "単走",
-              "comment": "集中した走りで安定感のあるフォーム"
+              "comment": "軽めの調整も推進力溢れる登坂"
             }
           ],
-          "odds": 72.8,
-          "pop": 13,
+          "odds": 3.6,
+          "pop": 2,
           "finishPos": 0,
           "finishTime": "",
           "pastRuns": [
             {
-              "date": "2026/11/14",
+              "date": "2026/10/24",
               "course": "東京",
-              "raceName": "武蔵野S",
-              "surface": "ダ",
+              "raceName": "アルテミスS",
+              "surface": "芝",
               "distance": 1600,
-              "finish": 8,
-              "pop": 12,
-              "margin": "0.6",
-              "agari": "35.5",
-              "passing": "3-3",
-              "review": "ハイペースを先行して粘りきれず"
+              "finish": 1,
+              "pop": 1,
+              "margin": "-0.2",
+              "agari": "34.6",
+              "passing": "9-9",
+              "review": "後方から豪快に大まくりを決めて世代重賞を制覇。"
             },
             {
-              "date": "2026/07/26",
-              "course": "中京",
-              "raceName": "東海S",
-              "surface": "ダ",
-              "distance": 1400,
-              "finish": 5,
-              "pop": 8,
-              "margin": "1.1",
-              "agari": "36.5",
-              "passing": "5-5",
-              "review": "中団からジリジリ伸びるも上位とは差"
-            },
-            {
-              "date": "2026/04/26",
-              "course": "東京",
-              "raceName": "オアシスS",
-              "surface": "ダ",
-              "distance": 1600,
-              "finish": 5,
-              "pop": 5,
-              "margin": "0.6",
-              "agari": "35.4",
-              "passing": "10-10",
-              "review": "後方から脚を伸ばすが掲示板まで"
-            },
-            {
-              "date": "2026/04/04",
-              "course": "阪神",
-              "raceName": "ポラリスS",
-              "surface": "ダ",
-              "distance": 1400,
-              "finish": 9,
-              "pop": 11,
-              "margin": "0.6",
-              "agari": "36.0",
-              "passing": "12-12",
-              "review": "終始外を回らされ、伸びを欠いた"
-            },
-            {
-              "date": "2026/02/01",
-              "course": "東京",
-              "raceName": "根岸S",
-              "surface": "ダ",
-              "distance": 1400,
-              "finish": 2,
-              "pop": 13,
-              "margin": "0.2",
-              "agari": "34.8",
-              "passing": "11-11",
-              "review": "得意の東京1400mで激走、波乱を演出"
+              "date": "2026/09/19",
+              "course": "中山",
+              "raceName": "2歳新馬",
+              "surface": "芝",
+              "distance": 1800,
+              "finish": 1,
+              "pop": 1,
+              "margin": "-0.1",
+              "agari": "34.4",
+              "passing": "6-5",
+              "review": "好位から直線しぶしぶと伸びて新馬勝ち。"
             }
           ],
           "pastSummary": {
-            "delta": -2,
-            "tag": "距離不安",
-            "note": "7歳を迎え、1400m〜1600mが主戦場。1800mへの距離延長は厳しく、中京の急坂も重なって苦戦は免れない。スピードを活かした先行策がどこまで。"
+            "delta": 1,
+            "tag": "無敗の重賞馬",
+            "note": "アルテミスSを制した実績とレースセンスはトップクラス。母の血統背景も含めて大舞台適性は高い。"
           },
           "staleChecked": false
         },
         {
           "num": 10,
           "waku": 5,
-          "name": "ロードクロンヌ",
-          "jockey": "横山和生",
-          "style": "先行",
-          "trainRank": "B",
-          "trainNote": "栗東CWで3頭併せ。内から鋭く伸びて併入。使われつつ馬体が引き締まってきた。",
+          "name": "タプティ",
+          "jockey": "池添謙一",
+          "style": "差し",
+          "trainRank": "C",
+          "trainNote": "目立った良さは見られず地味な映り",
           "trainingHistory": [
             {
-              "stage": "1週前追い切り",
-              "date": "2026/11/26",
-              "course": "栗東CW",
-              "going": "良",
-              "time": "82.4-66.8-52.0-37.1-11.6",
-              "effort": "一杯",
-              "partner": "併せ遅れ",
-              "comment": "最後甘くなったが負荷は十分にかかった"
-            },
-            {
               "stage": "最終追い切り",
-              "date": "2026/12/02",
-              "course": "栗東CW",
-              "going": "良",
-              "time": "83.5-67.8-52.5-37.3-11.5",
+              "date": "2026/12/09",
+              "course": "栗東坂路",
+              "going": "重",
+              "time": "57.7-41.9-27.2-13.6",
               "effort": "馬なり",
-              "partner": "併せ併入",
-              "comment": "リラックスした走りで気配上向き"
+              "partner": "併せ同入",
+              "comment": "全体的に時計を要し目立たない内容"
             }
           ],
-          "odds": 8.5,
-          "pop": 4,
+          "odds": 228.1,
+          "pop": 18,
           "finishPos": 0,
           "finishTime": "",
           "pastRuns": [
             {
-              "date": "2026/11/08",
+              "date": "2026/11/29",
               "course": "京都",
-              "raceName": "みやこS",
-              "surface": "ダ",
-              "distance": 1800,
-              "finish": 1,
-              "pop": 2,
-              "margin": "-0.2",
-              "agari": "36.3",
-              "passing": "3-3",
-              "review": "好位から力強く抜け出し重賞3勝目"
-            },
-            {
-              "date": "2026/09/30",
-              "course": "船橋",
-              "raceName": "日本テレビ盃",
-              "surface": "ダ",
-              "distance": 1800,
-              "finish": 3,
-              "pop": 2,
-              "margin": "0.9",
-              "agari": "38.5",
-              "passing": "2-2-2-2",
-              "review": "ミッキーファイトには完敗も地力示す"
-            },
-            {
-              "date": "2026/07/01",
-              "course": "大井",
-              "raceName": "帝王賞",
-              "surface": "ダ",
-              "distance": 2000,
-              "finish": 6,
-              "pop": 2,
-              "margin": "0.8",
-              "agari": "38.2",
-              "passing": "4-4-5-5",
-              "review": "強豪相手に健闘するも最後は甘くなった"
-            },
-            {
-              "date": "2026/05/23",
-              "course": "京都",
-              "raceName": "平安S",
-              "surface": "ダ",
-              "distance": 1900,
-              "finish": 1,
-              "pop": 1,
-              "margin": "-0.6",
-              "agari": "36.8",
-              "passing": "2-2",
-              "review": "2番手から楽な手応えで後続を突き放す"
-            },
-            {
-              "date": "2026/02/22",
-              "course": "東京",
-              "raceName": "フェブラリーS",
-              "surface": "ダ",
+              "raceName": "白菊賞",
+              "surface": "芝",
               "distance": 1600,
-              "finish": 11,
-              "pop": 5,
-              "margin": "1.3",
-              "agari": "36.9",
-              "passing": "8-8",
-              "review": "マイルのスピード勝負に対応できず"
+              "finish": 7,
+              "pop": 3,
+              "margin": "1.0",
+              "agari": "35.4",
+              "passing": "7-7",
+              "review": "道中中団も直線で伸びを欠き、見せ場を作れず。"
+            },
+            {
+              "date": "2026/10/24",
+              "course": "東京",
+              "raceName": "アルテミスS",
+              "surface": "芝",
+              "distance": 1600,
+              "finish": 5,
+              "pop": 8,
+              "margin": "0.8",
+              "agari": "34.3",
+              "passing": "9-11",
+              "review": "重賞のメンバー相手に後方からしぶくも掲示板まで。"
+            },
+            {
+              "date": "2026/08/29",
+              "course": "札幌",
+              "raceName": "2歳未勝利",
+              "surface": "芝",
+              "distance": 1500,
+              "finish": 1,
+              "pop": 4,
+              "margin": "-0.5",
+              "agari": "36.3",
+              "passing": "2-2-2",
+              "review": "好位追走から鮮やかに抜け出して完勝。"
+            },
+            {
+              "date": "2026/08/22",
+              "course": "札幌",
+              "raceName": "2歳新馬",
+              "surface": "芝",
+              "distance": 1500,
+              "finish": 5,
+              "pop": 9,
+              "margin": "0.5",
+              "agari": "35.5",
+              "passing": "10-11-12",
+              "review": "後方からじわっと差を詰めるもポジションの差が響いた。"
             }
           ],
           "pastSummary": {
-            "delta": 2,
-            "tag": "急上昇",
-            "note": "みやこSを制して勢いに乗る。リオンディーズ産駒らしい持続力があり、中京1800mの適性も高い。G1初挑戦だが、今の充実ぶりなら一気に頂点も。"
+            "delta": 3,
+            "tag": "タフな成長株",
+            "note": "キャリア豊富なタフネス牝馬。前走は崩れたものの、自在性のある立ち回りでどこまで食い込めるか。"
           },
           "staleChecked": false
         },
         {
           "num": 11,
           "waku": 6,
-          "name": "ミッキーファイト",
-          "jockey": "戸崎圭太",
-          "style": "先行",
-          "trainRank": "S",
-          "trainNote": "美浦Wで圧巻の動き。併せ馬を子供扱いし、持ったままで11.1秒。絶好の仕上がり。",
+          "name": "サルーミアモール",
+          "jockey": "幸英明",
+          "style": "差し",
+          "trainRank": "A",
+          "trainNote": "終いの反応良く状態は高いレベルで安定",
           "trainingHistory": [
             {
-              "stage": "1週前追い切り",
-              "date": "2026/11/25",
-              "course": "美浦W",
-              "going": "良",
-              "time": "65.2-50.5-36.2-11.0",
-              "effort": "馬なり",
-              "partner": "併せ先着",
-              "comment": "抜群の推進力で自己ベストに近い時計"
-            },
-            {
               "stage": "最終追い切り",
-              "date": "2026/12/02",
-              "course": "美浦W",
-              "going": "良",
-              "time": "65.8-50.9-36.5-11.1",
-              "effort": "馬なり",
-              "partner": "併せ先着",
-              "comment": "手応え抜群。躍動感溢れるフットワーク"
+              "date": "2026/12/09",
+              "course": "美浦坂路",
+              "going": "重",
+              "time": "52.8-38.9-25.5-12.6",
+              "effort": "強め",
+              "partner": "併せ同入",
+              "comment": "重馬場でも力強いフットワークで併せ同入"
             }
           ],
-          "odds": 2.4,
-          "pop": 1,
+          "odds": 133.1,
+          "pop": 17,
           "finishPos": 0,
           "finishTime": "",
           "pastRuns": [
             {
-              "date": "2026/09/30",
-              "course": "船橋",
-              "raceName": "日本テレビ盃",
-              "surface": "ダ",
-              "distance": 1800,
+              "date": "2026/11/22",
+              "course": "東京",
+              "raceName": "2歳未勝利",
+              "surface": "芝",
+              "distance": 1400,
               "finish": 1,
-              "pop": 1,
-              "margin": "-0.6",
-              "agari": "36.8",
-              "passing": "3-3-3-1",
-              "review": "持ったままで先頭に立ち、3馬身差の圧勝"
+              "pop": 5,
+              "margin": "0.0",
+              "agari": "33.7",
+              "passing": "8-7",
+              "review": "中団から上り最速のキレ味を発揮して差し切り初勝利。"
             },
             {
-              "date": "2026/07/01",
-              "course": "大井",
-              "raceName": "帝王賞",
-              "surface": "ダ",
-              "distance": 2000,
-              "finish": 1,
-              "pop": 1,
-              "margin": "-0.3",
-              "agari": "37.1",
-              "passing": "3-3-3-3",
-              "review": "帝王賞連覇達成。横綱相撲で押し切る"
-            },
-            {
-              "date": "2026/05/05",
-              "course": "船橋",
-              "raceName": "かしわ記念",
-              "surface": "ダ",
-              "distance": 1600,
-              "finish": 2,
-              "pop": 1,
+              "date": "2026/08/29",
+              "course": "中京",
+              "raceName": "2歳新馬",
+              "surface": "芝",
+              "distance": 1400,
+              "finish": 4,
+              "pop": 5,
               "margin": "0.1",
-              "agari": "37.5",
-              "passing": "4-4-3-2",
-              "review": "マイル戦でも高い適性を見せたが僅差2着"
-            },
-            {
-              "date": "2025/12/29",
-              "course": "大井",
-              "raceName": "東京大賞典",
-              "surface": "ダ",
-              "distance": 2000,
-              "finish": 2,
-              "pop": 1,
-              "margin": "0.2",
-              "agari": "37.9",
-              "passing": "2-2-2-2",
-              "review": "早め先頭もゴール寸前でディクテオンに屈す"
-            },
-            {
-              "date": "2025/11/03",
-              "course": "船橋",
-              "raceName": "JBCクラシック",
-              "surface": "ダ",
-              "distance": 1800,
-              "finish": 1,
-              "pop": 1,
-              "margin": "-0.6",
-              "agari": "37.2",
-              "passing": "3-3-3-1",
-              "review": "タフな馬場を物ともせず、3馬身差の完勝"
+              "agari": "34.0",
+              "passing": "5-5",
+              "review": "デビュー戦ながら好位からしっかり運んで僅差の4着と健闘。"
             }
           ],
           "pastSummary": {
-            "delta": 3,
-            "tag": "絶対王者",
-            "note": "ダート1800mは5戦5勝のパーフェクト。Jpn1を3勝し、現ダート界の主役。中京コースも問題なく、死角らしい死角が見当たらない大本命。"
+            "delta": 2,
+            "tag": "末脚勝負型",
+            "note": "前走未勝利戦を鋭い末脚で差し切り勝ち。気性面の成長と外回りコースの相性が鍵。"
           },
           "staleChecked": false
         },
         {
           "num": 12,
           "waku": 6,
-          "name": "ウィルソンテソーロ",
-          "jockey": "川田将雅",
-          "style": "先行",
-          "trainRank": "A",
-          "trainNote": "美浦Wで長めから。終始余裕の手応えで、直線も促されると即座に反応。貫禄の動き。",
+          "name": "リサナウト",
+          "jockey": "坂井瑠星",
+          "style": "差し",
+          "trainRank": "C",
+          "trainNote": "追ってからのギアチェンジに物足りなさ",
           "trainingHistory": [
             {
               "stage": "1週前追い切り",
-              "date": "2026/11/25",
-              "course": "美浦W",
-              "going": "良",
-              "time": "81.5-65.8-51.2-36.9-11.4",
-              "effort": "強め",
-              "partner": "併せ先着",
-              "comment": "力強い踏み込みで圧倒的な存在感"
-            },
-            {
-              "stage": "最終追い切り",
               "date": "2026/12/02",
               "course": "美浦W",
               "going": "良",
-              "time": "82.4-66.5-51.8-37.0-11.3",
-              "effort": "馬なり",
+              "time": "97.2-81.1-66.5-51.5-37.2-11.4",
+              "effort": "強め",
+              "partner": "併せ同入",
+              "comment": "長めから追走して同入"
+            },
+            {
+              "stage": "最終追い切り",
+              "date": "2026/12/09",
+              "course": "美浦W",
+              "going": "重",
+              "time": "85.1-68.2-53.0-38.1-11.9",
+              "effort": "単走",
               "partner": "単走",
-              "comment": "落ち着き十分。万全の態勢で本番へ"
+              "comment": "終い失速気味で全体的に地味な仕上がり"
             }
           ],
-          "odds": 3.8,
-          "pop": 2,
+          "odds": 17.4,
+          "pop": 6,
           "finishPos": 0,
           "finishTime": "",
           "pastRuns": [
             {
-              "date": "2026/11/03",
-              "course": "金沢",
-              "raceName": "JBCクラシック",
-              "surface": "ダ",
-              "distance": 2100,
-              "finish": 4,
-              "pop": 2,
-              "margin": "0.7",
-              "agari": "38.2",
-              "passing": "4-4-3-3",
-              "review": "小回り金沢で仕掛け遅れ、掲示板まで"
-            },
-            {
-              "date": "2026/06/24",
-              "course": "大井",
-              "raceName": "帝王賞",
-              "surface": "ダ",
-              "distance": 2000,
-              "finish": 2,
-              "pop": 3,
-              "margin": "0.3",
-              "agari": "37.3",
-              "passing": "5-5-4-4",
-              "review": "ミッキーファイトを追い詰めるも2着まで"
-            },
-            {
-              "date": "2026/05/05",
-              "course": "船橋",
-              "raceName": "かしわ記念",
-              "surface": "ダ",
-              "distance": 1600,
-              "finish": 3,
-              "pop": 3,
-              "margin": "0.4",
-              "agari": "37.8",
-              "passing": "6-6-5-4",
-              "review": "マイルのスピードに対応し、圏内確保"
-            },
-            {
-              "date": "2026/03/28",
-              "course": "メイダン",
-              "raceName": "ドバイWC",
-              "surface": "ダ",
-              "distance": 2000,
-              "finish": 5,
-              "pop": 6,
-              "margin": "1.2",
-              "agari": "-",
-              "passing": "-",
-              "review": "世界の強豪相手に食い下がり、5着健闘"
-            },
-            {
-              "date": "2026/02/22",
-              "course": "東京",
-              "raceName": "フェブラリーS",
-              "surface": "ダ",
+              "date": "2026/09/27",
+              "course": "中山",
+              "raceName": "サフラン賞",
+              "surface": "芝",
               "distance": 1600,
               "finish": 2,
-              "pop": 2,
-              "margin": "0.1",
-              "agari": "35.4",
-              "passing": "10-10",
-              "review": "後方から鋭く伸びるも、勝ち馬に僅か届かず"
+              "pop": 1,
+              "margin": "0.2",
+              "agari": "35.6",
+              "passing": "5-4-5",
+              "review": "好位追走から直線も脚を伸ばしたが、勝ち馬に迫り切れず2着。"
+            },
+            {
+              "date": "2026/07/12",
+              "course": "福島",
+              "raceName": "2歳新馬",
+              "surface": "芝",
+              "distance": 1800,
+              "finish": 1,
+              "pop": 1,
+              "margin": "-0.5",
+              "agari": "35.0",
+              "passing": "2-2-2-1",
+              "review": "好位から楽に抜け出し、後続に決定的な着差をつけて完勝。"
             }
           ],
           "pastSummary": {
             "delta": 1,
-            "tag": "安定勢力",
-            "note": "昨年の2着馬。自在性のある脚質で、どんな展開にも対応できるのが強み。G1での善戦が続いているが、中京1800mなら逆転のチャンスは十分。"
+            "tag": "堅実な差し脚",
+            "note": "サフラン賞で2着と高い地力を証明。直線の長い阪神外回りマイルは本領発揮の舞台。"
           },
           "staleChecked": false
         },
         {
           "num": 13,
           "waku": 7,
-          "name": "ダブルハートボンド",
-          "jockey": "坂井瑠星",
+          "name": "フェリチタ",
+          "jockey": "R.キング",
           "style": "先行",
           "trainRank": "A",
-          "trainNote": "活気十分の動き。直線で促されると鋭く反応し、力強い伸び脚を見せた。状態は高いレベルで安定。",
+          "trainNote": "重馬場の坂路で力強く登坂し上積み十分",
           "trainingHistory": [
             {
               "stage": "1週前追い切り",
-              "date": "2026/11/26",
-              "course": "栗東CW",
-              "going": "良",
-              "time": "82.5-66.8-51.9-37.0-11.5",
-              "effort": "一杯",
-              "partner": "併せ先着",
-              "comment": "追われてからの反応が良く、格上相手に先着。"
-            },
-            {
-              "stage": "最終追い切り",
               "date": "2026/12/02",
               "course": "栗東CW",
               "going": "良",
-              "time": "83.1-67.5-52.4-37.2-11.4",
+              "time": "96.1-79.3-64.4-50.0-35.5-11.2",
+              "effort": "一杯",
+              "partner": "併せ先着",
+              "comment": "自己ベスト更新の猛時計で僚馬を圧倒"
+            },
+            {
+              "stage": "最終追い切り",
+              "date": "2026/12/09",
+              "course": "栗東坂路",
+              "going": "重",
+              "time": "56.9-40.8-26.4-13.3",
               "effort": "馬なり",
-              "partner": "単走",
-              "comment": "終始リラックスした走り。ラストのキレも十分。"
+              "partner": "併せ先着",
+              "comment": "重馬場を苦にせずハキハキとした動き"
             }
           ],
-          "odds": 9.2,
-          "pop": 5,
+          "odds": 21,
+          "pop": 8,
           "finishPos": 0,
           "finishTime": "",
           "pastRuns": [
             {
-              "date": "2026/10/06",
-              "course": "大井",
-              "raceName": "レディスプレリュード(Jpn2)",
-              "surface": "ダ",
-              "distance": 1800,
-              "finish": 4,
-              "pop": 1,
-              "margin": "0.9",
-              "agari": "38.5",
-              "passing": "2-2-2-2",
-              "review": "単勝1.4倍の圧倒的人気に支持されるも、地方の砂が合わず4着。デビュー以来初めて馬券圏内を外した。"
+              "date": "2026/10/31",
+              "course": "京都",
+              "raceName": "KBSファンタジーS",
+              "surface": "芝",
+              "distance": 1400,
+              "finish": 2,
+              "pop": 5,
+              "margin": "0.0",
+              "agari": "33.7",
+              "passing": "2-2",
+              "review": "好位追走からしぶとい脚を使ってクビ差の2着と善戦。"
             },
             {
-              "date": "2026/02/22",
-              "course": "東京",
-              "raceName": "フェブラリーS(G1)",
-              "surface": "ダ",
-              "distance": 1600,
-              "finish": 3,
-              "pop": 1,
-              "margin": "0.2",
-              "agari": "36.2",
-              "passing": "3-3",
-              "review": "1番人気。好位から直線脚を伸ばすも、コスタノヴァらに屈し3着。マイルへの適性は示した。"
+              "date": "2026/07/19",
+              "course": "函館",
+              "raceName": "函館2歳S",
+              "surface": "芝",
+              "distance": 1200,
+              "finish": 1,
+              "pop": 9,
+              "margin": "0.0",
+              "agari": "35.6",
+              "passing": "5-4",
+              "review": "道中好位からレースを進め、ゴール前の接戦をクビ差制して重賞初制覇。"
             },
             {
-              "date": "2025/12/07",
-              "course": "中京",
-              "raceName": "チャンピオンズC(G1)",
-              "surface": "ダ",
-              "distance": 1800,
+              "date": "2026/06/21",
+              "course": "函館",
+              "raceName": "2歳新馬",
+              "surface": "芝",
+              "distance": 1200,
               "finish": 1,
               "pop": 3,
-              "margin": "0.0",
-              "agari": "36.8",
-              "passing": "3-3-3-3",
-              "review": "好位追走から直線力強く抜け出し、ウィルソンテソーロとの叩き合いをハナ差制してG1初制覇。"
-            },
-            {
-              "date": "2025/11/09",
-              "course": "京都",
-              "raceName": "みやこS(G3)",
-              "surface": "ダ",
-              "distance": 1800,
-              "finish": 1,
-              "pop": 2,
-              "margin": "0.0",
-              "agari": "36.5",
-              "passing": "2-2-2-2",
-              "review": "不良馬場の中、従来の記録を塗り替えるレコードタイムで重賞初制覇。本格化を印象付けた。"
-            },
-            {
-              "date": "2025/08/28",
-              "course": "門別",
-              "raceName": "ブリーダーズGC(Jpn3)",
-              "surface": "ダ",
-              "distance": 2000,
-              "finish": 2,
-              "pop": 2,
-              "margin": "0.3",
-              "agari": "38.2",
-              "passing": "2-2-2-2",
-              "review": "初の地方遠征。逃げ粘るライオットガールを捉えきれず2着も、地力の高さを見せた。"
+              "margin": "-0.5",
+              "agari": "34.5",
+              "passing": "1-1",
+              "review": "好スタートからハナを主張し、直線も後続を突き放す強い内容で逃げ切り勝ち。"
             }
           ],
           "pastSummary": {
-            "delta": 5,
+            "delta": 3,
             "tag": "最新戦績確認済",
-            "note": "2025年の同レース覇者。2026年はフェブラリーS3着、レディスプレリュード4着と惜敗が続くが、4戦4勝の得意舞台である中京1800mで牝馬初の連覇を狙う。"
+            "note": "函館2歳S勝ち馬、前走ファンタジーS2着の実績馬"
           },
           "staleChecked": true
         },
         {
           "num": 14,
           "waku": 7,
-          "name": "ハピ",
-          "jockey": "岩田望来",
-          "style": "差し",
+          "name": "コスモハナミズキ",
+          "jockey": "佐々木大輔",
+          "style": "先行",
           "trainRank": "B",
-          "trainNote": "安定したフォームで駆け抜けたが、G1級の相手と比較すると、もう一段階の鋭さが欲しいところ。",
+          "trainNote": "CWで好時計をマークし順調な仕上がり",
           "trainingHistory": [
             {
               "stage": "1週前追い切り",
-              "date": "2026/11/26",
-              "course": "栗東CW",
+              "date": "2026/12/03",
+              "course": "美浦ウッド",
               "going": "良",
-              "time": "81.8-66.2-51.5-36.8-11.7",
+              "time": "81.5-65.5-51.0-37.5-11.9",
               "effort": "強め",
-              "partner": "併せ併入",
-              "comment": "負荷をしっかりかけられ、時計自体は優秀。"
+              "partner": "併せ先着",
+              "comment": "自己ベストをマークし動き上々"
             },
             {
               "stage": "最終追い切り",
-              "date": "2026/12/02",
-              "course": "栗東坂路",
-              "going": "良",
-              "time": "54.5-39.2-25.4-12.5",
+              "date": "2026/12/09",
+              "course": "美浦坂路",
+              "going": "重",
+              "time": "56.9-41.4-26.9-13.2",
               "effort": "馬なり",
               "partner": "単走",
-              "comment": "整える程度の調整。脚捌きはスムーズ。"
+              "comment": "輸送を控え調整程度も軽快な脚取り"
             }
           ],
-          "odds": 32,
-          "pop": 8,
+          "odds": 101.2,
+          "pop": 14,
           "finishPos": 0,
           "finishTime": "",
-          "pastRuns": [
-            {
-              "date": "2026/10/18",
-              "course": "東京",
-              "raceName": "ブラジルC(L)",
-              "surface": "ダート",
-              "distance": 2100,
-              "finish": 3,
-              "pop": 1,
-              "margin": "0.2",
-              "agari": "36.9",
-              "passing": "8-8-9-8",
-              "review": "1番人気に支持されたが、中団から伸びきれず3着。勝ち馬とは0.2秒差と地力は見せた。"
-            },
-            {
-              "date": "2026/09/26",
-              "course": "阪神",
-              "raceName": "シリウスS(GIII)",
-              "surface": "ダート",
-              "distance": 2000,
-              "finish": 4,
-              "pop": 12,
-              "margin": "0.1",
-              "agari": "36.3",
-              "passing": "12-11-12-12",
-              "review": "12番人気の低評価を覆し、後方から鋭く追い上げて勝ち馬と0.1秒差の4着と健闘。"
-            },
-            {
-              "date": "2026/08/23",
-              "course": "中京",
-              "raceName": "名古屋城S(OP)",
-              "surface": "ダート",
-              "distance": 1800,
-              "finish": 4,
-              "pop": 4,
-              "margin": "0.4",
-              "agari": "38.3",
-              "passing": "5-5-4-3",
-              "review": "好位追走から直線で粘り込みを図ったが、上位勢に及ばず4着。"
-            },
-            {
-              "date": "2026/06/13",
-              "course": "阪神",
-              "raceName": "三宮S(OP)",
-              "surface": "ダート",
-              "distance": 1800,
-              "finish": 4,
-              "pop": 7,
-              "margin": "0.5",
-              "agari": "36.4",
-              "passing": "14-13-12-11",
-              "review": "後方から脚を伸ばしたが、前残りの展開もあり4着まで。"
-            },
-            {
-              "date": "2026/04/18",
-              "course": "阪神",
-              "raceName": "アンタレスS(GIII)",
-              "surface": "ダート",
-              "distance": 1800,
-              "finish": 7,
-              "pop": 10,
-              "margin": "1.0",
-              "agari": "35.7",
-              "passing": "13-13-13-13",
-              "review": "後方待機から直線に懸けたが、伸びを欠き勝ち馬から1.0秒差の7着に終わる。"
-            }
-          ],
-          "pastSummary": {
-            "delta": 0,
-            "tag": "最新戦績確認済",
-            "note": "2026年は重賞・リステッドで掲示板を外さない安定した走りを見せており、特にシリウスSでは12番人気ながら勝ち馬と0.1秒差の4着と激走。中京ダート1800mは3歳時に同レースで3着に入った実績のある得意舞台。"
-          },
-          "staleChecked": true
+          "pastRuns": [],
+          "pastSummary": null,
+          "staleChecked": false
         },
         {
           "num": 15,
-          "waku": 8,
-          "name": "ルヴァレドクール",
-          "jockey": "石川裕紀人",
+          "waku": 7,
+          "name": "ラムラベイ",
+          "jockey": "松若風馬",
           "style": "差し",
-          "trainRank": "A",
-          "trainNote": "美浦からの輸送を控えても意欲的な調整。フットワークが軽く、ダート馬らしからぬ素軽さがある。",
+          "trainRank": "B",
+          "trainNote": "折り合い重視でスピード感十分の動き",
           "trainingHistory": [
             {
               "stage": "1週前追い切り",
-              "date": "2026/11/26",
-              "course": "美浦W",
+              "date": "2026/12/02",
+              "course": "栗東CW",
               "going": "良",
-              "time": "83.4-67.1-52.0-37.5-11.6",
+              "time": "82.3-66.2-50.8-36.1-11.1",
               "effort": "強め",
               "partner": "併せ先着",
-              "comment": "併せ馬で勝負根性を発揮。集中力が増している。"
+              "comment": "CW自己ベストで道中の折り合いもスムーズ"
             },
             {
               "stage": "最終追い切り",
-              "date": "2026/12/02",
-              "course": "美浦W",
-              "going": "良",
-              "time": "68.2-52.8-38.0-11.5",
+              "date": "2026/12/09",
+              "course": "栗東坂路",
+              "going": "重",
+              "time": "57.0-41.0-26.5-13.2",
               "effort": "馬なり",
               "partner": "単走",
-              "comment": "軽快な動き。馬体の張りも良く、仕上がりは万全。"
+              "comment": "ピリッとしすぎないようソフトに調整"
             }
           ],
-          "odds": 15.4,
-          "pop": 6,
+          "odds": 55,
+          "pop": 9,
           "finishPos": 0,
           "finishTime": "",
           "pastRuns": [
             {
-              "date": "2026/11/14",
-              "course": "東京",
-              "raceName": "武蔵野S(G3)",
-              "surface": "ダ",
-              "distance": 1600,
-              "finish": 1,
-              "pop": 5,
-              "margin": "0.0",
-              "agari": "36.1",
-              "passing": "1-1",
-              "review": "好スタートからハナを奪い、直線でも渋太く粘って後続の追撃をクビ差凌ぎ切り重賞初制覇。"
-            },
-            {
               "date": "2026/10/03",
-              "course": "東京",
-              "raceName": "グリーンチャンネルC(L)",
-              "surface": "ダ",
-              "distance": 1600,
-              "finish": 3,
-              "pop": 5,
-              "margin": "0.3",
-              "agari": "35.8",
-              "passing": "2-2",
-              "review": "好位追走から直線で一旦は2番手に上がるも、勝ち馬の決め手に屈して3着。"
-            },
-            {
-              "date": "2026/06/13",
-              "course": "東京",
-              "raceName": "夏至S(3勝)",
-              "surface": "ダ",
-              "distance": 1600,
-              "finish": 1,
-              "pop": 4,
-              "margin": "0.2",
-              "agari": "35.2",
-              "passing": "1-1",
-              "review": "逃げの手に出て、直線でも脚色衰えず快勝。オープン入りを決めた。"
-            },
-            {
-              "date": "2026/05/02",
-              "course": "東京",
-              "raceName": "4歳上2勝クラス",
-              "surface": "ダ",
-              "distance": 1600,
-              "finish": 1,
-              "pop": 2,
-              "margin": "0.0",
-              "agari": "36.5",
-              "passing": "1-1",
-              "review": "先手を奪ってマイペースに持ち込み、最後はハナ差の接戦を制して連勝。"
-            },
-            {
-              "date": "2026/02/21",
-              "course": "東京",
-              "raceName": "4歳1勝クラス",
-              "surface": "ダ",
-              "distance": 1600,
+              "course": "京都",
+              "raceName": "りんどう賞",
+              "surface": "芝",
+              "distance": 1400,
               "finish": 1,
               "pop": 1,
-              "margin": "0.2",
-              "agari": "36.8",
-              "passing": "1-1",
-              "review": "逃げ切り勝ちで1勝クラスを突破。ここから快進撃が始まった。"
+              "margin": "-0.1",
+              "agari": "34.3",
+              "passing": "7-7",
+              "review": "好位からメンバー最速級の脚を繰り出し抜け出し快勝、無傷の2連勝を飾る"
+            },
+            {
+              "date": "2026/08/01",
+              "course": "中京",
+              "raceName": "2歳新馬",
+              "surface": "芝",
+              "distance": 1400,
+              "finish": 1,
+              "pop": 2,
+              "margin": "-0.2",
+              "agari": "33.8",
+              "passing": "6-8",
+              "review": "デビュー戦ながらセンスの良い走りを見せ、鮮やかに差し切って初陣を飾る"
             }
           ],
           "pastSummary": {
-            "delta": 5,
-            "tag": "重賞初制覇・勢い十分",
-            "note": "前走の武蔵野Sを逃げ切り、重賞初制覇を飾ってG1の舞台へ。現在8戦連続で3着以内と極めて安定した成績を残しており、勢いに乗っての参戦となる。"
+            "delta": 2,
+            "tag": "最新戦績確認済",
+            "note": "無傷の2連勝で臨むG1舞台"
           },
           "staleChecked": true
         },
         {
           "num": 16,
           "waku": 8,
-          "name": "ムルソー",
-          "jockey": "松山弘平",
-          "style": "先行",
-          "trainRank": "S",
-          "trainNote": "抜群の推進力。自己ベストに近い時計を馬なりでマークしており、現在がまさに充実期。",
+          "name": "ビップヴィーナス",
+          "jockey": "西村淳也",
+          "style": "差し",
+          "trainRank": "B",
+          "trainNote": "状態維持に徹し素軽いフットワーク",
           "trainingHistory": [
             {
               "stage": "1週前追い切り",
-              "date": "2026/11/26",
-              "course": "栗東CW",
+              "date": "2026/12/02",
+              "course": "美浦坂路",
               "going": "良",
-              "time": "80.5-65.1-50.4-36.0-11.2",
-              "effort": "強め",
-              "partner": "併せ先着",
-              "comment": "猛時計をマーク。追われてからの沈み込みが素晴らしい。"
+              "time": "55.0-39.2-25.8-12.2",
+              "effort": "仕掛け",
+              "partner": "単走",
+              "comment": "終いまでしっかり伸びて上々の動き"
             },
             {
               "stage": "最終追い切り",
+              "date": "2026/12/09",
+              "course": "栗東坂路",
+              "going": "重",
+              "time": "56.5-41.5-27.4-13.8",
+              "effort": "馬なり",
+              "partner": "併せ遅れ",
+              "comment": "重馬場に少し戸惑うも気配は悪くない"
+            }
+          ],
+          "odds": 56.5,
+          "pop": 10,
+          "finishPos": 0,
+          "finishTime": "",
+          "pastRuns": [],
+          "pastSummary": null,
+          "staleChecked": false
+        },
+        {
+          "num": 17,
+          "waku": 8,
+          "name": "シティオブドリーム",
+          "jockey": "横山典弘",
+          "style": "差し",
+          "trainRank": "S",
+          "trainNote": "破格の猛時計を叩き出し最高の気配",
+          "trainingHistory": [
+            {
+              "stage": "1週前追い切り",
               "date": "2026/12/02",
               "course": "栗東CW",
               "going": "良",
-              "time": "82.0-66.4-51.2-36.5-11.3",
+              "time": "93.7-77.6-62.6-48.8-35.5-11.9",
               "effort": "馬なり",
               "partner": "単走",
-              "comment": "持ったままで好時計。気合乗りも抜群で絶好の気配。"
+              "comment": "横山典騎手騎乗で圧倒的な大跳びの猛時計"
+            },
+            {
+              "stage": "最終追い切り",
+              "date": "2026/12/09",
+              "course": "栗東CW",
+              "going": "重",
+              "time": "85.9-69.3-53.0-37.4-11.2",
+              "effort": "馬なり",
+              "partner": "単走",
+              "comment": "終い重点で鋭く伸びて仕上がり万全"
             }
           ],
-          "odds": 120.5,
-          "pop": 15,
+          "odds": 17.3,
+          "pop": 5,
+          "finishPos": 0,
+          "finishTime": "",
+          "pastRuns": [],
+          "pastSummary": null,
+          "staleChecked": false
+        },
+        {
+          "num": 18,
+          "waku": 8,
+          "name": "ワンダフルワールド",
+          "jockey": "斎藤新",
+          "style": "差し",
+          "trainRank": "B",
+          "trainNote": "自己ベスト更新など意欲的な調整",
+          "trainingHistory": [
+            {
+              "stage": "1週前追い切り",
+              "date": "2026/12/02",
+              "course": "美浦ウッド",
+              "going": "良",
+              "time": "65.7-50.5-36.3-23.2-11.4",
+              "effort": "一杯",
+              "partner": "併せ遅れ",
+              "comment": "自己ベストの全体時計で負荷十分"
+            },
+            {
+              "stage": "最終追い切り",
+              "date": "2026/12/09",
+              "course": "美浦ウッド",
+              "going": "重",
+              "time": "68.2-52.8-38.5-12.0",
+              "effort": "馬なり",
+              "partner": "単走",
+              "comment": "大外枠も考慮し整える程度の軽快な走り"
+            }
+          ],
+          "odds": 70,
+          "pop": 12,
           "finishPos": 0,
           "finishTime": "",
           "pastRuns": [],
@@ -1877,150 +1240,256 @@
       ],
       "userMarks": {},
       "predictorData": {
-        "shirokuro": {
-          "videoUrl": "https://www.youtube.com/watch?v=4_Nr4iSlGw8",
-          "videoTitle": "【チャンピオンズC 2026】冬は状態が鍵!!追い切りBEST 上昇間違いなし 抜群穴馬 中京ダートが最も得意な騎手が乗る馬は",
-          "honmei": 7,
-          "shiroHonmei": 7,
-          "kuroHonmei": 2,
+        "umaking": {
+          "videoUrl": "https://www.youtube.com/watch?v=0Ba81ogpIsw",
+          "videoTitle": "阪神ジュベナイルフィリーズ2026全頭診断",
+          "honmei": 12,
+          "shiroHonmei": 1,
+          "kuroHonmei": 12,
           "top4": [
+            1,
+            12,
             7,
-            2,
-            10,
-            11
+            17
           ],
-          "suggestedRailBias": "フラット",
+          "suggestedRailBias": "",
           "suggestedPaceBias": "",
-          "trackBiasView": "日曜は午前中から雨予報で脚抜きの良い馬場。中京は馬場が渋れば前残りをケアする必要があり、外を回すとロスが非常に大きくなるため、内枠をロスなく立ち回れる馬が有利。",
-          "honmeiReason": "7番ラムジェットは昨年の同レース3着馬。帝王賞では人気馬ロードクロンヌに先着しており、CWで自己ベストを更新するなど状態も極めて良い。2番ドンインザムードは稍重以上の左回りで(3-1-0-0)と完璧な実績があり、内枠からラチ沿いを走れる絶好の条件が揃った。",
+          "trackBiasView": "先週の阪神芝はかなり内が強い馬場傾向。日曜日少し雨予報が出ているが馬場への影響はほぼなし。今週も時計の早い内有利の馬場になる可能性が高い。内枠の馬の評価は高めに設定したい。",
+          "honmeiReason": "とにかく新馬戦が強い。前走は馬場に泣いただけの2着でまだ底を見せていない。マイルは少し距離が長い気がするが、素質の高さでカバー可能。血統的に良馬場でもさらにパフォーマンスを上層させられそう。人気・オッズともに文句なし。",
           "keyPoints": [
-            "雨予報による脚抜きの良い馬場への変化と内枠の有利性",
-            "ロードクロンヌの初ブリンカー着用による逃げ・先行策の可能性",
-            "外枠の先行馬が揃ったことでペースがタイトになり、内を突く穴馬にチャンス"
+            "今年の2歳牝馬全体のレベルが高い（クラシックの主役候補が揃う）",
+            "阪神芝は内が強い馬場傾向で、時計の早い決着を想定",
+            "新馬戦・前走のラップ分析から素質・適性を見極め"
           ],
           "horseNotes": [
             {
-              "num": 7,
-              "mark": "◎",
-              "delta": 2,
-              "reason": "昨年3着。帝王賞でロードクロンヌに先着しており能力は明白。CWで自己ベスト更新と絶好調。"
+              "num": 1,
+              "mark": "高",
+              "delta": 3,
+              "reason": "デビューから2戦とも優秀、折り合いの心配もなく、マイルへの距離延長も問題なし"
             },
             {
               "num": 2,
-              "mark": "◎",
+              "mark": "平",
               "delta": 2,
-              "reason": "左回りの渋った馬場は(3-1-0-0)とパーフェクト。内枠からロスなく運べる極チャレ条件。"
+              "reason": "前走赤松賞はスローペースの前有利展開、上がりのかかる馬場が得意で今の高速馬場は割引"
             },
             {
-              "num": 10,
-              "mark": "▲",
+              "num": 3,
+              "mark": "平",
               "delta": 2,
-              "reason": "初ブリンカーで逃げる可能性あり。四位調教師が前々から温めていた策に注目。"
+              "reason": "前走アルテミスSは展開向かない中2着。上がりのかかる馬場が得意でキャリア初の良馬場はマイナス"
             },
             {
-              "num": 11,
-              "mark": "△",
+              "num": 4,
+              "mark": "平",
               "delta": 2,
-              "reason": "ベストに近い枠順。ロードクロンヌを見ながら横綱相撲の仕掛けがしやすい。"
-            }
-          ],
-          "riskyHorseNote": "ロードクロンヌは人気を集めるが、帝王賞でラムジェットに先着を許している点は懸念材料。",
-          "evidenceQuote": "しろ「ラムジェットに2年連続期待したいと思います」、クロ「ドンインザムード、ドンちゃんお願いします」",
-          "summary": "しろは昨年の3着馬で調教抜群の7番ラムジェット、クロは左回りの道悪に高い適性を持つ2番ドンインザムードを本命に指名。雨予報と内枠の利を最大限に評価し、人気薄の激走を期待する結論となった。",
-          "trainingRanks": {
-            "5": {
-              "rank": "B",
-              "note": "動きは軽いが、ジョッキーからワンペースとの指摘あり。"
-            },
-            "7": {
-              "rank": "A",
-              "note": "CWで自己ベストの猛時計。馬体が絞れればさらに良くなる。"
-            },
-            "10": {
-              "rank": "A",
-              "note": "併せ馬で先着。使いつつ上昇を感じるフットワーク。"
-            },
-            "11": {
-              "rank": "S",
-              "note": "1週前ウッドで迫力満点の動き。仕上がりは万全。"
-            },
-            "12": {
-              "rank": "B",
-              "note": "この馬としては上々の動きだが、距離適性の変化が鍵。"
-            },
-            "13": {
-              "rank": "B",
-              "note": "2週連続ジョッキー騎乗は好感も、ラストの失速が不満。"
-            },
-            "16": {
-              "rank": "S",
-              "note": "理想的な加速ラップ。全体時計も優秀で上昇一途。"
-            }
-          },
-          "updatedAt": "01:51"
-        },
-        "umaking": {
-          "videoUrl": "https://www.youtube.com/watch?v=SblpgsSyw94",
-          "videoTitle": "チャンピオンズカップ2026全頭診断",
-          "honmei": 10,
-          "shiroHonmei": 11,
-          "kuroHonmei": 5,
-          "top4": [
-            11,
-            10,
-            5,
-            13
-          ],
-          "suggestedRailBias": "",
-          "suggestedPaceBias": "差し有利",
-          "trackBiasView": "中京ダート1800mは内枠有利が定説だが、バレすぎて回収率は4〜6枠の中枠が良い。日曜の雨予報により、雨量次第で高速馬場（内重視）か消耗戦（差し重視）か狙い方が変わる。",
-          "honmeiReason": "前走みやこSや4走前平安Sのタイムが非常に優秀で、G1級のパフォーマンス。先行馬が多くハイペースが予想される今回の展開は、消耗戦に強いこの馬にとって大きなプラス材料。",
-          "keyPoints": [
-            "3歳馬ミッキーファイトと古馬の初対戦",
-            "1400m組の参戦による超ハイペースの可能性",
-            "雨予報による馬場状態の変化と枠順の有利不利"
-          ],
-          "horseNotes": [
-            {
-              "num": 11,
-              "mark": "○",
-              "delta": 8,
-              "reason": "ダート3冠路線のレベルが高く、ホエバーヤングを除けば現世代でNO.1の能力。隙が全くない。"
-            },
-            {
-              "num": 10,
-              "mark": "◎",
-              "delta": 8,
-              "reason": "近走の指数が極めて高く、5歳になっても成長が止まらない。ハイペースの消耗戦なら突き抜ける。"
+              "reason": "前走未勝利戦はスローの展開が向いての勝利でタイム平凡、直線長いコースより小回り向き"
             },
             {
               "num": 5,
+              "mark": "平",
+              "delta": 2,
+              "reason": "前走サフラン賞は内有利馬場で逃げ切る。今回はペースが速くなりそうで逃げられない可能性高い"
+            },
+            {
+              "num": 6,
+              "mark": "平",
+              "delta": 2,
+              "reason": "前走未勝利戦は超高速馬場とはいえ優秀なタイム。ただ直線平坦・内回りで一発あっておかしくない"
+            },
+            {
+              "num": 7,
+              "mark": "高",
+              "delta": 2,
+              "reason": "前走ダリア賞を優秀なタイムで勝利。強力スプリンターの可能性を秘めるが、マイル延長が鍵"
+            },
+            {
+              "num": 8,
+              "mark": "平",
+              "delta": 2,
+              "reason": "前走ファンタジーSは前残り展開が合わず、これまで1200m中心のため距離延長は未知数"
+            },
+            {
+              "num": 9,
+              "mark": "高",
+              "delta": 1,
+              "reason": "前走アルテミスSは優秀なタイム。ただ気性の難しさやルメール騎手の好騎乗の面も考慮"
+            },
+            {
+              "num": 10,
+              "mark": "低",
+              "delta": -1,
+              "reason": "前走白菊賞は展開向かなかったとはいえ1.0秒差7着は負けすぎ。ここでは厳しい"
+            },
+            {
+              "num": 11,
+              "mark": "低",
+              "delta": -1,
+              "reason": "前走未勝利戦は外差し馬場を味方にしての勝利。メンバーレベルが上がり初関西輸送もマイナス"
+            },
+            {
+              "num": 12,
+              "mark": "◎",
+              "delta": 5,
+              "reason": "とにかく新馬戦が強く、前走は馬場に泣いた。素質の高さでマイルもカバー可能で本命"
+            },
+            {
+              "num": 13,
+              "mark": "平",
+              "delta": 2,
+              "reason": "前走ファンタジーSはスローの内有利展開。1200mベストの可能性が高く、マイルへの距離延長はマイナス"
+            },
+            {
+              "num": 14,
+              "mark": "低",
+              "delta": -1,
+              "reason": "前走札幌2歳Sは勝った馬から1.0秒離されており、メンバーレベル比較で過剰評価は禁物"
+            },
+            {
+              "num": 15,
+              "mark": "平",
+              "delta": 2,
+              "reason": "前走リンドウ賞はタイム平凡ながらラップ優秀。モズメイメイの妹という血統で高速馬場もプラス"
+            },
+            {
+              "num": 16,
+              "mark": "平",
+              "delta": 2,
+              "reason": "前走白菊賞はスローペース前残り。スタミナと持続力はあるが、血統的にマイルより中距離がベスト"
+            },
+            {
+              "num": 17,
+              "mark": "高",
+              "delta": 3,
+              "reason": "前走アルテミスS3着。CWで77.6秒の驚きタイムをマークし調教抜群、能力はトップクラス"
+            },
+            {
+              "num": 18,
+              "mark": "低",
+              "delta": -1,
+              "reason": "前走新馬戦は新潟外回りらしい差し切り。上がりは平凡で、先週までの内有利馬場を踏まえると大外枠はマイナス"
+            }
+          ],
+          "riskyHorseNote": "馬名にSNS用語関連（「ナウ」「エモ」「ティックトック」「2期」など）が入っている馬は過去10年で（0-0-0-23）と好走データなしのジンクスあり。",
+          "evidenceQuote": "本命はリサナウトとさせていただきます。とにかく新馬戦が強すぎる。前走は馬場に泣いただけの2着でまだ底を見せていない。",
+          "summary": "2026年阪神ジュベナイルフィリーズの全頭診断。今年の2歳牝馬全体のレベルは高く、イン有利の高速馬場と想定。上位評価にはジーティーマイカやシティオブドリームなどが挙がる中、本命には前走馬場に泣いた素質馬リサナウトを指名。",
+          "trainingRanks": {
+            "17": {
+              "rank": "S",
+              "note": "CWで6F 77.6秒、ラスト1F 11.2秒の驚異的時計をマークし状態は過去最高"
+            }
+          },
+          "updatedAt": "16:56"
+        },
+        "shirokuro": {
+          "videoUrl": "https://www.youtube.com/watch?v=qlE8P5mWQLA",
+          "videoTitle": "阪神JF 2026 外厩・中間・1週前追い切り全頭分析",
+          "honmei": 17,
+          "shiroHonmei": 17,
+          "kuroHonmei": 15,
+          "top4": [
+            7,
+            17,
+            13,
+            12
+          ],
+          "suggestedRailBias": "フラット",
+          "suggestedPaceBias": "",
+          "trackBiasView": "阪神マイルの高速馬場と多頭数でのハイペース展開、外差しや距離延長に対する対応力がポイント。先行馬にとっては厳しいレースになる可能性がある。",
+          "honmeiReason": "新馬戦での加速ラップやダリア賞の好走、さらに一週前追い切りで見せた破格の時計と抜群のエンジン性能を評価。",
+          "keyPoints": [
+            "netkeibaの想定上位人気馬（ジーティーマイカ、プルヴィナルなど）の外厩先や中間・1週前追い切りの状態を徹底分析",
+            "各馬の調教時計やラップ分析から、適性や距離延長の課題を洗い出し",
+            "穴馬候補の追い切りBEST3（フェリチタ、リサナウト、ラムラベイ）を厳選紹介"
+          ],
+          "horseNotes": [
+            {
+              "num": 1,
+              "mark": "○",
+              "delta": 3,
+              "reason": "前走中京2歳Sは加速ラップで優秀。ダイワメジャーの血を引き2歳戦向きで、間隔を空けた馬体成長があれば勝ち負け必至。"
+            },
+            {
+              "num": 9,
               "mark": "▲",
-              "delta": 8,
-              "reason": "ハイペースになればなるほどパフォーマンスを上げるタイプ。展開が最も向く可能性が高い。"
+              "delta": 2,
+              "reason": "アルテミスS勝ちから中1ヶ月とやや間隔は詰まっているが、ルメール騎手継続騎乗で仕上がり良好。ただ高速阪神マイルの展開や追走不安がネガティブ。"
+            },
+            {
+              "num": 17,
+              "mark": "◎",
+              "delta": 4,
+              "reason": "アルテミスS3着後、横山典弘騎手との熟練コンビで在厩調整。1週前CWで猛烈なラップを刻んでおり、馬格は牝馬離れして上位争い可能。"
+            },
+            {
+              "num": 7,
+              "mark": "◎",
+              "delta": 5,
+              "reason": "ダリア賞を高速馬場で逃げ切りレコード勝ち。一週前追い切りでも楽々なラップで終い11.0秒を叩き出すなどエンジンは破格。"
             },
             {
               "num": 13,
               "mark": "△",
-              "delta": 8,
-              "reason": "昨年の覇者で能力は最上位。休み明けの前走は度外視可能だが、昨年より展開が厳しくなる点が鍵。"
+              "delta": 1,
+              "reason": "函館2歳Sで上がり最速、ファンタジーS2着。レイチェル騎乗は魅力だが短距離タイプっぽくマイルでの力比べは相手まで。"
+            },
+            {
+              "num": 12,
+              "mark": "○",
+              "delta": 3,
+              "reason": "新馬戦は加速ラップで突き放し、サフラン賞もインバイアス外枠から逃げ馬を捉えた。距離延長は微妙だが陣営の期待は伝わる。"
+            },
+            {
+              "num": 15,
+              "mark": "◎",
+              "delta": 4,
+              "reason": "新馬戦が同開催の中京2歳Sと0.3秒差の好時計。りんどう賞もラップを刻んで差し切り、間隔空けての成長力と迫力ある追い切りを評価。"
             }
           ],
-          "riskyHorseNote": "ミッキーファイトは能力的には1位だが、人気が集中しすぎて馬券妙味がないため本命は避けた。",
-          "evidenceQuote": "本命はロードクロンヌ。みやこSのタイムが強烈で、今のダート中距離路線では一枚抜けている。",
-          "summary": "ミッキーファイトを能力1位と評価しつつ、馬券妙味からロードクロンヌを本命に指名。先行激化によるハイペースを想定し、差し脚の鋭い馬や消耗戦に強い馬を上位に据えた結論となっている。",
+          "riskyHorseNote": "プルヴィナルはアルテミスSから中1ヶ月と間隔が詰まっており、高速阪神マイルのペースに対応できるか不安視されている。",
+          "evidenceQuote": "「抽選結果も加味した最終結論は週末の動画にて発表」",
+          "summary": "阪神JFに出走する想定上位馬および穴馬候補の牧場や調整過程、1週前追い切りの状態を徹底分析。ルークウォームやシティオブドリームなど有力馬の評価を行いつつ、穴馬の注目追い切り馬をピックアップして見解を語る動画。",
           "trainingRanks": {
-            "16": {
+            "1": {
+              "rank": "A",
+              "note": "折り合い重視で加速ラップ"
+            },
+            "5": {
+              "rank": "B",
+              "note": "若干頭の高さは気になるがスピード感あり順調"
+            },
+            "7": {
               "rank": "S",
-              "note": "調教ペガサス印。栗東坂路で抜群の動きを見せており、完全に羽が生えたような状態。"
+              "note": "楽々L1F11.0でエンジン破格"
+            },
+            "9": {
+              "rank": "A",
+              "note": "入線後は追い抜いて仕上がり良好"
+            },
+            "12": {
+              "rank": "S",
+              "note": "長めから負荷をかけ圧倒する迫力"
+            },
+            "13": {
+              "rank": "A",
+              "note": "直線もグイグイ加速"
+            },
+            "15": {
+              "rank": "S",
+              "note": "年長馬相手に外から煽り力強い動き"
+            },
+            "17": {
+              "rank": "S",
+              "note": "2歳馬離れした猛烈なラップ"
             }
           },
-          "updatedAt": "01:50"
+          "updatedAt": "16:58"
         }
       }
     }
   ],
-  "selectedRaceId": "2026-12-06_中京_11R_チャンピオンズカップ",
+  "selectedRaceId": "2026-12-13_阪神_11R_阪神ジュベナイルフィリーズ",
   "learning": {
     "level": 1,
     "totalAnalyzed": 0,
@@ -2035,16 +1504,16 @@
     },
     "logs": [
       {
-        "date": "2026/12/06",
-        "summary": "🎥 [チャンピオンズカップ] しろクロ競馬動画解析（しろ◎7番 / クロ◎2番）をAI予想モデルへ学習連動しました"
+        "date": "2026/12/13",
+        "summary": "🎥 [阪神ジュベナイルフィリーズ] しろクロ競馬動画解析（しろ◎7番 / クロ◎7番）をAI予想モデルへ学習連動しました"
       },
       {
-        "date": "2026/12/06",
-        "summary": "🎥 [チャンピオンズカップ] ウマキんグ動画解析（本命◎10番）をAI予想モデルへ学習連動しました"
+        "date": "2026/12/13",
+        "summary": "🎥 [阪神ジュベナイルフィリーズ] しろクロ競馬動画解析（しろ◎7番 / クロ◎7番）をAI予想モデルへ学習連動しました"
       },
       {
-        "date": "2026/12/06",
-        "summary": "🎥 [チャンピオンズカップ] しろクロ競馬動画解析（しろ◎11番 / クロ◎13番）をAI予想モデルへ学習連動しました"
+        "date": "2026/12/13",
+        "summary": "🎥 [阪神ジュベナイルフィリーズ] ウマキんグ動画解析（本命◎12番）をAI予想モデルへ学習連動しました"
       }
     ]
   }
