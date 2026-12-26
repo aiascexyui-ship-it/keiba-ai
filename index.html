@@ -246,7 +246,10 @@
           <button id="copyShareUrlBtn" type="button" class="px-3 py-2 rounded-xl bg-blue-600 text-white text-xs font-extrabold shrink-0">コピー</button>
         </div>
       </div>
-      <button id="downloadSharedJsonBtn" type="button" class="w-full py-3 rounded-2xl btn-primary text-xs font-extrabold">⬇️ shared.json を保存（GitHub配置用）</button>
+      <div class="flex flex-col sm:flex-row gap-2">
+        <button id="downloadSharedJsonBtn" type="button" class="flex-1 py-3 rounded-2xl btn-primary text-xs font-extrabold">⬇️ shared.json を保存（GitHub配置用）</button>
+        <button id="reloadSharedJsonBtn" type="button" class="sm:w-44 py-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-extrabold">🔄 shared.json 再同期</button>
+      </div>
     </div>
   </div>
 
@@ -584,21 +587,53 @@
 
     async function tryLoadSharedJsonOnBoot(silent = true) {
       try {
-        const res = await fetch('./shared.json', { cache: 'no-store' });
+        const res = await fetch(`./shared.json?t=${Date.now()}`, { cache: 'no-store' });
         if (!res.ok) return false;
         const data = await res.json();
-        if (data && Array.isArray(data.scheduleDays) && data.scheduleDays.length > 0) {
+        if (!data || typeof data !== 'object') return false;
+
+        // すでに同じ exportedAt を読み込み済みならスキップ（ただし強制実行時は再反映）
+        if (silent && data.exportedAt && state.lastImportedSharedAt === data.exportedAt) {
+          return false;
+        }
+
+        let updated = false;
+        if (Array.isArray(data.scheduleDays) && data.scheduleDays.length > 0) {
           state.scheduleDays = data.scheduleDays;
-          state.activeDay = data.scheduleDays[0].dateIso;
-          state.activeVenue = data.scheduleDays[0].venues?.[0]?.venue || '';
+          if (!state.activeDay || !data.scheduleDays.some(d => d.dateIso === state.activeDay)) {
+            const preferred = data.scheduleDays.find(d => d.weekGroup === 'thisweek') || data.scheduleDays[0];
+            state.activeDay = preferred?.dateIso || '';
+            state.activeVenue = preferred?.venues?.[0]?.venue || '';
+          }
+          updated = true;
         }
-        if (data && Array.isArray(data.races) && data.races.length > 0) {
-          state.races = data.races;
+        if (Array.isArray(data.races) && data.races.length > 0) {
+          data.races.forEach(r => {
+            const idx = state.races.findIndex(x => x.id === r.id || (x.date === r.date && x.course === r.course && x.name === r.name));
+            if (idx >= 0) state.races[idx] = r;
+            else state.races.unshift(r);
+          });
+          updated = true;
         }
-        saveAppState();
-        renderAll();
-        if (!silent) showToast('📥 shared.json から最新データを同期しました');
-        return true;
+        if (data.learning && typeof data.learning === 'object') {
+          state.learning = { ...state.learning, ...data.learning };
+        }
+        if (data.selectedRaceId) {
+          const matched = state.races.find(r => r.id === data.selectedRaceId);
+          if (matched) {
+            state.selectedRaceId = matched.id;
+            state.viewMode = 'detail';
+          }
+        }
+        if (data.exportedAt) {
+          state.lastImportedSharedAt = data.exportedAt;
+        }
+        if (updated) {
+          saveAppState();
+          renderAll();
+          if (!silent) showToast('📥 shared.json から最新データを同期しました！');
+        }
+        return updated;
       } catch (_) {
         return false;
       }
@@ -686,10 +721,12 @@
       if (t <= 8) return clamp(n, 1, 8);
       const counts = [1, 1, 1, 1, 1, 1, 1, 1];
       let extra = t - 8;
+      // 9〜16頭分：8枠から1枠へ向かって2頭目に増やす
       for (let w = 7; w >= 0 && extra > 0; w--) {
         counts[w]++;
         extra--;
       }
+      // 17〜18頭分：8枠・7枠を3頭目に増やす
       for (let w = 7; w >= 0 && extra > 0; w--) {
         counts[w]++;
         extra--;
@@ -700,6 +737,16 @@
         if (n <= acc) return w + 1;
       }
       return 8;
+    }
+
+    // 競馬場・回り情報から右回り（時計回り）か左回り（反時計回り）かを判定
+    function isRightTurnCourse(race) {
+      const dir = String(race?.direction || '');
+      if (dir.includes('左')) return false;
+      if (dir.includes('右')) return true;
+      const course = String(race?.course || '');
+      if (['東京', '中京', '新潟'].some(c => course.includes(c))) return false;
+      return true;
     }
 
     // 枠番・馬番表記（例："8枠18番" / "18"）から正確な馬番を抽出
@@ -860,6 +907,7 @@
           try {
             return JSON.parse(candidate.slice(firstBrace, lastBrace + 1));
           } catch (__) {
+            // 途中で切れたJSONから有効な馬オブジェクト配列だけでも救出する
             const horsesArrMatch = candidate.match(/"horses"\s*:\s*\[([\s\S]*)/);
             if (horsesArrMatch) {
               const objMatches = horsesArrMatch[1].match(/\{[^{}]*"name"\s*:\s*"[^"]+"[^{}]*\}/g);
@@ -883,9 +931,10 @@
       const hasValidUserKey = rawKey.startsWith('AIza') && rawKey.length > 25;
       const previewMode = isPreviewSandboxEnv() || !hasValidUserKey;
       const apiKey = previewMode ? '' : rawKey;
+      // プレビュー環境では自動認証非対応の gemini-2.5-flash へフォールバックせず、対応モデルで待機リトライ
       const orderedModels = previewMode
         ? ['gemini-2.5-flash-preview-09-2025', 'gemini-2.5-flash-preview-09-2025', 'gemini-3-flash-preview']
-        : [preferredGeminiModel, ...GEMINI_MODEL_CANDIDATES.filter(m => m !== preferredGeminiModel)];
+        : [preferredGeminiModel, ...GEMINI_MODEL_CANDIDATES.filter(m => m !== preferredGeminiModel), 'gemini-2.5-flash'];
       let lastErr = null;
 
       try {
@@ -905,8 +954,8 @@
             if (!res.ok) {
               const errBody = await res.text().catch(() => '');
               lastErr = new Error(`${model}: HTTP ${res.status} ${errBody.slice(0, 120)}`);
-              if (res.status === 429 || res.status === 503) {
-                await new Promise(r => setTimeout(r, 1500));
+              if (res.status === 429 || res.status === 503 || res.status === 500) {
+                await new Promise(r => setTimeout(r, 1500 * (attempt + 1)));
               }
               continue;
             }
@@ -921,6 +970,7 @@
           } catch (e) {
             clearTimeout(tid);
             lastErr = e;
+            await new Promise(r => setTimeout(r, 900));
           }
         }
         throw lastErr || new Error('Gemini API通信に失敗しました');
@@ -1026,8 +1076,8 @@
           if (candidate2 && Array.isArray(candidate2.days) && candidate2.days.length > 0) {
             parsed2 = candidate2;
           }
-        } catch (s2Err) {
-          console.warn('Step2 schedule audit fallback to Step1:', s2Err);
+        } catch (auditErr) {
+          console.warn('Step2 schedule audit skipped, using Step1 data:', auditErr);
         }
 
         const daysArr = Array.isArray(parsed2?.days) ? parsed2.days : [];
@@ -1210,6 +1260,7 @@
       }
 
       try {
+        // Step 1: 結果表(着順)とは切り離し、「確定枠順（馬番1番〜最終馬番）」専用検索
         const sys1 = [
           `あなたは西暦${targetYear}年のJRA中央競馬「枠順確定表（出馬表）」の厳格転記エンジンです。`,
           `【最優先厳守ルール：馬番と着順・人気順を絶対に混同しないこと】`,
@@ -1242,6 +1293,7 @@
           parsed1 = null;
         }
 
+        // フォールバック検索：枠順発表前（特別登録・想定出馬表）の場合のみ
         if (extractValidHorses(parsed1).length === 0) {
           if (progressStepId) updateLiveProgressStep(progressStepId, 'active', '別クエリ（想定出走馬・特別登録・JRA）で再検索中...', 0.35);
           else updateLiveProgressStep('roster_s1', 'active', '別クエリ（特別登録・想定出走馬・JRA）で自動再検索中...', 0.65);
@@ -1259,6 +1311,7 @@
           throw new Error('出馬表・登録馬リストが見つかりませんでした（レース名や開催日を確認してください）');
         }
 
+        // 外枠（13〜18番）見切れ・欠番のピンポイント補完検索
         const numsFound = step1Horses.map(h => Number(h.num)).filter(n => n >= 1 && n <= 18).sort((a, b) => a - b);
         const maxFoundNum = numsFound[numsFound.length - 1] || step1Horses.length;
         const reportedTotal = Math.max(Number(parsed1?.totalRunners) || 0, Number(race.expectedRunners) || 0, maxFoundNum);
@@ -1307,6 +1360,7 @@
           updateLiveProgressStep('roster_s2', 'active', '別ソース枠順記事で1番〜最終馬番のズレ・着順誤認を徹底監査中...', 0.5);
         }
 
+        // Step 2: 別ソース枠順確定ニュースによる「馬番・枠番」専門クロス監査
         let finalData = {
           isConfirmedCard: parsed1?.isConfirmedCard !== false,
           totalRunners: Math.max(Number(parsed1?.totalRunners) || 0, step1Horses.length),
@@ -1352,6 +1406,7 @@ ${JSON.stringify(compactStep1)}
           console.warn('Step2 gate audit fallback to Step1:', auditErr);
         }
 
+        // 確定した馬番・枠番リストを正規化（重複馬番が発生した場合も元の有効馬番を優先保持）
         const totalRunnersFinal = Math.max(
           Number(finalData.totalRunners) || 0,
           finalData.horses.length,
@@ -1412,6 +1467,7 @@ ${JSON.stringify(compactStep1)}
           updateLiveProgressStep('roster_s2', 'done', '', 1, `${mergedHorses.length}頭`);
         }
 
+        // Step 3: 開催済みレースの確定結果（着順・タイム・払戻・オッズ）を「馬名照合」で後からマージ
         if (isAlreadyPastRace) {
           if (progressStepId) updateLiveProgressStep(progressStepId, 'active', 'Step3: 確定着順・単勝オッズ・払戻金を馬名照合で取得中...', 0.88);
           else updateLiveProgressStep('roster_s3', 'active', '確定レース結果（1着〜最終着順・馬番検算・払戻）を取得中...', 0.5);
@@ -2191,7 +2247,9 @@ ${rosterText}
       else if (state.sortMode === 'ev') ranked.sort((a, b) => b.ev - a.ev);
       else if (state.sortMode === 'num') ranked.sort((a, b) => a.horse.num - b.horse.num);
 
-      // 展開シミュレーター座標計算（18頭でもゼッケンがかぶりにくい衝突回避付き）
+      // 展開シミュレーター座標計算（右回り＝右→左 / 左回り＝左→右、上側＝内ラチ・若い馬番）
+      const isRightTurn = isRightTurnCourse(race);
+      const totalRunnersSim = Math.max(2, horses.length);
       const simNodes = byScore.map((item, idx) => {
         const st = item.horse.style;
         let baseX = st === '逃げ' ? 84 : st === '先行' ? 68 : st === '差し' ? 46 : 25;
@@ -2200,14 +2258,20 @@ ${rosterText}
           baseX = clamp(87 - idx * 3.4 + (st === '逃げ' ? 2.5 : 0), 18, 90);
         }
         const horseNum = Number(item.horse.num) || (idx + 1);
-        const horseWaku = clamp(Number(item.horse.waku) || 1, 1, 8);
-        const x = clamp(baseX - ((horseNum % 4) - 1.5) * 2.2, 10, 91);
-        const yBase = 86 - ((horseWaku - 1) / 7) * 70;
-        const y = clamp(yBase + (((idx % 3) - 1) * 4.5), 14, 88);
-        const surgeMark = idx <= 2 || item.totalScore >= 60 ? '>>>'
-          : idx <= 6 || item.totalScore >= 53 ? '>>'
-          : '>';
-        return { horse: item.horse, rank: item.rank || (idx + 1), x, y, surgeMark };
+        const rawX = clamp(baseX - ((horseNum % 4) - 1.5) * 2.2, 10, 91);
+        // 左回りは左→右（右が先頭）、右回りは右→左（左が先頭）
+        const x = isRightTurn ? clamp(100 - rawX, 9, 91) : rawX;
+        // 上側が内ラチ（若い馬番 1番〜）、下側が外コース（大きい馬番）
+        const innerRatio = clamp((horseNum - 1) / (totalRunnersSim - 1), 0, 1);
+        const yBase = 15 + innerRatio * 70;
+        const y = clamp(yBase + (((idx % 3) - 1) * 3.2), 14, 86);
+        const surgeLevel = idx <= 2 || item.totalScore >= 60 ? 3
+          : idx <= 6 || item.totalScore >= 53 ? 2
+          : 1;
+        const surgeMark = isRightTurn
+          ? (surgeLevel === 3 ? '<<<' : surgeLevel === 2 ? '<<' : '<')
+          : (surgeLevel === 3 ? '>>>' : surgeLevel === 2 ? '>>' : '>');
+        return { horse: item.horse, rank: item.rank || (idx + 1), x, y, surgeLevel, surgeMark };
       });
 
       // 馬同士（ゼッケン）が被らないように反発シミュレーションで位置を微調整
@@ -2223,8 +2287,8 @@ ${rosterText}
             if (Math.abs(dx) < minDx && Math.abs(dy) < minDy) {
               const pushY = (dy >= 0 ? 1 : -1) * (minDy - Math.abs(dy)) * 0.36;
               const pushX = (dx >= 0 ? 1 : -1) * (minDx - Math.abs(dx)) * 0.24;
-              a.y = clamp(a.y - pushY, 12, 88);
-              b.y = clamp(b.y + pushY, 12, 88);
+              a.y = clamp(a.y - pushY, 13, 87);
+              b.y = clamp(b.y + pushY, 13, 87);
               a.x = clamp(a.x - pushX, 9, 91);
               b.x = clamp(b.x + pushX, 9, 91);
             }
@@ -2289,7 +2353,7 @@ ${rosterText}
         });
       }
 
-      return { pace, byScore, ranked, simNodes, tickets };
+      return { pace, byScore, ranked, simNodes, tickets, isRightTurn };
     }
 
     // =========================================================================
@@ -3117,6 +3181,8 @@ ${rosterText}
         7: { bg: '#ea580c', fg: '#ffffff', stroke: '#ffffff' },
         8: { bg: '#ec4899', fg: '#ffffff', stroke: '#ffffff' }
       };
+      const isRightTurn = Boolean(analysis.isRightTurn);
+      const turnLabel = isRightTurn ? '右回り' : '左回り';
 
       container.innerHTML = `
         <section class="glass-card p-4 space-y-3.5">
@@ -3150,29 +3216,34 @@ ${rosterText}
           <!-- 3ステージ隊列ビジュアル（サラブレッド疾走シルエット＋胴体ゼッケン馬番＋伸び気配マーク） -->
           <div class="rounded-2xl overflow-hidden border border-blue-200 shadow-xs bg-white">
             <div class="px-3 py-2 bg-blue-50/90 flex items-center justify-between gap-2 text-[11px] font-extrabold text-slate-700">
-              <span>◀ 後方（追込）</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-white border border-pink-200 text-pink-600">${escapeHtml(bias.railBias === 'フラット' ? '内外フラット' : bias.railBias)}</span>
-              <span>進行方向 → 先頭（逃げ）</span>
+              ${isRightTurn
+                ? `<span>先頭（逃げ） ← 進行方向</span>`
+                : `<span>◀ 後方（追込）</span>`}
+              <span class="px-2.5 py-0.5 rounded-full bg-white border border-pink-200 text-pink-600">${turnLabel}・${escapeHtml(bias.railBias === 'フラット' ? '内外フラット' : bias.railBias)}</span>
+              ${isRightTurn
+                ? `<span>後方（追込） ▶</span>`
+                : `<span>進行方向 → 先頭（逃げ）</span>`}
             </div>
-            <!-- 外ラチ柵ライン -->
+            <!-- 内ラチ柵ライン（上側＝イン・若い馬番） -->
             <div class="h-2.5 w-full" style="background: repeating-linear-gradient(90deg, #93c5fd 0px, #93c5fd 12px, #ffffff 12px, #ffffff 22px); border-top: 1px solid #bfdbfe; border-bottom: 1px solid #bfdbfe;"></div>
             <!-- 横長トラックフィールド（芝：ミントグリーン / ダート：砂色） -->
             <div class="relative w-full h-72 sm:h-80 overflow-hidden" style="${String(race.surface || '').includes('ダ')
               ? 'background-color: #ebd5b7; background: repeating-linear-gradient(90deg, transparent 0px, transparent 58px, rgba(255,255,255,0.42) 58px, rgba(255,255,255,0.42) 60px), linear-gradient(180deg, #f5e6cf 0%, #e7cca8 55%, #dec098 100%);'
               : 'background-color: #9bf2be; background: repeating-linear-gradient(90deg, transparent 0px, transparent 58px, rgba(255,255,255,0.34) 58px, rgba(255,255,255,0.34) 60px), linear-gradient(180deg, #c6f9d8 0%, #99efc0 55%, #7ae5ae 100%);'}">
+              <div class="pointer-events-none absolute top-1 left-2.5 text-[10px] font-extrabold text-slate-700/75 bg-white/60 px-2 py-0.5 rounded-full">内ラチ側（イン・若い馬番）</div>
+              <div class="pointer-events-none absolute bottom-1 left-2.5 text-[10px] font-extrabold text-slate-700/75 bg-white/60 px-2 py-0.5 rounded-full">外コース側（アウト・外枠）</div>
               ${analysis.simNodes.map(node => {
                 const isTopRank = node.rank <= 3;
                 const horseBody = isTopRank ? '#db2777' : '#1d4ed8';
                 const jockeyColor = isTopRank ? '#9d174d' : '#1e3a8a';
                 const wakuKey = Number(node.horse.waku) || 1;
                 const wakuCol = simWakuPalette[wakuKey] || simWakuPalette[1];
-                const surgeColor = node.surgeMark === '>>>' ? 'text-pink-600' : node.surgeMark === '>>' ? 'text-blue-800' : 'text-blue-700';
-                return `
-                  <button type="button" data-num="${node.horse.num}"
-                    style="left:${node.x}%; top:${node.y}%;"
-                    class="horse-detail-trigger sim-horse-node -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-0.5 leading-none group focus:outline-none"
-                    title="${node.horse.num}番 ${escapeHtml(node.horse.name)} (${escapeHtml(node.horse.style)})">
-                    <svg viewBox="0 0 88 54" class="w-12 h-8 sm:w-14 sm:h-9 drop-shadow-sm shrink-0 overflow-visible">
+                const surgeColor = node.surgeLevel === 3 ? 'text-pink-600' : node.surgeLevel === 2 ? 'text-blue-800' : 'text-blue-700';
+                const zekkenX = isRightTurn ? 43 : 27;
+                const zekkenTextX = isRightTurn ? 52 : 36;
+                const horseSvg = `
+                  <svg viewBox="0 0 88 54" class="w-12 h-8 sm:w-14 sm:h-9 drop-shadow-sm shrink-0 overflow-visible">
+                    <g ${isRightTurn ? 'transform="translate(88, 0) scale(-1, 1)"' : ''}>
                       <!-- 騎手（モンキー乗り） -->
                       <circle cx="43" cy="11" r="4.2" fill="${wakuCol.bg}" stroke="${jockeyColor}" stroke-width="1.3"/>
                       <path d="M44 10 L51 11.5 L45 12.5 Z" fill="${jockeyColor}"/>
@@ -3182,11 +3253,19 @@ ${rosterText}
                       <path d="M18 24 Q8 22 4 29 Q10 31 15 28 Q11 33 7 35 Q14 35 19 28 Z" fill="${horseBody}"/>
                       <!-- サラブレッド馬体・首・頭部・四肢（ギャロップ疾走） -->
                       <path d="M18 24 C22 20 33 20 47 21 C53 16 57 10 62 7 L64 2 L66 7 L69 4 L68 9 L77 14 L75 18 L66 17 C62 21 59 26 56 31 L68 41 L65 44 L52 34 L58 46 L54 48 L46 34 L28 34 L18 46 L14 44 L23 33 L11 42 L8 39 L20 30 C17 28 17 26 18 24 Z" fill="${horseBody}"/>
-                      <!-- 胴体ゼッケン（枠番カラー＋馬番） -->
-                      <rect x="27" y="21" width="18" height="13" rx="2.6" fill="${wakuCol.bg}" stroke="${wakuCol.stroke}" stroke-width="1.4"/>
-                      <text x="36" y="30.8" text-anchor="middle" font-size="9.5" font-weight="900" font-family="Inter, sans-serif" fill="${wakuCol.fg}">${node.horse.num}</text>
-                    </svg>
-                    <span class="font-extrabold text-[11px] sm:text-xs tracking-tighter ${surgeColor} drop-shadow-[0_1px_1px_rgba(255,255,255,0.95)]">${node.surgeMark}</span>
+                    </g>
+                    <!-- 胴体ゼッケン（枠番カラー＋正立馬番） -->
+                    <rect x="${zekkenX}" y="21" width="18" height="13" rx="2.6" fill="${wakuCol.bg}" stroke="${wakuCol.stroke}" stroke-width="1.4"/>
+                    <text x="${zekkenTextX}" y="30.8" text-anchor="middle" font-size="9.5" font-weight="900" font-family="Inter, sans-serif" fill="${wakuCol.fg}">${node.horse.num}</text>
+                  </svg>
+                `;
+                const surgeSpan = `<span class="font-extrabold text-[11px] sm:text-xs tracking-tighter ${surgeColor} drop-shadow-[0_1px_1px_rgba(255,255,255,0.95)]">${escapeHtml(node.surgeMark)}</span>`;
+                return `
+                  <button type="button" data-num="${node.horse.num}"
+                    style="left:${node.x}%; top:${node.y}%;"
+                    class="horse-detail-trigger sim-horse-node -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-0.5 leading-none group focus:outline-none"
+                    title="${node.horse.num}番 ${escapeHtml(node.horse.name)} (${escapeHtml(node.horse.style)})">
+                    ${isRightTurn ? `${surgeSpan}${horseSvg}` : `${horseSvg}${surgeSpan}`}
                   </button>
                 `;
               }).join('')}
@@ -3194,9 +3273,9 @@ ${rosterText}
             <!-- 伸び気配マーク凡例 -->
             <div class="px-3 py-2 bg-slate-50 border-t border-blue-100 flex items-center justify-center gap-3 flex-wrap text-[11px] font-extrabold text-slate-600">
               <span>伸び気配マーク：</span>
-              <span class="text-pink-600">&gt;&gt;&gt; グンと伸びる最有力</span>
-              <span class="text-blue-700">&gt;&gt; 勢いよく進出</span>
-              <span class="text-blue-600">&gt; じわっと前進</span>
+              <span class="text-pink-600">${isRightTurn ? '&lt;&lt;&lt;' : '&gt;&gt;&gt;'} グンと伸びる最有力</span>
+              <span class="text-blue-700">${isRightTurn ? '&lt;&lt;' : '&gt;&gt;'} 勢いよく進出</span>
+              <span class="text-blue-600">${isRightTurn ? '&lt;' : '&gt;'} じわっと前進</span>
             </div>
           </div>
 
@@ -4223,7 +4302,7 @@ ${rosterText}
       });
       document.getElementById('downloadSharedJsonBtn')?.addEventListener('click', () => {
         const payloadObj = {
-          v: 2,
+          v: 3,
           exportedAt: new Date().toISOString(),
           scheduleDays: state.scheduleDays,
           races: state.races,
@@ -4236,6 +4315,11 @@ ${rosterText}
         a.download = 'shared.json';
         a.click();
         showToast('⬇️ shared.json を保存しました！GitHubに置くと家族のスマホへ自動同期されます');
+      });
+      document.getElementById('reloadSharedJsonBtn')?.addEventListener('click', async () => {
+        const ok = await tryLoadSharedJsonOnBoot(false);
+        if (!ok) showToast('⚠️ 同じフォルダに shared.json が見つかりませんでした');
+        else document.getElementById('shareRaceModal')?.classList.add('hidden');
       });
 
       document.getElementById('closeFinishModalBtn')?.addEventListener('click', () => document.getElementById('finishResultModal')?.classList.add('hidden'));
@@ -4325,8 +4409,9 @@ ${rosterText}
 
       if (hadHash) {
         showToast('📥 共有リンクから重賞一覧・出馬表・直近5走・予想師分析を復元しました！');
-      } else if (!hadLocal) {
-        await tryLoadSharedJsonOnBoot(false);
+      } else {
+        // ブラウザに古いデータが残っていても、新しい shared.json が配置されていれば自動で上書き同期する
+        await tryLoadSharedJsonOnBoot(hadLocal);
       }
     });
   })();
